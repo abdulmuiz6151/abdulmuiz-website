@@ -53,6 +53,6 @@ Bagi calon yang layak, terdapat peluang **lantikan terus sebagai Leader**, terta
 2. Lengkapkan maklumat pendaftaran.
 3. Hubungi saya untuk sesi pengenalan dan latihan awal.
 
-Maklumat lanjut di halaman [Sertai Pasukan i-Lindung](/sertai/i-lindung/).
+Maklumat lanjut di halaman [Sertai Kami: i-Lindung](/sertai/i-lindung/).
 
 > *Penyertaan tertakluk kepada syarat dan kelulusan Caliph Group. Tiada jaminan pendapatan; ganjaran bergantung kepada prestasi individu.*
