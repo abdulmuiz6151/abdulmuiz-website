@@ -198,8 +198,16 @@
           el.innerHTML = `<blockquote class="tiktok-embed" cite="https://www.tiktok.com/@${u}" data-unique-id="${u}" data-embed-type="creator" style="max-width:780px;min-width:288px;margin:0;height:100%"><section style="height:100%">${fb}</section></blockquote>`;
           const s = document.createElement('script'); s.src = 'https://www.tiktok.com/embed.js'; s.async = true; document.body.appendChild(s);
         } else if (el.dataset.kind === 'behold') {
-          const s = document.createElement('script'); s.type = 'module'; s.src = 'https://w.behold.so/widget.js'; document.body.appendChild(s);
-          el.innerHTML = `<behold-widget feed-id="${el.dataset.id}"></behold-widget>`;
+          fetch('https://feeds.behold.so/' + el.dataset.id).then(r => r.ok ? r.json() : Promise.reject()).then(j => {
+            const posts = (Array.isArray(j) ? j : j.posts || []).slice(0, 6);
+            if (!posts.length) return;
+            const esc = t => String(t || '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+            el.innerHTML = '<div class="ig-grid">' + posts.map(p => {
+              const img = (p.sizes && p.sizes.medium && p.sizes.medium.mediaUrl) || p.thumbnailUrl || p.mediaUrl;
+              const cap = esc((p.prunedCaption || p.caption || '').slice(0, 120));
+              return `<a href="${esc(p.permalink)}" target="_blank" rel="noopener" title="${cap}"><img src="${esc(img)}" alt="${cap || 'Hantaran Instagram'}" loading="lazy">${p.mediaType === 'VIDEO' ? '<span class="ig-play">▶</span>' : ''}</a>`;
+            }).join('') + '</div>';
+          }).catch(() => {});
         }
       });
     };
