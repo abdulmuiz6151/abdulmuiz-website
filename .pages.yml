@@ -24,6 +24,11 @@ content:
         type: select
         options:
           values: [Pelaburan, Perlindungan, Persaraan]
+      - name: cta
+        label: Kotak tindakan di hujung artikel
+        type: select
+        options:
+          values: [astute, ilindung, aia, persaraan]
       - name: thumb
         label: Gambar kad artikel
         type: image

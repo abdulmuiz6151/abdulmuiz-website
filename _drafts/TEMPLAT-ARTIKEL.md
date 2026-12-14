@@ -6,7 +6,8 @@
 title: "Tajuk artikel (50-60 aksara, ada kata kunci utama)"
 description: "Ringkasan 140-160 aksara. Ini yang dipaparkan dalam hasil carian Google."
 category: Pelaburan        # Pilih satu: Pelaburan, Perlindungan, Persaraan
-thumb: /assets/blog/unit-amanah.svg   # gambar kad artikel
+thumb: /assets/blog/unit-amanah.svg   # gambar kad artikel (juga dipaparkan di atas artikel)
+cta: persaraan   # kotak tindakan di hujung artikel: astute / ilindung / aia / persaraan
 # image: /assets/blog/gambar-kongsi.jpg   # (pilihan) gambar 1200x630 untuk Facebook/WhatsApp
 ---
 

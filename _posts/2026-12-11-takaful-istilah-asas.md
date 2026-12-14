@@ -1,46 +1,71 @@
 ---
 title: "Takaful Hayat dan Perubatan: Istilah Asas yang Patut Anda Faham"
-description: "Panduan istilah asas takaful dalam Bahasa Melayu: peserta, caruman, tabarru', manfaat kematian, penyakit kritikal, tempoh bertenang dan penama."
+description: "Panduan mudah istilah takaful: sumbangan, manfaat, penama, tempoh bertenang, pengecualian, had tahunan dan banyak lagi, supaya anda lebih yakin membaca dokumen pelan takaful."
 category: Perlindungan
 thumb: /assets/blog/takaful.svg
+cta: aia
 ---
 
-Bila membaca dokumen takaful, ramai keliru dengan istilah yang digunakan. Berikut ialah istilah asas yang akan membantu anda memahami pelan perlindungan dengan lebih jelas.
+Ramai orang mengelak membaca dokumen takaful kerana penuh dengan istilah yang tidak biasa. Akibatnya, ada yang membeli pelan tanpa benar-benar faham apa yang dilindungi, dan ada juga yang terkejut apabila tuntutan tidak dibayar seperti yang dijangka.
 
-## Takaful
+Artikel ini menerangkan istilah asas dalam takaful hayat dan perubatan dengan bahasa yang mudah.
 
-Takaful ialah sistem perlindungan berlandaskan syariah, di mana peserta **saling membantu** antara satu sama lain melalui dana bersama. Ia berbeza daripada insurans konvensional dari segi akad dan cara pengurusan dana.
+## Apa itu takaful?
 
-## Istilah yang selalu ditemui
+Takaful ialah sistem perlindungan berasaskan prinsip **tolong-menolong (ta'awun)**. Peserta menyumbang ke dalam satu dana bersama, dan dana itu digunakan untuk membantu peserta lain yang ditimpa musibah. Pengendali takaful menguruskan dana tersebut mengikut prinsip Syariah.
 
-**Peserta**
-: Orang yang menyertai pelan takaful dan membayar caruman.
+## Tiga jenis perlindungan utama
 
-**Caruman**
-: Jumlah yang dibayar oleh peserta, secara bulanan atau tahunan.
+<figure class="ill"><img src="/assets/blog/takaful-istilah.svg" alt="Tiga jenis perlindungan takaful: takaful hayat, penyakit kritikal dan perubatan" width="760" height="220" loading="lazy"><figcaption>Setiap jenis perlindungan membantu dalam situasi yang berbeza.</figcaption></figure>
 
-**Tabarru'**
-: Sebahagian caruman yang didermakan ke dalam dana bersama untuk membantu peserta lain yang ditimpa musibah.
+1. **Takaful hayat**: memberi manfaat kepada waris jika peserta meninggal dunia atau mengalami hilang upaya menyeluruh dan kekal (mengikut definisi dalam sijil).
+2. **Penyakit kritikal**: bayaran sekali gus apabila peserta didiagnos dengan penyakit yang disenaraikan, seperti kanser atau serangan jantung, mengikut tahap dan definisi dalam dokumen.
+3. **Perubatan (kad perubatan)**: membayar kos rawatan di hospital, tertakluk kepada had dan syarat.
 
-**Manfaat kematian**
-: Jumlah yang dibayar kepada penama atau waris apabila peserta meninggal dunia, tertakluk kepada terma pelan.
+## Istilah asas yang perlu difahami
 
-**Penyakit kritikal**
-: Manfaat yang dibayar apabila peserta didiagnosis dengan penyakit yang disenaraikan dalam pelan, mengikut takrifan pelan tersebut.
+<dl>
+<dt>Sumbangan (caruman)</dt>
+<dd>Jumlah yang anda bayar secara bulanan atau tahunan. Dalam insurans konvensional ia dipanggil premium.</dd>
+<dt>Peserta</dt>
+<dd>Orang yang menyertai pelan takaful dan membayar sumbangan.</dd>
+<dt>Orang dilindungi</dt>
+<dd>Orang yang dilindungi oleh pelan. Biasanya peserta sendiri, tetapi boleh juga pasangan atau anak.</dd>
+<dt>Penama (hibah)</dt>
+<dd>Orang yang akan menerima manfaat takaful hayat jika berlaku kematian. Penamaan secara hibah membolehkan manfaat diberikan terus kepada penama tanpa perlu melalui proses faraid.</dd>
+<dt>Jumlah dilindungi</dt>
+<dd>Jumlah maksimum manfaat yang dibayar bagi sesuatu perlindungan.</dd>
+<dt>Tempoh bertenang (free-look period)</dt>
+<dd>Tempoh selepas menerima sijil, biasanya 15 hari, di mana anda boleh membatalkan pelan dan mendapat semula sumbangan (tertakluk kepada syarat).</dd>
+<dt>Tempoh menunggu</dt>
+<dd>Tempoh awal selepas pelan bermula di mana sesetengah penyakit belum dilindungi. Contohnya, sesetengah penyakit kritikal mempunyai tempoh menunggu tertentu.</dd>
+<dt>Pengecualian</dt>
+<dd>Keadaan yang tidak dilindungi, contohnya penyakit sedia ada (pre-existing condition) yang tidak diisytiharkan.</dd>
+<dt>Had tahunan dan had seumur hayat</dt>
+<dd>Bagi pelan perubatan, jumlah maksimum yang boleh dituntut dalam setahun dan sepanjang hayat pelan.</dd>
+<dt>Bilik dan penginapan</dt>
+<dd>Had bayaran bilik hospital sehari. Jika memilih bilik yang lebih mahal, anda mungkin perlu membayar perbezaannya.</dd>
+<dt>Deduktibel dan ko-insurans (ko-takaful)</dt>
+<dd>Bahagian kos rawatan yang perlu ditanggung sendiri oleh peserta sebelum atau bersama tuntutan dibayar.</dd>
+<dt>Underwriting</dt>
+<dd>Proses penilaian risiko oleh pengendali takaful berdasarkan maklumat kesihatan dan latar belakang anda.</dd>
+</dl>
 
-**Penama (nominee)**
-: Individu yang dinamakan untuk menerima manfaat. Untuk peserta Muslim, penama boleh dilantik sebagai penerima hibah atau wasi, bergantung pada pilihan dan dokumen pelan.
+## Kesilapan biasa yang patut dielak
 
-**Tempoh bertenang (free-look period)**
-: Tempoh selepas menerima sijil, biasanya 15 hari, di mana peserta boleh membatalkan pelan dan mendapat semula caruman, tertakluk kepada syarat.
+1. **Tidak mengisytiharkan sejarah kesihatan dengan jujur.** Ini boleh menyebabkan tuntutan ditolak pada masa hadapan.
+2. **Membeli berdasarkan harga sahaja.** Sumbangan murah mungkin datang dengan had atau pengecualian yang lebih banyak.
+3. **Tidak menamakan penama.** Tanpa penama, proses pembayaran manfaat kepada waris boleh mengambil masa lebih lama.
+4. **Tidak menyemak semula perlindungan.** Keperluan berubah apabila berkahwin, mendapat anak atau bertukar kerja.
 
-**Underwriting**
-: Proses penilaian oleh pengendali takaful berdasarkan maklumat kesihatan dan latar belakang peserta, sebelum pelan diluluskan.
+## Soalan untuk ditanya sebelum menyertai pelan
 
-## Dokumen yang patut dibaca
-
-Sebelum menyertai mana-mana pelan, baca **Lembaran Penerangan Produk** dan **sijil takaful**. Di situ tertulis apa yang dilindungi, apa yang dikecualikan, tempoh menunggu dan cara membuat tuntutan.
+1. Apakah yang dilindungi dan apakah yang **tidak** dilindungi?
+2. Berapakah had tahunan dan had seumur hayat bagi pelan perubatan?
+3. Adakah sumbangan akan meningkat mengikut umur?
+4. Siapakah penama saya, dan adakah penamaan dibuat secara hibah?
+5. Adakah saya sudah membaca Lembaran Penerangan Produk?
 
 ## Kesimpulan
 
-Memahami istilah asas membantu anda bertanya soalan yang betul dan membandingkan pelan dengan lebih tepat. Jangan segan bertanya jika ada istilah dalam dokumen yang tidak jelas.
+Memahami istilah asas membantu anda membandingkan pelan dengan lebih yakin dan mengelakkan kejutan ketika membuat tuntutan. Sentiasa rujuk Lembaran Penerangan Produk dan sijil takaful, kerana dokumen rasmi itulah yang menentukan perlindungan sebenar anda.

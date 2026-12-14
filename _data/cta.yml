@@ -1,0 +1,21 @@
+# Kotak tindakan (CTA) di hujung artikel. Pilih dalam front matter artikel: cta: astute / ilindung / aia / persaraan
+astute:
+  tajuk: "Berminat dengan unit amanah?"
+  teks: "Saya wakil pemasaran Astute Fund Management. Jika anda ingin tahu lebih lanjut tentang dana yang ditawarkan, sama ada dana konvensional atau Islamik, hubungi saya untuk perbincangan tanpa obligasi."
+  butang: "Tanya tentang unit amanah"
+  topik: "unit amanah"
+ilindung:
+  tajuk: "Ingin tahu tentang i-Lindung KWSP?"
+  teks: "Saya rakan affiliate i-Lindung KWSP. Jika anda mahu faham pilihan perlindungan yang boleh dilanggan terus melalui akaun KWSP, hubungi saya dan saya boleh terangkan langkahnya."
+  butang: "Tanya tentang i-Lindung"
+  topik: "i-Lindung KWSP"
+aia:
+  tajuk: "Perlukan perlindungan takaful?"
+  teks: "Saya Life Planner AIA Public Takaful. Jika anda mahu semak perlindungan sedia ada atau faham pilihan pelan takaful hayat dan perubatan, hubungi saya untuk sesi perbincangan."
+  butang: "Tanya tentang takaful"
+  topik: "takaful"
+persaraan:
+  tajuk: "Mahu rancang persaraan anda?"
+  teks: "Cuba kalkulator persaraan dahulu untuk anggaran kasar. Jika anda mahu bincang langkah seterusnya, sama ada melalui KWSP, unit amanah atau gabungan, hubungi saya."
+  butang: "Bincang perancangan persaraan"
+  topik: "perancangan persaraan"

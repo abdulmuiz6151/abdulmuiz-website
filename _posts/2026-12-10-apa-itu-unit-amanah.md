@@ -1,47 +1,93 @@
 ---
 title: "Apa Itu Unit Amanah dan Bagaimana Ia Berfungsi?"
-description: "Penerangan mudah tentang unit amanah: cara dana dikumpul dan dilaburkan, maksud harga NAB, caj yang perlu difahami, dan soalan untuk ditanya sebelum melabur."
+description: "Penerangan mudah tentang unit amanah: cara dana dikumpul dan dilaburkan, maksud harga NAB, beza dana konvensional dan Islamik, caj yang perlu difahami, dan soalan sebelum melabur."
 category: Pelaburan
 thumb: /assets/blog/unit-amanah.svg
+cta: astute
 ---
 
-Ramai pernah dengar tentang unit amanah, tetapi tidak pasti bagaimana ia sebenarnya berfungsi. Artikel ini menerangkan asasnya dengan bahasa yang mudah.
+Ramai pernah dengar tentang unit amanah, tetapi tidak pasti bagaimana ia sebenarnya berfungsi. Ada yang menyangka ia sama seperti simpanan tetap, ada juga yang menyangka ia sejenis saham. Sebenarnya unit amanah berada di tengah-tengah: ia ialah cara untuk melabur dalam pelbagai aset secara berkumpulan, diuruskan oleh pengurus dana profesional.
+
+Artikel ini menerangkan asasnya dengan bahasa yang mudah supaya anda boleh bertanya soalan yang betul sebelum membuat keputusan.
 
 ## Konsep asas: duit ramai, diuruskan bersama
 
-Unit amanah ialah skim pelaburan yang **mengumpul wang daripada ramai pelabur** ke dalam satu dana. Dana ini diuruskan oleh pengurus dana profesional yang melaburkannya ke dalam aset seperti saham, bon, sukuk atau instrumen pasaran wang, mengikut objektif yang dinyatakan dalam prospektus.
+Unit amanah ialah skim pelaburan yang **mengumpul wang daripada ramai pelabur** ke dalam satu dana. Dana ini diuruskan oleh pengurus dana yang melaburkannya ke dalam aset seperti saham, bon, sukuk atau instrumen pasaran wang, mengikut objektif yang dinyatakan dalam prospektus.
 
-Apabila anda melabur, anda membeli **unit** dalam dana tersebut. Bilangan unit yang anda terima bergantung pada jumlah pelaburan dan harga seunit pada hari itu.
+<figure class="ill"><img src="/assets/blog/unit-amanah-aliran.svg" alt="Aliran unit amanah: pelabur beli unit, wang dikumpul dalam dana, pengurus dana melabur dalam saham, bon/sukuk dan pasaran wang" width="760" height="230" loading="lazy"><figcaption>Gambaran ringkas bagaimana wang pelabur bergerak dalam unit amanah.</figcaption></figure>
 
-## Apa itu NAB?
+Apabila anda melabur, anda membeli **unit** dalam dana tersebut. Bilangan unit yang anda terima bergantung pada jumlah pelaburan dan harga seunit pada hari itu. Contohnya, jika anda melabur RM1,000 dan harga seunit ialah RM0.50, anda akan memiliki lebih kurang 2,000 unit (sebelum ditolak caj jualan).
 
-**Nilai Aset Bersih (NAB)** seunit ialah harga satu unit dana. Ia dikira dengan menjumlahkan nilai semua aset dana, menolak liabilitinya, kemudian membahagikan dengan jumlah unit yang ada. NAB berubah setiap hari mengikut nilai pasaran aset di dalam dana, jadi nilai pelaburan anda boleh **naik atau turun**.
+## Apa itu NAB (Nilai Aset Bersih)?
 
-## Pihak-pihak yang terlibat
+Harga seunit dikenali sebagai **Nilai Aset Bersih (NAB) seunit**. Ia dikira dengan mengambil jumlah nilai semua aset dalam dana, menolak liabiliti dan perbelanjaan dana, kemudian dibahagikan dengan jumlah unit yang ada.
 
-- **Syarikat pengurusan** yang menguruskan pelaburan dana.
-- **Pemegang amanah** yang menjaga aset dana bagi pihak pelabur.
-- **Kesuruhanjaya Sekuriti Malaysia**, badan yang mengawal selia industri unit amanah di Malaysia.
+- Jika nilai aset dalam dana naik, NAB seunit naik.
+- Jika nilai aset turun, NAB seunit turun.
+
+Ini bermakna nilai pelaburan anda **boleh naik dan turun**. Unit amanah bukan simpanan tetap, dan modal tidak dijamin.
+
+## Dana konvensional dan dana Islamik: apa bezanya?
+
+Pengurus dana di Malaysia biasanya menawarkan dua jenis dana:
+
+| | Dana Konvensional | Dana Islamik (Patuh Syariah) |
+|---|---|---|
+| Pelaburan | Boleh melabur dalam pelbagai sekuriti, termasuk bon konvensional | Hanya dalam sekuriti patuh Syariah, seperti saham patuh Syariah dan sukuk |
+| Pengawasan | Mengikut objektif dana dan peraturan Suruhanjaya Sekuriti | Turut diawasi oleh penasihat Syariah |
+| Pendapatan | Boleh termasuk faedah (bunga) | Tiada unsur riba; pendapatan tidak patuh Syariah perlu disucikan |
+
+Kedua-duanya diuruskan secara profesional. Pilihan biasanya bergantung pada keutamaan peribadi anda, objektif pelaburan dan tahap risiko yang anda selesa.
+
+## Contoh dana yang ditawarkan
+
+Sebagai contoh, Astute Fund Management menawarkan dana dalam kedua-dua kategori:
+
+{% include astute-dana.html %}
+
+Setiap dana ada objektif, strategi, tahap risiko dan caj yang berbeza. Sebab itu penting untuk membaca prospektus dan PHS bagi dana tertentu sebelum melabur.
+
+## Jenis dana mengikut aset
+
+Selain konvensional dan Islamik, dana juga dibezakan mengikut jenis aset utama:
+
+1. **Dana ekuiti**: kebanyakannya dalam saham. Potensi pertumbuhan lebih tinggi, tetapi turun naik juga lebih ketara.
+2. **Dana bon atau sukuk**: lebih tertumpu kepada pendapatan tetap. Turun naik biasanya lebih rendah berbanding dana ekuiti.
+3. **Dana campuran (seimbang)**: gabungan saham dan bon/sukuk.
+4. **Dana pasaran wang**: instrumen jangka pendek. Lebih stabil, dengan potensi pulangan yang juga lebih rendah.
 
 ## Caj yang perlu difahami
 
-Sebelum melabur, fahami caj yang terlibat, contohnya:
+Sebelum melabur, pastikan anda faham caj yang terlibat. Semuanya dinyatakan dalam prospektus dan PHS:
 
-1. **Caj jualan**, dikenakan semasa membeli unit.
-2. **Yuran pengurusan tahunan**, ditolak daripada nilai dana.
-3. **Yuran pemegang amanah**.
-4. Caj lain seperti caj penebusan atau caj pertukaran, jika ada.
+- **Caj jualan**: dikenakan semasa anda membeli unit, dalam bentuk peratusan daripada jumlah pelaburan.
+- **Yuran pengurusan tahunan**: ditolak daripada nilai dana, bukan dibayar secara berasingan.
+- **Yuran pemegang amanah**: untuk pihak pemegang amanah yang menjaga aset dana bagi pihak pelabur.
+- **Caj penebusan atau penukaran**: bagi sesetengah dana, jika anda mengeluarkan atau menukar dana.
 
-Semua caj ini dinyatakan dalam prospektus dan Lembaran Penerangan Produk.
+## Kelebihan dan perkara yang perlu diberi perhatian
 
-## Soalan yang patut ditanya sebelum melabur
+**Kelebihan:**
+- Diuruskan oleh pengurus dana profesional
+- Kepelbagaian aset walaupun dengan modal kecil
+- Boleh melabur secara berkala, contohnya bulanan
+- Sesetengah dana layak dilabur melalui Skim Pelaburan Ahli KWSP
 
-- Apakah objektif dan strategi dana ini?
-- Apakah risiko utama dana ini, dan adakah ia sesuai dengan tahap risiko saya?
-- Berapakah jumlah caj dan yuran keseluruhan?
-- Berapa lama tempoh pelaburan yang dicadangkan?
-- Bagaimana cara untuk menjual balik (menebus) unit?
+**Perlu diberi perhatian:**
+- Nilai pelaburan boleh turun, termasuk di bawah modal asal
+- Caj jualan menjadikan unit amanah lebih sesuai untuk tempoh panjang
+- Prestasi lalu tidak menjamin prestasi masa hadapan
+
+## Soalan untuk ditanya sebelum melabur
+
+1. Apakah objektif dana ini, dan adakah ia selari dengan matlamat saya?
+2. Apakah tahap risiko dana ini?
+3. Berapakah jumlah caj yang dikenakan?
+4. Berapa lama tempoh pelaburan yang disyorkan?
+5. Adakah saya sudah membaca prospektus dan PHS?
 
 ## Kesimpulan
 
-Unit amanah memberi peluang kepada pelabur individu untuk melabur secara terpelbagai dan diuruskan oleh profesional. Namun setiap dana mempunyai risiko dan caj tersendiri. Baca prospektus dengan teliti dan pastikan anda faham apa yang anda labur.
+Unit amanah memberi peluang kepada orang biasa untuk melabur dalam pelbagai aset secara profesional, sama ada melalui dana konvensional atau Islamik. Kuncinya ialah memahami objektif, risiko dan caj, serta memilih dana yang sesuai dengan matlamat dan tempoh pelaburan anda.
+
+Ingin lihat bagaimana pelaburan berkala boleh berkembang dari semasa ke semasa? Cuba [Kalkulator Pertumbuhan Pelaburan](/kalkulator/#pelaburan) untuk tujuan pendidikan.
