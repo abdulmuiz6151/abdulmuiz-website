@@ -1,0 +1,23 @@
+name: Kemas kini harga dana Astute
+on:
+  schedule:
+    - cron: "30 11 * * 1-5"   # 7:30 malam waktu Malaysia, Isnin-Jumaat
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  nav:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python tools/kemas_kini_nav.py
+      - name: Simpan jika ada perubahan harga
+        run: |
+          if git diff --quiet -- _data/astute_dana.yml; then echo "Tiada perubahan"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Kemas kini harga dana Astute"
+          git push

@@ -16,7 +16,7 @@
     <nav id="nav" aria-label="Menu utama">
       <a href="{{ '/' | relative_url }}"{% if u == "/" %} class="on" aria-current="page"{% endif %}>Utama</a>
       <a href="{{ '/#tentang' | relative_url }}">Tentang Saya</a>
-      <a href="{{ '/#perkhidmatan' | relative_url }}">Perkhidmatan</a>
+      <a href="{{ '/perkhidmatan/' | relative_url }}">Perkhidmatan</a>
       <a href="{{ '/kalkulator/' | relative_url }}"{% if page.url contains '/kalkulator/' %} class="on" aria-current="page"{% endif %}>Kalkulator</a>
       <a href="{{ '/ilmu-kewangan/' | relative_url }}"{% if u contains "/ilmu-kewangan/" %} class="on" aria-current="page"{% endif %}>Ilmu Kewangan</a>
       <a href="{{ '/#hubungi' | relative_url }}">Hubungi</a>

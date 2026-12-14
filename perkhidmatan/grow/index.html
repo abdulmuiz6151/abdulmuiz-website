@@ -1,0 +1,114 @@
+---
+layout: default
+title: "GROW: Unit Amanah & Private Mandate bersama Astute Fund Management"
+description: "Kenali perkhidmatan unit amanah dan private mandate Astute Fund Management melalui wakil pemasaran Abdul Mu'iz Abu Bakar: senarai dana, harga NAB terkini, cara bermula dan perkara yang perlu difahami."
+---
+{% assign d = site.data.astute_dana %}
+{% capture wa %}https://wa.me/{{ site.contact.whatsapp }}?text={{ site.contact.wa_message | append: 'unit amanah / private mandate Astute (dari halaman GROW)' | uri_escape }}{% endcapture %}
+<section class="svc-hero grow">
+  <div class="wrap">
+    <nav class="crumbs light" aria-label="Laluan"><a href="{{ '/' | relative_url }}">Utama</a> <span>/</span> <a href="{{ '/perkhidmatan/' | relative_url }}">Perkhidmatan</a> <span>/</span> <span>GROW</span></nav>
+    <div class="svc-hero-in">
+      <div>
+        <p class="svc-kick"><b>GROW</b> Your Wealth</p>
+        <h1>Unit Amanah &amp; Private Mandate</h1>
+        <p class="svc-sub">bersama <b>Astute Fund Management</b></p>
+        <p class="svc-lead">Saya Abdul Mu'iz, wakil pemasaran Astute Fund Management. Saya membantu anda memahami pilihan dana, membuat perbandingan dengan tenang, dan bermula dengan langkah yang sesuai dengan matlamat anda.</p>
+        <div class="svc-btns"><a class="btn-wa" href="{{ wa }}" target="_blank" rel="noopener">Bincang dengan saya di WhatsApp</a><a class="btn-ghost" href="#dana">Lihat senarai dana ↓</a></div>
+      </div>
+      <svg class="svc-art" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 54h8V40H8zM22 54h8V32h-8zM36 54h8V24h-8zM50 54h8V14h-8z" fill="rgba(255,255,255,.9)"/><path d="M10 30 L28 18 L36 24 L54 8" fill="none" stroke="#f2cf6b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 8h10v10" fill="none" stroke="#f2cf6b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap narrow">
+    <div class="head"><h2>Apa yang saya bantu</h2></div>
+    <div class="svc-grid">
+      <div class="svc-card"><h3>Faham pilihan dana</h3><p>Terangkan beza dana ekuiti, Islamik, konvensional dan pasaran wang, dengan bahasa yang mudah.</p></div>
+      <div class="svc-card"><h3>Profil risiko</h3><p>Bantu anda melalui penilaian kesesuaian supaya pilihan dana selari dengan tahap risiko dan tempoh pelaburan anda.</p></div>
+      <div class="svc-card"><h3>Buka akaun &amp; labur</h3><p>Bimbing proses permohonan, sama ada pelaburan sekali gus atau berkala.</p></div>
+      <div class="svc-card"><h3>Semakan berkala</h3><p>Kemas kini maklumat dana dan semak semula pelaburan anda dari semasa ke semasa.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec tint">
+  <div class="wrap narrow">
+    <div class="head"><h2>Dua pilihan pelaburan</h2></div>
+    <div class="svc-two">
+      <div class="svc-prod">
+        <span class="dot grow">Untuk semua</span>
+        <h3>Unit Amanah</h3>
+        <p>Dana yang mengumpul wang daripada ramai pelabur dan diuruskan oleh pengurus dana profesional mengikut objektif dalam prospektus. Sesuai untuk pelabur yang mahu kepelbagaian aset walaupun dengan modal kecil, dan boleh dilabur secara berkala.</p>
+        <ul><li>Pilihan dana konvensional dan patuh Syariah</li><li>Harga seunit (NAB) diumumkan setiap hari urus niaga</li><li>Nilai boleh naik dan turun; modal tidak dijamin</li></ul>
+        <a class="more" href="{{ '/ilmu-kewangan/apa-itu-unit-amanah/' | relative_url }}">Baca: Apa itu unit amanah? →</a>
+      </div>
+      <div class="svc-prod">
+        <span class="dot gold">Pelabur bermodal lebih besar</span>
+        <h3>Private Mandate</h3>
+        <p>Portfolio pelaburan yang diuruskan secara individu untuk anda oleh pengurus dana, berdasarkan mandat yang dipersetujui bersama, seperti objektif, tahap risiko dan jenis aset. Biasanya melibatkan jumlah pelaburan minimum yang lebih tinggi berbanding unit amanah.</p>
+        <ul><li>Portfolio khusus atas nama anda</li><li>Mandat ditetapkan mengikut objektif dan profil risiko</li><li>Syarat, yuran dan jumlah minimum tertakluk kepada Astute</li></ul>
+        <a class="more" href="{{ wa }}" target="_blank" rel="noopener">Tanya tentang private mandate →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="dana">
+  <div class="wrap narrow">
+    <div class="head"><h2>Senarai dana &amp; harga terkini</h2></div>
+    <p class="svc-note-top">Harga seunit (NAB) dikemas kini secara automatik setiap hari bekerja daripada <a href="https://www.astutefm.com.my/resources/fundinfo.aspx" target="_blank" rel="noopener">laman rasmi Astute</a>. Semakan terakhir: <b>{{ d.dikemaskini | date: "%-d/%-m/%Y" }}</b>.</p>
+    {% assign grp = "islamik|Patuh Syariah (Islamik)|grow,pasaran_wang_islamik|Pasaran Wang Islamik|grow,konvensional|Konvensional|secure" | split: "," %}
+    {% for g in grp %}{% assign gg = g | split: "|" %}{% assign key = gg[0] %}{% assign senarai = d[key] %}
+    <h3 class="fund-h"><span class="dot {{ gg[2] }}">{{ gg[1] }}</span></h3>
+    <div class="tbl-wrap"><table class="fund-tbl">
+      <thead><tr><th>Dana</th><th>Jenis</th><th class="r">NAB seunit (RM)</th><th class="r">Tarikh</th></tr></thead>
+      <tbody>{% for f in senarai %}<tr><td>{{ f.nama }}{% if f.nota %}<small>{{ f.nota }}</small>{% endif %}</td><td>{{ f.jenis }}</td><td class="r"><b>{{ f.nav }}</b></td><td class="r">{{ f.tarikh }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+    {% endfor %}
+    <div class="perf-box">
+      <h3>Prestasi dana (3 bulan, 1, 3, 5 dan 10 tahun)</h3>
+      <p>Prestasi rasmi setiap dana diterbitkan oleh Astute dalam <b>Fund Fact Sheet</b> dan laporan dana. Untuk ketepatan, rujuk dokumen rasmi tersebut, atau WhatsApp saya untuk mendapatkan Fund Fact Sheet terkini bagi dana yang anda minati.</p>
+      <div class="perf-links">
+        <a href="https://www.astutefm.com.my/resources/fundinfo/historical_fund_prices" target="_blank" rel="noopener">Harga sejarah ↗</a>
+        <a href="https://www.astutefm.com.my/resources/fundinfo/distribution" target="_blank" rel="noopener">Agihan pendapatan ↗</a>
+        <a href="https://www.astutefm.com.my/resources/downloads/master_prospectus" target="_blank" rel="noopener">Prospektus Induk ↗</a>
+        <a href="{{ wa }}" target="_blank" rel="noopener">Minta Fund Fact Sheet ↗</a>
+      </div>
+      <p class="perf-warn">Prestasi lalu tidak menjamin prestasi masa hadapan. Harga unit dan agihan pendapatan, jika ada, boleh naik dan turun.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec tint">
+  <div class="wrap narrow">
+    <div class="head"><h2>Tentang Astute Fund Management</h2></div>
+    <div class="about-astute">
+      <ul class="facts">
+        <li><b>1997</b><span>Ditubuhkan (dahulu dikenali sebagai Apex Investment Services)</span></li>
+        <li><b>2022</b><span>Dijenamakan semula sebagai Astute Fund Management</span></li>
+        <li><b>SC &amp; FIMM</b><span>Syarikat pengurusan unit amanah dan pengurusan aset berlesen, dikawal selia oleh Suruhanjaya Sekuriti Malaysia</span></li>
+      </ul>
+      <p>Maklumat lanjut tentang syarikat boleh dirujuk di <a href="https://www.astutefm.com.my/" target="_blank" rel="noopener">laman web rasmi Astute Fund Management</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap narrow">
+    <div class="head"><h2>Cara bermula</h2></div>
+    <ol class="steps">
+      <li><b>Hubungi saya</b><span>Ceritakan matlamat anda melalui WhatsApp. Tiada obligasi.</span></li>
+      <li><b>Penilaian kesesuaian</b><span>Kita lalui profil risiko dan tempoh pelaburan bersama.</span></li>
+      <li><b>Pilih dana &amp; baca dokumen</b><span>Baca prospektus dan Lembaran Penerangan Produk (PHS) dana yang dipilih.</span></li>
+      <li><b>Buka akaun &amp; labur</b><span>Pelaburan sekali gus atau berkala, mengikut kemampuan anda.</span></li>
+    </ol>
+    <aside class="post-cta grow">
+      <h2>Ada soalan tentang unit amanah atau private mandate?</h2>
+      <p>WhatsApp saya untuk perbincangan santai tanpa obligasi. Anda juga boleh cuba <a href="{{ '/kalkulator/#pelaburan' | relative_url }}">Kalkulator Pertumbuhan Pelaburan</a> dan <a href="{{ '/kalkulator/#kwsp' | relative_url }}">Kalkulator Kelayakan Pelaburan KWSP</a> dahulu.</p>
+      <a class="btn-wa" href="{{ wa }}" target="_blank" rel="noopener">WhatsApp {{ site.contact.whatsapp_display }}</a>
+    </aside>
+    <aside class="post-note"><strong>Penafian:</strong> Halaman ini disediakan oleh Abdul Mu'iz Abu Bakar, wakil pemasaran Astute Fund Management, untuk tujuan maklumat umum. Ia bukan dokumen rasmi Astute Fund Management Berhad dan bukan nasihat pelaburan. Pelaburan dalam unit amanah dan private mandate melibatkan risiko, termasuk kemungkinan kehilangan modal. Sila baca dan fahami prospektus, PHS dan dokumen berkaitan sebelum melabur. Harga NAB dipaparkan semula daripada laman rasmi Astute dan mungkin berbeza daripada harga terkini; rujuk laman rasmi untuk harga sebenar.</aside>
+  </div>
+</section>
