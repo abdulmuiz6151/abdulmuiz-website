@@ -266,7 +266,7 @@ nav#nav a.dd::after{content:"";display:inline-block;width:6px;height:6px;border:
 .post-body .fund-box h3{font:800 19px/1.3 Montserrat,sans-serif;margin:0 0 14px}
 .fund-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .fund-col{border-radius:12px;padding:14px 16px;background:var(--tint)}
-.fund-col h4{margin:0 0 6px;font-size:15px}.fund-col.isl h4{color:var(--green)}.fund-col.kon h4{color:var(--blue)}
+.fund-col h4{margin:0 0 6px;font-size:15px}.fund-col h4.mt{margin-top:14px}.fund-col small{color:var(--soft);font-size:13px}.fund-col.isl h4{color:var(--green)}.fund-col.kon h4{color:var(--blue)}
 .fund-col ul{margin:0;padding-left:18px;font-size:16px}
 .fund-src{font-size:14px;color:var(--soft);margin:12px 0 0;line-height:1.55}
 @media(max-width:600px){.fund-cols{grid-template-columns:1fr}}

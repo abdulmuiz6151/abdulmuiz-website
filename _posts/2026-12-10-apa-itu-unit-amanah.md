@@ -41,7 +41,7 @@ Kedua-duanya diuruskan secara profesional. Pilihan biasanya bergantung pada keut
 
 ## Contoh dana yang ditawarkan
 
-Sebagai contoh, Astute Fund Management menawarkan dana dalam kedua-dua kategori:
+Sebagai contoh, Astute Fund Management menawarkan dana dalam kategori konvensional, Islamik dan pasaran wang Islamik:
 
 {% include astute-dana.html %}
 

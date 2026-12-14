@@ -1,8 +1,9 @@
 <div class="fund-box">
-  <h3>Antara dana unit amanah Astute Fund Management</h3>
+  <h3>Senarai dana unit amanah Astute Fund Management</h3>
   <div class="fund-cols">
-    <div class="fund-col isl"><h4>Patuh Syariah (Islamik)</h4><ul>{% for d in site.data.astute_dana.islamik %}<li>{{ d.nama }}</li>{% endfor %}</ul></div>
-    <div class="fund-col kon"><h4>Konvensional</h4><ul>{% for d in site.data.astute_dana.konvensional %}<li>{{ d.nama }}</li>{% endfor %}</ul></div>
+    <div class="fund-col isl"><h4>Patuh Syariah (Islamik)</h4><ul>{% for d in site.data.astute_dana.islamik %}<li>{{ d.nama }}{% if d.nota %} <small>({{ d.nota }})</small>{% endif %}</li>{% endfor %}</ul>
+      <h4 class="mt">Pasaran Wang Islamik</h4><ul>{% for d in site.data.astute_dana.pasaran_wang_islamik %}<li>{{ d.nama }}{% if d.nota %} <small>({{ d.nota }})</small>{% endif %}</li>{% endfor %}</ul></div>
+    <div class="fund-col kon"><h4>Konvensional</h4><ul>{% for d in site.data.astute_dana.konvensional %}<li>{{ d.nama }}{% if d.nota %} <small>({{ d.nota }})</small>{% endif %}</li>{% endfor %}</ul></div>
   </div>
-  <p class="fund-src">Senarai ini bukan senarai penuh dan bukan cadangan pelaburan. Senarai lengkap, prospektus, Lembaran Penerangan Produk (PHS) dan harga terkini boleh dirujuk di <a href="https://www.astutefm.com.my/" target="_blank" rel="noopener">laman web rasmi Astute Fund Management</a>.</p>
+  <p class="fund-src">Senarai ini bukan cadangan pelaburan. Prospektus, Lembaran Penerangan Produk (PHS) dan harga terkini setiap dana boleh dirujuk di <a href="https://www.astutefm.com.my/products/unittrust" target="_blank" rel="noopener">laman web rasmi Astute Fund Management</a>.</p>
 </div>

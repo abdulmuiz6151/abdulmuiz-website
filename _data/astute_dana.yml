@@ -1,7 +1,16 @@
-# Senarai dana Astute Fund Management yang dipaparkan dalam artikel unit amanah.
-# SAHKAN dengan senarai rasmi terkini di https://www.astutefm.com.my/ sebelum menambah atau membuang dana.
+# Senarai dana unit amanah Astute Fund Management, ikut laman rasmi https://www.astutefm.com.my/products/unittrust (disemak 15 Dis 2026).
+# Kemas kini di sini jika Astute menambah atau menutup dana.
 islamik:
-  - nama: "Astute Dana Al-Sofi-I"
-  - nama: "Astute Dana Aslah"
+  - nama: "Astute Dana Aslah (ADA)"
+  - nama: "Astute Dana Al-Sofi-I (ADAS-I)"
+  - nama: "Astute Dana Al-Faiz-I (ADAF-I)"
+pasaran_wang_islamik:
+  - nama: "Astute Dana Al-Kanz, Kelas A (ADAK)"
+  - nama: "Astute Dana Al-Kanz, Kelas B (ADAK)"
 konvensional:
-  - nama: "Astute Quantum Fund"
+  - nama: "Astute Malaysia Growth Trust (AMGT)"
+  - nama: "Astute Quantum Fund (AQF)"
+  - nama: "Astute Dynamic Fund (ADF)"
+  - nama: "Astute Asian (Ex Japan) Fund (AAEJF)"
+  - nama: "Astute Dividend Maximiser Fund (ADMF)"
+    nota: "dana borong, untuk pelabur sofistikated sahaja"
