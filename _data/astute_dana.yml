@@ -1,7 +1,7 @@
 # Senarai dana unit amanah Astute Fund Management, ikut https://www.astutefm.com.my/products/unittrust
 # nav & tarikh dikemas kini automatik setiap hari bekerja oleh .github/workflows/harga-dana.yml
 # (sumber: https://www.astutefm.com.my/resources/fundinfo.aspx). Jangan ubah 'cari' kecuali nama dana di laman Astute berubah.
-dikemaskini: "2026-12-15"
+dikemaskini: "2026-12-14"
 islamik:
   - nama: "Astute Dana Aslah (ADA)"
     cari: "ASTUTE DANA ASLAH"
