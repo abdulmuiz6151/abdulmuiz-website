@@ -1,0 +1,35 @@
+# Konfigurasi Pages CMS (https://app.pagescms.org): editor mudah untuk tulis artikel tanpa sentuh kod.
+media:
+  input: assets/blog
+  output: /assets/blog
+content:
+  - name: artikel
+    label: Artikel (Ilmu Kewangan)
+    type: collection
+    path: _posts
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, category]
+    fields:
+      - name: title
+        label: Tajuk (50-60 aksara, ada kata kunci)
+        type: string
+        required: true
+      - name: description
+        label: Ringkasan untuk Google (140-160 aksara)
+        type: text
+        required: true
+      - name: category
+        label: Kategori
+        type: select
+        options:
+          values: [Pelaburan, Perlindungan, Persaraan]
+      - name: thumb
+        label: Gambar kad artikel
+        type: image
+      - name: image
+        label: Gambar kongsi Facebook/WhatsApp (1200x630, pilihan)
+        type: image
+      - name: body
+        label: Isi artikel
+        type: rich-text
