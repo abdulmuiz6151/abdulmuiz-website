@@ -231,3 +231,12 @@ document.querySelectorAll('.vid-facade').forEach(v => {
     v.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + v.dataset.yt + '?autoplay=1&rel=0" title="Video i-Lindung" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
   });
 });
+
+// Borang soalan di bawah artikel: hantar melalui WhatsApp
+document.querySelectorAll('.ask-form').forEach(function (f) {
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var t = 'Assalamualaikum Mu\'iz, saya ' + f.nama.value.trim() + '. Soalan/komen tentang artikel "' + f.dataset.title + '" di abdulmuiz.my:\n\n' + f.soalan.value.trim();
+    window.open('https://wa.me/' + f.dataset.wa + '?text=' + encodeURIComponent(t), '_blank', 'noopener');
+  });
+});

@@ -39,6 +39,16 @@ layout: default
       <script async defer src="https://cusdis.com/js/cusdis.es.js"></script>
       {% endif %}
     </section>
+    {% else %}
+    <section class="post-comments" id="komen">
+      <h2>Ada soalan atau pendapat?</h2>
+      <p class="muted small">Tulis soalan atau komen anda tentang artikel ini. Ia akan dihantar terus kepada saya melalui WhatsApp dan saya akan balas secepat mungkin. Jangan kongsi maklumat sulit seperti No. KP atau butiran akaun.</p>
+      <form class="ask-form" data-wa="{{ site.contact.whatsapp }}" data-title="{{ page.title | escape }}">
+        <input name="nama" type="text" placeholder="Nama anda" required autocomplete="name">
+        <textarea name="soalan" rows="4" placeholder="Soalan atau komen anda..." required></textarea>
+        <button type="submit" class="btn-wa">Hantar melalui WhatsApp</button>
+      </form>
+    </section>
     {% endif %}
   </div>
   {% assign rel = site.posts | where_exp: "x", "x.url != page.url" | slice: 0, 3 %}

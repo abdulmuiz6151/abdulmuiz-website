@@ -488,3 +488,6 @@ nav#nav a.dd::after{content:"";display:inline-block;width:6px;height:6px;border:
 
 .post-comments{margin:2rem 0;padding:1.25rem;border:1px solid #e3e8f0;border-radius:14px;background:#fff}
 .post-comments h2{margin:0 0 .4rem;font-size:1.25rem}
+.ask-form{display:grid;gap:.6rem;margin-top:.8rem}
+.ask-form input,.ask-form textarea{width:100%;padding:.7rem .8rem;border:1px solid #cfd8e3;border-radius:10px;font:inherit;box-sizing:border-box}
+.ask-form .btn-wa{justify-self:start;border:0;cursor:pointer}
