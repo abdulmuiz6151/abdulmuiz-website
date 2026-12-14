@@ -1,24 +1,43 @@
-# Galeri abdulmuiz.my
-# Album terbaru letak PALING ATAS. Setiap album: tajuk, tarikh (pilihan, YYYY-MM-DD), kategori, keterangan (pilihan), foto (senarai gambar).
-# Kategori: Sesi Perkongsian | Program & Acara | Bersama Klien | Profil
-# PENTING: untuk gambar bersama klien/peserta, dapatkan izin mereka dahulu (PDPA).
-# Gambar disimpan dalam assets/galeri/ (saiz ideal: sisi panjang 1200px, format .webp atau .jpg).
-- tajuk: "Profil Abdul Mu'iz"
-  kategori: Profil
-  keterangan: "Mengenali diri saya dengan lebih dekat."
+# Galeri abdulmuiz.my: gambar AKTIVITI sahaja (program, klien, anugerah), yang ada Mu'iz dalam gambar.
+# Album terbaru letak PALING ATAS. Setiap album: tajuk, tarikh (pilihan, YYYY-MM-DD), kategori, keterangan (pilihan), foto.
+# Kategori: Anugerah & Pengiktirafan | Program & Acara | Bersama Klien | Profil
+# PENTING: untuk gambar bersama klien/peserta, pastikan ada izin mereka (PDPA).
+# Gambar disimpan dalam assets/galeri/ (sisi panjang 1200px, format .webp atau .jpg).
+- tajuk: "Lawatan Konvensyen AIA ke Phuket"
+  kategori: Anugerah & Pengiktirafan
+  keterangan: "Antara Life Planner yang layak ke trip konvensyen AIA, bersama rakan seperjuangan."
   foto:
-    - src: /assets/galeri/muiz-suit-half-body.webp
-      alt: "Abdul Mu'iz Abu Bakar berpakaian sut"
-    - src: /assets/galeri/muiz-suit-arms-crossed.webp
-      alt: "Abdul Mu'iz berpeluk tubuh"
-    - src: /assets/galeri/muiz-suit-seated.webp
-      alt: "Abdul Mu'iz duduk berpakaian sut"
-    - src: /assets/galeri/muiz-suit-full-standing.webp
-      alt: "Abdul Mu'iz berdiri berpakaian sut"
-    - src: /assets/galeri/muiz-baju-melayu-songkok.webp
-      alt: "Abdul Mu'iz berbaju Melayu dan bersongkok"
-    - src: /assets/galeri/muiz-baju-melayu-arms-crossed.webp
-      alt: "Abdul Mu'iz berbaju Melayu"
+    - src: /assets/galeri/phuket-convention.webp
+      alt: "Abdul Mu'iz di konvensyen AIA di Phuket"
+    - src: /assets/galeri/phuket-makan-malam.webp
+      alt: "Makan malam bersama rakan Life Planner di Phuket"
+- tajuk: "Bersama Klien"
+  kategori: Bersama Klien
+  keterangan: "Temu janji perkongsian perlindungan takaful dan perancangan hibah bersama klien."
+  foto:
+    - src: /assets/galeri/selfie-peladang.webp
+      alt: "Selesai temu janji hibah takaful di Pertubuhan Peladang Negeri Pulau Pinang"
+    - src: /assets/galeri/klien-kamunting-taiping.webp
+      alt: "Temu janji perlindungan takaful keluarga bersama klien di Kamunting, Taiping"
+    - src: /assets/galeri/temujanji-klien-nasmir.webp
+      alt: "Temu janji bersama klien"
+- tajuk: "Program & Latihan AIA"
+  kategori: Program & Acara
+  keterangan: "Mesyuarat bulanan, latihan dan majlis bersama pasukan AIA PUBLIC Takaful."
+  foto:
+    - src: /assets/galeri/aia-elite-strength-check.webp
+      alt: "Sesi Elite Monthly Strength Check AIA"
+    - src: /assets/galeri/aia-bersama-izz-group.webp
+      alt: "Majlis Berkat Sama-Sama AIA PUBLIC Takaful bersama pasukan Izz Group"
+    - src: /assets/galeri/aia-konvensyen-rakan.webp
+      alt: "Bersama rakan Life Planner di MPAJ Convention Centre"
+- tajuk: "Festival IDEA @Pulau Pinang"
+  tarikh: 2025-10-24
+  kategori: Program & Acara
+  keterangan: "Berkongsi info perlindungan takaful di Penang Waterfront Convention Centre."
+  foto:
+    - src: /assets/galeri/festival-idea-penang.webp
+      alt: "Abdul Mu'iz di Festival IDEA Pulau Pinang 2025"
 - tajuk: "Konvokesyen Universiti Sains Malaysia"
   kategori: Profil
   keterangan: "Detik graduasi di USM."

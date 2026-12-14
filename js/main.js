@@ -253,7 +253,7 @@ document.querySelectorAll('.ask-form').forEach(function (f) {
 {
   const chips = document.querySelectorAll('.gal-chips .chip');
   chips.forEach(c => c.addEventListener('click', () => {
-    chips.forEach(x => x.classList.toggle('on', x === c));
+    chips.forEach(x => x.setAttribute('aria-pressed', x === c));
     document.querySelectorAll('.gal-album').forEach(a => { a.hidden = c.dataset.k && a.dataset.k !== c.dataset.k; });
   }));
   const lb = document.getElementById('lightbox');

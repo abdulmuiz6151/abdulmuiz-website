@@ -65,7 +65,7 @@ content:
         label: Kategori
         type: select
         options:
-          values: [Sesi Perkongsian, Program & Acara, Bersama Klien, Profil]
+          values: [Anugerah & Pengiktirafan, Program & Acara, Bersama Klien, Profil]
       - name: keterangan
         label: Keterangan ringkas (pilihan)
         type: string

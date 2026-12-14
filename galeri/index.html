@@ -14,7 +14,7 @@ description: "Galeri gambar sesi perkongsian ilmu kewangan, program dan aktiviti
 </section>
 <section class="sec">
   <div class="wrap">
-    {% if kats.size > 1 %}<div class="chips gal-chips" role="group" aria-label="Tapis galeri"><button class="chip on" data-k="">Semua</button>{% for k in kats %}<button class="chip" data-k="{{ k }}">{{ k }}</button>{% endfor %}</div>{% endif %}
+    {% if kats.size > 1 %}<div class="filters gal-chips" role="group" aria-label="Tapis galeri"><button type="button" class="chip" aria-pressed="true" data-k="">Semua</button>{% for k in kats %}<button type="button" class="chip" aria-pressed="false" data-k="{{ k }}">{{ k }}</button>{% endfor %}</div>{% endif %}
     {% for a in albums %}
     <article class="gal-album" data-k="{{ a.kategori }}">
       <header><h2>{{ a.tajuk }}</h2><p><b class="gal-kat">{{ a.kategori }}</b>{% if a.tarikh %} · {{ a.tarikh | date: "%d/%m/%Y" }}{% endif %}{% if a.keterangan %} · {{ a.keterangan }}{% endif %}</p></header>
