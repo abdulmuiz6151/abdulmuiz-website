@@ -15,7 +15,7 @@ Laman web ini ialah pusat ilmu kewangan saya, tetapi perkongsian harian banyak b
 
 | Platform | Apa yang dikongsi | Pautan |
 |---|---|---|
-| Facebook | Poster ilmu, info program dan sesi perkongsian | [facebook.com/share/1EDcEF8Kvv](https://www.facebook.com/share/1EDcEF8Kvv/) |
+| Facebook | Poster ilmu, info program dan sesi perkongsian | [facebook.com/MuizAstute](https://www.facebook.com/MuizAstute/) |
 | Instagram | Poster siri "Cakna Pelaburan" dan "i-Lindung Bersama Mu'iz" | [instagram.com/muiz.astutemr](https://www.instagram.com/muiz.astutemr/) |
 | TikTok | Video pendek penerangan kewangan | [tiktok.com/@muiz.astute_marketingrep](https://www.tiktok.com/@muiz.astute_marketingrep) |
 | WhatsApp | Soalan peribadi dan temu janji | [011-1211 8547](https://wa.me/{{ site.contact.whatsapp }}) |

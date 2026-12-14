@@ -22,7 +22,7 @@ contact:
   ilindung_daftar: "https://caliph.biz/p/CG2742"   # pautan affiliate i-Lindung (pendaftaran dikira di bawah anda)
   ilindung_sertai: "https://caliph.biz/portal/?join=CG2742"   # pautan daftar Affiliate Caliph Group (rekrut)
 social_links:
-  facebook: "https://www.facebook.com/share/1EDcEF8Kvv/"
+  facebook: "https://www.facebook.com/MuizAstute/"
   instagram: "https://www.instagram.com/muiz.astutemr/"
   tiktok: "https://www.tiktok.com/@muiz.astute_marketingrep"
   youtube: ""
@@ -39,7 +39,7 @@ official_links:
 
 # Paparan kandungan terkini media sosial (Laman Utama). Kosongkan = kotak pautan biasa.
 social_feed:
-  facebook_page: ""        # URL Facebook PAGE sebenar, cth https://www.facebook.com/abdulmuiz.my (plugin hanya untuk Page, bukan profil peribadi)
+  facebook_page: "https://www.facebook.com/MuizAstute/"        # URL Facebook PAGE sebenar, cth https://www.facebook.com/abdulmuiz.my (plugin hanya untuk Page, bukan profil peribadi)
   tiktok_user: "muiz.astute_marketingrep"
   instagram_behold_id: "SVzGDtJLy7sZ8TWDlR2l"  # Feed ID percuma dari behold.so (Instagram tiada embed rasmi untuk feed)
   instagram_user: "muiz.astutemr"
@@ -51,7 +51,7 @@ image: /assets/og-default.jpg
 social:
   name: "Abdul Mu'iz Abu Bakar"
   links:
-    - "https://www.facebook.com/share/1EDcEF8Kvv/"
+    - "https://www.facebook.com/MuizAstute/"
     - "https://www.instagram.com/muiz.astutemr/"
     - "https://www.tiktok.com/@muiz.astute_marketingrep"
 # Selepas daftar Google Search Console, tampal kod pengesahan di sini:
