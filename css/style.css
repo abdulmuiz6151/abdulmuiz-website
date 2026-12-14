@@ -459,3 +459,9 @@ nav#nav a.dd::after{content:"";display:inline-block;width:6px;height:6px;border:
 .faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 16px;margin-bottom:10px}
 .faq summary{cursor:pointer;font-weight:700;min-height:52px;display:flex;align-items:center}
 .faq details p{margin:0 0 14px;color:var(--soft);line-height:1.6}
+.svc-hero.protect{background:radial-gradient(ellipse at 85% 0%,rgba(255,255,255,.14),transparent 55%),linear-gradient(135deg,#7a1712,#b3261e 55%,#cf3a30)}
+.svc-hero.protect .svc-kick,.svc-hero.protect .svc-sub,.svc-hero.protect .svc-lead{color:#ffe9e7}
+.svc-hero.protect .svc-kick b{color:#f2cf6b}
+.ben-row.red div{border-top-color:var(--red)}.ben-row.red b{color:var(--red)}
+.facts.red b{color:var(--red)}
+.svc-two .svc-prod p{margin-bottom:0}
