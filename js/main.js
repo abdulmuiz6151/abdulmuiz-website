@@ -38,6 +38,9 @@
     fl.forEach(x => x.setAttribute('aria-pressed', x === b));
     document.querySelectorAll('#postList .art').forEach(a => { a.hidden = !!b.dataset.f && a.dataset.cat !== b.dataset.f; });
   }));
+  const h = decodeURIComponent(location.hash.slice(1));
+  const pre = [...fl].find(b => b.dataset.f && b.dataset.f === h);
+  if (pre) pre.click();
 }
 
 /* borang Hubungi Saya: Web3Forms jika ada key, jika tidak buka WhatsApp */

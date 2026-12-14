@@ -67,6 +67,26 @@ description: "Hab ilmu kewangan dalam Bahasa Melayu oleh Abdul Mu'iz Abu Bakar. 
     <div id="ilmu">
       <div class="head"><h2>Artikel Terkini</h2><a class="more" href="{{ '/ilmu-kewangan/' | relative_url }}">Lihat semua artikel →</a></div>
       <div class="articles">{% for p in site.posts limit:3 %}{% include post-card.html post=p %}{% endfor %}</div>
+      {% if site.posts.size > 3 %}
+      <div class="more-posts">
+        <h3>Artikel lain</h3>
+        <ul class="post-list">
+          {% for p in site.posts offset:3 limit:5 %}{% case p.category %}{% when "Pelaburan" %}{% assign c = "grow" %}{% when "Perlindungan" %}{% assign c = "protect" %}{% else %}{% assign c = "secure" %}{% endcase %}
+          <li><a href="{{ p.url | relative_url }}"><span class="dot {{ c }}">{{ p.category }}</span><span class="t">{{ p.title }}</span><time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%-d/%-m/%Y" }}</time></a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% else %}
+      <div class="more-posts">
+        <h3>Jelajah mengikut topik</h3>
+        <ul class="post-list topics">
+          <li><a href="{{ '/ilmu-kewangan/#Pelaburan' | relative_url }}"><span class="dot grow">Pelaburan</span><span class="t">Unit amanah, pengkompaunan dan cara pelaburan berfungsi</span><span class="go">→</span></a></li>
+          <li><a href="{{ '/ilmu-kewangan/#Perlindungan' | relative_url }}"><span class="dot protect">Perlindungan</span><span class="t">Takaful hayat, perubatan dan istilah yang perlu difahami</span><span class="go">→</span></a></li>
+          <li><a href="{{ '/ilmu-kewangan/#Persaraan' | relative_url }}"><span class="dot secure">Persaraan</span><span class="t">Simpanan KWSP dan perancangan untuk hari tua</span><span class="go">→</span></a></li>
+          <li><a href="{{ '/kalkulator/' | relative_url }}"><span class="dot gold">Kalkulator</span><span class="t">Kira sasaran persaraan, pertumbuhan pelaburan dan kelayakan KWSP</span><span class="go">→</span></a></li>
+        </ul>
+      </div>
+      {% endif %}
     </div>
 
     <aside class="calc" id="kalkulator" aria-labelledby="calcTitle">
