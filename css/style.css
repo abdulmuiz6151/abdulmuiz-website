@@ -497,3 +497,22 @@ nav#nav a.dd::after{content:"";display:inline-block;width:6px;height:6px;border:
 .ig-grid a:hover img{transform:scale(1.05)}
 .ig-play{position:absolute;top:6px;right:8px;color:#fff;font-size:.8rem;text-shadow:0 1px 3px #000}
 .word small{white-space:nowrap}
+.gal-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1.5rem}
+.gal-album{margin-bottom:2.5rem}
+.gal-album header h2{margin:0 0 .25rem;font-size:1.35rem}
+.gal-album header p{margin:0 0 1rem;color:#5b6678;font-size:.92rem}
+.gal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.gal-item{display:block;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:#eef1f6;box-shadow:0 2px 8px rgba(11,31,74,.08)}
+.gal-item img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .35s}
+.gal-item:hover img{transform:scale(1.04)}
+.gal-cta{margin-top:1rem;padding:1.5rem;border-radius:16px;background:linear-gradient(135deg,#0b1f4a,#163a7a);color:#fff}
+.gal-cta h2{margin:0 0 .4rem;color:#fff}.gal-cta p{color:#dbe4f3}
+.lightbox{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh;overflow:visible}
+.lightbox::backdrop{background:rgba(5,12,30,.9)}
+.lightbox figure{margin:0;text-align:center}
+.lightbox img{max-width:90vw;max-height:84vh;border-radius:10px;display:block;margin:auto}
+.lightbox figcaption{color:#fff;margin-top:.6rem;font-size:.95rem}
+.lightbox button{position:fixed;background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:50%;width:46px;height:46px;font-size:1.8rem;line-height:1;cursor:pointer}
+.lightbox button:hover{background:rgba(255,255,255,.3)}
+.lb-x{top:16px;right:16px}.lb-p{left:12px;top:50%;transform:translateY(-50%)}.lb-n{right:12px;top:50%;transform:translateY(-50%)}
+.gal-kat{color:#b8892b;font-weight:700}

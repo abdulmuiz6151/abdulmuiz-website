@@ -1,7 +1,13 @@
 # Konfigurasi Pages CMS (https://app.pagescms.org): editor mudah untuk tulis artikel tanpa sentuh kod.
 media:
-  input: assets/blog
-  output: /assets/blog
+  - name: blog
+    label: Gambar artikel
+    input: assets/blog
+    output: /assets/blog
+  - name: galeri
+    label: Gambar galeri
+    input: assets/galeri
+    output: /assets/galeri
 content:
   - name: artikel
     label: Artikel (Ilmu Kewangan)
@@ -32,9 +38,47 @@ content:
       - name: thumb
         label: Gambar kad artikel
         type: image
+        options:
+          media: blog
       - name: image
         label: Gambar kongsi Facebook/WhatsApp (1200x630, pilihan)
         type: image
+        options:
+          media: blog
       - name: body
         label: Isi artikel
         type: rich-text
+  - name: galeri
+    label: Galeri
+    type: file
+    path: _data/galeri.yml
+    list: true
+    fields:
+      - name: tajuk
+        label: Tajuk album / program
+        type: string
+        required: true
+      - name: tarikh
+        label: Tarikh (pilihan)
+        type: date
+      - name: kategori
+        label: Kategori
+        type: select
+        options:
+          values: [Sesi Perkongsian, Program & Acara, Bersama Klien, Profil]
+      - name: keterangan
+        label: Keterangan ringkas (pilihan)
+        type: string
+      - name: foto
+        label: Gambar (pastikan ada izin orang dalam gambar)
+        type: object
+        list: true
+        fields:
+          - name: src
+            label: Gambar
+            type: image
+            options:
+              media: galeri
+          - name: alt
+            label: Penerangan gambar (untuk Google)
+            type: string

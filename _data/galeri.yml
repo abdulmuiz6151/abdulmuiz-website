@@ -1,0 +1,29 @@
+# Galeri abdulmuiz.my
+# Album terbaru letak PALING ATAS. Setiap album: tajuk, tarikh (pilihan, YYYY-MM-DD), kategori, keterangan (pilihan), foto (senarai gambar).
+# Kategori: Sesi Perkongsian | Program & Acara | Bersama Klien | Profil
+# PENTING: untuk gambar bersama klien/peserta, dapatkan izin mereka dahulu (PDPA).
+# Gambar disimpan dalam assets/galeri/ (saiz ideal: sisi panjang 1200px, format .webp atau .jpg).
+- tajuk: "Profil Abdul Mu'iz"
+  kategori: Profil
+  keterangan: "Mengenali diri saya dengan lebih dekat."
+  foto:
+    - src: /assets/galeri/muiz-suit-half-body.webp
+      alt: "Abdul Mu'iz Abu Bakar berpakaian sut"
+    - src: /assets/galeri/muiz-suit-arms-crossed.webp
+      alt: "Abdul Mu'iz berpeluk tubuh"
+    - src: /assets/galeri/muiz-suit-seated.webp
+      alt: "Abdul Mu'iz duduk berpakaian sut"
+    - src: /assets/galeri/muiz-suit-full-standing.webp
+      alt: "Abdul Mu'iz berdiri berpakaian sut"
+    - src: /assets/galeri/muiz-baju-melayu-songkok.webp
+      alt: "Abdul Mu'iz berbaju Melayu dan bersongkok"
+    - src: /assets/galeri/muiz-baju-melayu-arms-crossed.webp
+      alt: "Abdul Mu'iz berbaju Melayu"
+- tajuk: "Konvokesyen Universiti Sains Malaysia"
+  kategori: Profil
+  keterangan: "Detik graduasi di USM."
+  foto:
+    - src: /assets/galeri/muiz-konvokesyen-usm-pentas.webp
+      alt: "Abdul Mu'iz di pentas konvokesyen USM"
+    - src: /assets/galeri/muiz-konvokesyen-studio.webp
+      alt: "Potret konvokesyen Abdul Mu'iz"

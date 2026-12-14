@@ -248,3 +248,28 @@ document.querySelectorAll('.ask-form').forEach(function (f) {
     window.open('https://wa.me/' + f.dataset.wa + '?text=' + encodeURIComponent(t), '_blank', 'noopener');
   });
 });
+
+/* Galeri: tapis kategori + lightbox */
+{
+  const chips = document.querySelectorAll('.gal-chips .chip');
+  chips.forEach(c => c.addEventListener('click', () => {
+    chips.forEach(x => x.classList.toggle('on', x === c));
+    document.querySelectorAll('.gal-album').forEach(a => { a.hidden = c.dataset.k && a.dataset.k !== c.dataset.k; });
+  }));
+  const lb = document.getElementById('lightbox');
+  if (lb && lb.showModal) {
+    const img = lb.querySelector('img'), cap = lb.querySelector('figcaption');
+    let list = [], i = 0;
+    const show = n => { i = (n + list.length) % list.length; img.src = list[i].href; img.alt = list[i].dataset.cap; cap.textContent = list[i].dataset.cap; };
+    document.querySelectorAll('.gal-item').forEach(a => a.addEventListener('click', e => {
+      e.preventDefault();
+      list = [...document.querySelectorAll('.gal-album:not([hidden]) .gal-item')];
+      show(list.indexOf(a)); lb.showModal();
+    }));
+    lb.querySelector('.lb-x').onclick = () => lb.close();
+    lb.querySelector('.lb-p').onclick = () => show(i - 1);
+    lb.querySelector('.lb-n').onclick = () => show(i + 1);
+    lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+    lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); });
+  }
+}

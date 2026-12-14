@@ -1,0 +1,38 @@
+---
+layout: default
+title: "Galeri: Sesi Perkongsian, Program & Aktiviti Abdul Mu'iz"
+description: "Galeri gambar sesi perkongsian ilmu kewangan, program dan aktiviti Abdul Mu'iz Abu Bakar bersama komuniti dan klien."
+---
+{% assign albums = site.data.galeri %}
+{% assign kats = "" | split: "" %}{% for a in albums %}{% unless kats contains a.kategori %}{% assign kats = kats | push: a.kategori %}{% endunless %}{% endfor %}
+<section class="blog-hero">
+  <div class="wrap">
+    <nav class="crumbs light" aria-label="Laluan"><a href="{{ '/' | relative_url }}">Utama</a> <span>/</span> <span>Galeri</span></nav>
+    <h1>Galeri</h1>
+    <p>Detik-detik sesi perkongsian, program dan aktiviti saya bersama komuniti. Tekan gambar untuk paparan penuh.</p>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    {% if kats.size > 1 %}<div class="chips gal-chips" role="group" aria-label="Tapis galeri"><button class="chip on" data-k="">Semua</button>{% for k in kats %}<button class="chip" data-k="{{ k }}">{{ k }}</button>{% endfor %}</div>{% endif %}
+    {% for a in albums %}
+    <article class="gal-album" data-k="{{ a.kategori }}">
+      <header><h2>{{ a.tajuk }}</h2><p><b class="gal-kat">{{ a.kategori }}</b>{% if a.tarikh %} · {{ a.tarikh | date: "%d/%m/%Y" }}{% endif %}{% if a.keterangan %} · {{ a.keterangan }}{% endif %}</p></header>
+      <div class="gal-grid">
+        {% for f in a.foto %}<a href="{{ f.src | relative_url }}" class="gal-item" data-cap="{{ f.alt | default: a.tajuk | escape }}"><img src="{{ f.src | relative_url }}" alt="{{ f.alt | default: a.tajuk | escape }}" loading="lazy"></a>{% endfor %}
+      </div>
+    </article>
+    {% endfor %}
+    <aside class="gal-cta">
+      <h2>Nak saya kongsi ilmu di tempat anda?</h2>
+      <p>Saya boleh mengadakan sesi perkongsian tentang persaraan, KWSP, pelaburan dan perlindungan untuk pejabat, masjid, persatuan atau keluarga anda.</p>
+      <a class="btn-wa" href="https://wa.me/{{ site.contact.whatsapp }}?text={{ site.contact.wa_message | append: 'menganjurkan sesi perkongsian ilmu kewangan.' | uri_escape }}" target="_blank" rel="noopener">Jemput saya melalui WhatsApp</a>
+    </aside>
+  </div>
+</section>
+<dialog class="lightbox" id="lightbox" aria-label="Paparan gambar">
+  <button class="lb-x" aria-label="Tutup">×</button>
+  <button class="lb-p" aria-label="Sebelum">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lb-n" aria-label="Seterusnya">›</button>
+</dialog>
