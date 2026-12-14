@@ -32,7 +32,7 @@ Saya **tidak menjual atau menyewakan** data peribadi anda. Data anda hanya dikon
 
 ## 4. Kuki dan perkhidmatan pihak ketiga
 
-Laman ini tidak menggunakan kuki pengiklanan. Walau bagaimanapun, kandungan yang dipaparkan daripada pihak ketiga (seperti Google Fonts, TikTok, Facebook, Instagram dan YouTube) mungkin mengumpul data mengikut dasar privasi masing-masing.
+Laman ini tidak menggunakan kuki pengiklanan. Laman ini menggunakan Google Analytics untuk memahami penggunaan laman secara agregat (contohnya bilangan pelawat, halaman yang dibaca dan anggaran lokasi pada peringkat negara atau negeri). Data ini tidak digunakan untuk mengenal pasti individu. Walau bagaimanapun, kandungan yang dipaparkan daripada pihak ketiga (seperti Google Fonts, TikTok, Facebook, Instagram dan YouTube) mungkin mengumpul data mengikut dasar privasi masing-masing.
 
 ## 5. Penyimpanan dan keselamatan
 
