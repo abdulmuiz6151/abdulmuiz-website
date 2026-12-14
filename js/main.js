@@ -224,3 +224,10 @@
     sync(); addEventListener('resize', sync);
   }
 }
+
+/* video YouTube: muat hanya bila ditekan (laman lebih laju) */
+document.querySelectorAll('.vid-facade').forEach(v => {
+  v.querySelector('button').addEventListener('click', () => {
+    v.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + v.dataset.yt + '?autoplay=1&rel=0" title="Video i-Lindung" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+  });
+});
