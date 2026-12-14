@@ -13,7 +13,7 @@ layout: default
     </div>
   </header>
   <div class="wrap narrow post-body">
-    {% if page.thumb %}<figure class="post-fig"><img src="{{ page.thumb | relative_url }}" alt="Ilustrasi: {{ page.title | escape }}" width="900" height="510"></figure>{% endif %}
+    {% if page.poster %}<figure class="post-poster"><img src="{{ page.poster | relative_url }}" alt="Poster: {{ page.title | escape }}" loading="eager"><figcaption>Poster asal oleh {{ site.author.name }}</figcaption></figure>{% elsif page.thumb %}<figure class="post-fig"><img src="{{ page.thumb | relative_url }}" alt="Ilustrasi: {{ page.title | escape }}" width="900" height="510"></figure>{% endif %}
     {{ content }}
     {% assign k = page.cta | default: "persaraan" %}{% assign cta = site.data.cta[k] %}
     <aside class="post-cta {{ c }}">

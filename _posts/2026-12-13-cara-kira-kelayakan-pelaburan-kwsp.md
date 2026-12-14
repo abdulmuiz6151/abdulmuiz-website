@@ -4,6 +4,7 @@ description: "Panduan mudah mengira jumlah simpanan KWSP yang layak dilaburkan d
 category: Persaraan
 thumb: /assets/blog/kwsp-pelaburan.svg
 cta: astute
+poster: /assets/blog/poster/kwsp-30-peratus.webp
 ---
 
 Ramai ahli KWSP tidak tahu bahawa sebahagian simpanan mereka boleh dilaburkan dalam dana unit amanah yang diluluskan, melalui **Skim Pelaburan Ahli KWSP**. Soalan yang paling kerap ditanya ialah: "Berapa sebenarnya jumlah yang saya layak?"
@@ -59,6 +60,16 @@ Andaikan Encik Hakim berumur 35 tahun dan baki Akaun Persaraannya RM100,000.
 Oleh kerana RM14,280 melebihi minimum RM1,000, Encik Hakim layak untuk memohon.
 
 Jika dikira menggunakan jadual lama (Simpanan Asas RM57,000 pada umur 35), jumlah layaknya ialah RM12,900. Ini menunjukkan bagaimana perubahan jadual mempengaruhi kelayakan.
+
+### Contoh kedua: umur 40 tahun
+
+Puan Aina berumur 40 tahun dengan baki Akaun Persaraan RM300,000:
+
+1. Simpanan Asas pada umur 40 (jadual 2027): **RM82,400**
+2. Lebihan simpanan: RM300,000 − RM82,400 = **RM217,600**
+3. Jumlah layak dilaburkan: RM217,600 × 30% = **RM65,280**
+
+Sebagai ilustrasi pengkompaunan sahaja: jika RM65,280 itu dibiarkan berkembang pada kadar andaian 8% setahun selama 20 tahun, anggaran nilainya pada umur 60 ialah sekitar RM304,000. Ini simulasi matematik, bukan unjuran mana-mana dana. Pulangan pelaburan tidak dijamin dan mungkin lebih rendah daripada dividen KWSP.
 
 ## Kira kelayakan anda sendiri
 

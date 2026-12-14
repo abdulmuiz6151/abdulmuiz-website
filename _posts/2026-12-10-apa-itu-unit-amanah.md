@@ -4,6 +4,7 @@ description: "Penerangan mudah tentang unit amanah: cara dana dikumpul dan dilab
 category: Pelaburan
 thumb: /assets/blog/unit-amanah.svg
 cta: astute
+poster: /assets/blog/poster/apa-itu-unit-trust.webp
 ---
 
 Ramai pernah dengar tentang unit amanah, tetapi tidak pasti bagaimana ia sebenarnya berfungsi. Ada yang menyangka ia sama seperti simpanan tetap, ada juga yang menyangka ia sejenis saham. Sebenarnya unit amanah berada di tengah-tengah: ia ialah cara untuk melabur dalam pelbagai aset secara berkumpulan, diuruskan oleh pengurus dana profesional.

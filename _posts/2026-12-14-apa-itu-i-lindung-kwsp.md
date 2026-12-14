@@ -4,6 +4,7 @@ description: "Penerangan mudah tentang i-Lindung KWSP: apa itu, siapa yang boleh
 category: Perlindungan
 thumb: /assets/blog/i-lindung.svg
 cta: ilindung
+poster: /assets/blog/poster/ilindung-dua-pelan.webp
 ---
 
 Ramai ahli KWSP mahu mempunyai perlindungan hayat atau penyakit kritikal, tetapi terasa berat untuk menambah satu lagi bayaran bulanan. **i-Lindung** ialah inisiatif KWSP yang membolehkan ahli membeli perlindungan insurans atau takaful dengan menggunakan simpanan KWSP mereka.
@@ -26,11 +27,18 @@ i-Lindung ialah platform dalam KWSP i-Akaun yang membolehkan ahli memilih dan me
 1. **Perlindungan hayat**: manfaat kepada waris jika berlaku kematian atau hilang upaya menyeluruh dan kekal.
 2. **Penyakit kritikal**: bayaran sekali gus apabila didiagnos dengan penyakit kritikal yang disenaraikan.
 
-Jenis pelan, jumlah dilindungi dan kadar sumbangan berbeza mengikut penyedia dan umur. Antara penyedia yang menyertai ialah pengendali takaful seperti PruBSN.
+Antara pelan yang ditawarkan oleh PruBSN melalui i-Lindung:
+
+| Pelan | Jenis | Perlindungan | Sumbangan |
+|---|---|---|---|
+| [PruBSN Lindung Famili](/ilmu-kewangan/prubsn-lindung-famili-pelan-hibah/) | Hibah (kematian & TPD) | Sehingga RM200,000 | Serendah RM13.80* setahun |
+| [PruBSN Cegah Famili](/ilmu-kewangan/prubsn-cegah-famili-penyakit-kritikal/) | 43 penyakit kritikal | Sehingga RM200,000 | Serendah RM16.30* setahun |
+
+*Berdasarkan pelan asas dan profil tertentu, tertakluk kepada umur, kelayakan, baki simpanan KWSP, terma dan syarat pelan.
 
 ## Siapa yang layak?
 
-Secara umum, i-Lindung terbuka kepada ahli KWSP yang mempunyai simpanan mencukupi dalam akaun yang layak dan memenuhi had umur yang ditetapkan oleh penyedia pelan. Syarat kelayakan terperinci, termasuk akaun mana yang digunakan, boleh berubah, jadi semak maklumat terkini di laman web rasmi KWSP.
+Secara umum, i-Lindung terbuka kepada ahli KWSP yang mempunyai simpanan mencukupi dalam akaun yang layak dan memenuhi had umur yang ditetapkan oleh penyedia pelan. Sumbangan dipotong secara tahunan daripada **Akaun Sejahtera KWSP (Akaun 2)**, dan pelan boleh diperbaharui sehingga umur 75 tahun. Syarat kelayakan terperinci boleh berubah, jadi semak maklumat terkini di laman web rasmi KWSP.
 
 ## Cara memohon (gambaran umum)
 
@@ -39,6 +47,8 @@ Secara umum, i-Lindung terbuka kepada ahli KWSP yang mempunyai simpanan mencukup
 3. Bandingkan pelan yang ditawarkan oleh penyedia
 4. Pilih pelan dan jumlah perlindungan yang sesuai
 5. Baca dokumen produk, isi maklumat yang diperlukan dan sahkan pembelian
+
+Jika anda mendaftar melalui saya, gunakan **kod affiliate CG2742**. Anggaran sumbangan mengikut umur boleh disemak di [caliph.biz/p/CG2742](https://caliph.biz/p/CG2742).
 
 Jika anda perlukan bantuan memahami pilihan pelan atau langkah-langkahnya, anda boleh berbincang dengan rakan affiliate i-Lindung.
 
