@@ -477,3 +477,6 @@ nav#nav a.dd::after{content:"";display:inline-block;width:6px;height:6px;border:
 .join-box img{width:170px;height:170px;border-radius:10px;flex:none}
 @media(max-width:600px){.join-box{flex-direction:column;text-align:center}}
 .svc-tile.soon{opacity:.75;cursor:default}.svc-tile.soon:hover{transform:none}
+.req-list{display:grid;gap:10px;margin:14px 0}
+.req-list div{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.req-list .dot{grid-row:span 2;min-width:84px}.req-list b{font-size:16px}.req-list span:not(.dot){font-size:14.5px;color:var(--soft)}
