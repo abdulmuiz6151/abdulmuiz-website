@@ -209,3 +209,18 @@
     } else load();
   }
 }
+
+/* kilauan butang kalkulator: selaraskan supaya satu garis bergerak serentak merentasi semua butang */
+{
+  const box = document.querySelector('.calc-body');
+  if (box) {
+    const sync = () => {
+      const b = box.getBoundingClientRect();
+      box.querySelectorAll('.calc-go, .calc-links a').forEach(el => {
+        el.style.setProperty('--x', (el.getBoundingClientRect().left - b.left) + 'px');
+        el.style.setProperty('--w', b.width + 'px');
+      });
+    };
+    sync(); addEventListener('resize', sync);
+  }
+}

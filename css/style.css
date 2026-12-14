@@ -335,15 +335,16 @@ nav#nav a.dd::after{content:"";display:inline-block;width:6px;height:6px;border:
 .calc-go{display:block;margin:14px 0 0;padding:12px 14px;border-radius:12px;background:var(--navy);color:#fff;font-weight:700;font-size:14px;text-decoration:none;line-height:1.4}
 .calc-go{position:relative;overflow:hidden;box-shadow:0 4px 14px rgba(11,31,75,.3);transition:transform .15s,background .15s}
 .calc-go:hover{background:var(--navy2);transform:translateY(-2px)}
-.calc-go::before{content:"";position:absolute;top:0;left:-60%;width:35%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);animation:shine 7s linear infinite;animation-delay:1.2s}
+.calc-go::before{content:"";position:absolute;top:0;left:0;width:70px;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-120px) skewX(-20deg);animation:shine 7s linear infinite;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.calc-go::before{animation:none}}
 .calc-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .calc-links a{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;min-height:48px;padding:8px 12px;border:1px solid #b8892a;border-radius:10px;font-size:13px;font-weight:800;text-decoration:none;color:var(--navy);background:linear-gradient(135deg,#f7e08f 0%,#e6bd55 35%,#c9952e 65%,#f2cf6b 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 3px 10px rgba(180,130,30,.3);transition:transform .15s,box-shadow .15s}
 .calc-links a::after{content:"→";font-weight:800}
-.calc-links a::before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:shine 7s linear infinite}
-.calc-links a:nth-child(2)::before{animation-delay:.6s}
+.calc-links a::before{content:"";position:absolute;top:0;left:0;width:70px;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:translateX(-120px) skewX(-20deg);animation:shine 7s linear infinite;pointer-events:none}
+
 .calc-links a:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 6px 16px rgba(180,130,30,.4)}
-@keyframes shine{0%,35%{left:-60%}100%{left:130%}}
+/* satu garis kilauan sama untuk semua butang: --x = kedudukan butang dari kiri kotak, --w = lebar kotak (diset oleh main.js) */
+@keyframes shine{0%,35%{transform:translateX(calc(-120px - var(--x,0px))) skewX(-20deg)}100%{transform:translateX(calc(var(--w,400px) + 40px - var(--x,0px))) skewX(-20deg)}}
 @media(prefers-reduced-motion:reduce){.calc-links a::before{animation:none}}
 
 /* media sosial */
