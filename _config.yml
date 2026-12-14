@@ -76,3 +76,7 @@ exclude: [README.md, CNAME, Gemfile, Gemfile.lock, tools, _site_preview]
 
 # Google Analytics 4: isi Measurement ID (G-XXXXXXXXXX). Kosong = tiada analitik.
 google_analytics: "G-6XN1Z5RL3B"
+
+# Ruangan komen artikel (Cusdis). Kosong = tiada ruangan komen.
+comments:
+  cusdis_app_id: ""

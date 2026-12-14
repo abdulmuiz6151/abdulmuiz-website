@@ -27,6 +27,14 @@ layout: default
       <div><span class="au-k">Ditulis oleh</span><b>{{ site.author.name }}</b><p class="au-r">Wakil Pemasaran, Astute Fund Management · Rakan Affiliate i-Lindung KWSP · Life Planner, AIA Public Takaful</p><p class="au-c">WhatsApp: <a href="https://wa.me/{{ site.contact.whatsapp }}" target="_blank" rel="noopener">{{ site.contact.whatsapp_display }}</a></p></div>
     </aside>
     <aside class="post-note"><strong>Penafian:</strong> Artikel ini ditulis oleh {{ site.author.name }} untuk tujuan pendidikan dan maklumat umum sahaja. Segala pendapat dan pandangan di dalamnya ialah pandangan peribadi penulis, bukan maklumat atau pendirian rasmi mana-mana syarikat, dan bukan nasihat kewangan atau pelaburan. Untuk maklumat rasmi, sila rujuk laman web rasmi syarikat dan dokumen produk (seperti prospektus, Lembaran Penerangan Produk atau sijil takaful) sebelum membuat keputusan.</aside>
+    {% if site.comments.cusdis_app_id and site.comments.cusdis_app_id != "" %}
+    <section class="post-comments" id="komen">
+      <h2>Komen &amp; Soalan</h2>
+      <p class="muted small">Komen akan dipaparkan selepas disemak. Jangan kongsi maklumat sulit seperti No. KP atau butiran akaun. Untuk soalan peribadi, sila <a href="https://wa.me/{{ site.contact.whatsapp }}">WhatsApp saya</a>.</p>
+      <div id="cusdis_thread" data-host="https://cusdis.com" data-app-id="{{ site.comments.cusdis_app_id }}" data-page-id="{{ page.url }}" data-page-url="{{ page.url | absolute_url }}" data-page-title="{{ page.title | escape }}"></div>
+      <script async defer src="https://cusdis.com/js/cusdis.es.js"></script>
+    </section>
+    {% endif %}
   </div>
   {% assign rel = site.posts | where_exp: "x", "x.url != page.url" | slice: 0, 3 %}
   {% if rel.size > 0 %}
