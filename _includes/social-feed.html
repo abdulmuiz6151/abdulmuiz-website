@@ -1,0 +1,44 @@
+{% assign f = site.social_feed %}
+<section class="sec social-sec" id="media-sosial">
+  <div class="wrap">
+    <div class="head"><h2>Kandungan terkini di media sosial</h2><span class="more">Klik untuk ikuti saya</span></div>
+    <div class="feeds">
+      <article class="feed fb">
+        <a class="fhd" href="{{ site.social_links.facebook }}" target="_blank" rel="noopener"><span class="fi">f</span><b>Facebook</b><em>Ikuti →</em></a>
+        <div class="fbody">
+          {% if f.facebook_page != "" %}
+          <iframe data-src="https://www.facebook.com/plugins/page.php?href={{ f.facebook_page | uri_escape }}&tabs=timeline&width=340&height=480&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false" width="340" height="480" title="Hantaran terkini Facebook" loading="lazy" allow="encrypted-media"></iframe>
+          {% else %}{% include feed-fallback.html net="Facebook" url=site.social_links.facebook handle="Abdul Mu'iz" %}{% endif %}
+        </div>
+      </article>
+      <article class="feed tt">
+        <a class="fhd" href="{{ site.social_links.tiktok }}" target="_blank" rel="noopener"><span class="fi">♪</span><b>TikTok</b><em>Ikuti →</em></a>
+        <div class="fbody">
+          {% if f.tiktok_user != "" %}
+          <div class="lazy-embed" data-kind="tiktok" data-user="{{ f.tiktok_user }}">{% capture h %}@{{ f.tiktok_user }}{% endcapture %}{% include feed-fallback.html net="TikTok" url=site.social_links.tiktok handle=h %}</div>
+          {% else %}{% include feed-fallback.html net="TikTok" url=site.social_links.tiktok handle="TikTok" %}{% endif %}
+        </div>
+      </article>
+      <article class="feed ig">
+        <a class="fhd" href="{{ site.social_links.instagram }}" target="_blank" rel="noopener"><span class="fi">◎</span><b>Instagram</b><em>Ikuti →</em></a>
+        <div class="fbody">
+          {% capture h %}@{{ f.instagram_user }}{% endcapture %}
+          {% if f.instagram_behold_id != "" %}
+          <div class="lazy-embed" data-kind="behold" data-id="{{ f.instagram_behold_id }}">{% include feed-fallback.html net="Instagram" url=site.social_links.instagram handle=h %}</div>
+          {% else %}{% include feed-fallback.html net="Instagram" url=site.social_links.instagram handle=h %}{% endif %}
+        </div>
+      </article>
+      <article class="feed yt">
+        {% if site.social_links.youtube != "" %}<a class="fhd" href="{{ site.social_links.youtube }}" target="_blank" rel="noopener">{% else %}<div class="fhd">{% endif %}<span class="fi">▶</span><b>YouTube</b><em>{% if site.social_links.youtube != "" %}Langgan →{% else %}Akan datang{% endif %}</em>{% if site.social_links.youtube != "" %}</a>{% else %}</div>{% endif %}
+        <div class="fbody">
+          {% if f.youtube_channel_id != "" %}
+          {% assign uu = f.youtube_channel_id | replace_first: "UC", "UU" %}
+          <iframe data-src="https://www.youtube-nocookie.com/embed/videoseries?list={{ uu }}" title="Video terkini YouTube" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+          {% else %}
+          <div class="ffb"><span class="big">▶</span><p><b>Saluran YouTube akan datang</b>Video pengenalan "Kenali Mu'iz", unit amanah dan i-Lindung sedang dirakam.</p></div>
+          {% endif %}
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,73 @@
+# ===== Tetapan utama laman (edit di sini) =====
+title: "Abdul Mu'iz"
+tagline: "Your Financial Knowledge Hub"
+description: "Hab ilmu kewangan dalam Bahasa Melayu: pelaburan unit amanah, perlindungan takaful, i-Lindung KWSP dan persediaan persaraan, diterangkan dengan mudah."
+url: "https://abdulmuiz.my"
+baseurl: ""
+lang: ms
+locale: ms_MY
+timezone: Asia/Kuala_Lumpur
+
+author:
+  name: "Abdul Mu'iz Abu Bakar"
+  url: "https://abdulmuiz.my/"
+
+# Hubungan & media sosial (kosongkan untuk sembunyikan ikon)
+contact:
+  whatsapp: "601112118547"          # format antarabangsa tanpa +
+  whatsapp_display: "011-1211 8547"
+  email: "abdulmuiz.astute@gmail.com"
+  web3forms_key: ""               # access key dari web3forms.com (kosong = borang buka WhatsApp)
+  wa_message: "Assalamualaikum Mu'iz, saya dapat maklumat dari abdulmuiz.my dan ingin bertanya tentang "
+social_links:
+  facebook: "https://www.facebook.com/share/1EDcEF8Kvv/"
+  instagram: "https://www.instagram.com/muiz.astutemr/"
+  tiktok: "https://www.tiktok.com/@muiz.astute_marketingrep"
+  youtube: ""
+  linkedin: ""
+
+# Laman rasmi produk (dipaparkan di footer & halaman Penafian)
+official_links:
+  - name: "Astute Fund Management Berhad"
+    url: "https://www.astute.com.my/"
+  - name: "KWSP i-Lindung"
+    url: "https://www.kwsp.gov.my/en/member/healthcare/i-lindung"
+  - name: "AIA PUBLIC Takaful Bhd."
+    url: "https://www.aia.com.my/en/about-aia/about-aiatakaful.html"
+
+# Paparan kandungan terkini media sosial (Laman Utama). Kosongkan = kotak pautan biasa.
+social_feed:
+  facebook_page: ""        # URL Facebook PAGE sebenar, cth https://www.facebook.com/abdulmuiz.my (plugin hanya untuk Page, bukan profil peribadi)
+  tiktok_user: "muiz.astute_marketingrep"
+  instagram_behold_id: ""  # Feed ID percuma dari behold.so (Instagram tiada embed rasmi untuk feed)
+  instagram_user: "muiz.astutemr"
+  youtube_channel_id: ""   # cth UCxxxx; video terkini dipapar automatik
+
+# SEO
+logo: /assets/logo-am.png
+image: /assets/og-default.jpg
+social:
+  name: "Abdul Mu'iz Abu Bakar"
+  links:
+    - "https://www.facebook.com/share/1EDcEF8Kvv/"
+    - "https://www.instagram.com/muiz.astutemr/"
+    - "https://www.tiktok.com/@muiz.astute_marketingrep"
+# Selepas daftar Google Search Console, tampal kod pengesahan di sini:
+webmaster_verifications:
+  google: ""
+
+# Artikel: URL bersih seperti /ilmu-kewangan/apa-itu-unit-amanah/
+permalink: /ilmu-kewangan/:title/
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-feed
+feed:
+  path: /ilmu-kewangan/feed.xml
+
+markdown: kramdown
+exclude: [README.md, CNAME, Gemfile, Gemfile.lock, tools, _site_preview]

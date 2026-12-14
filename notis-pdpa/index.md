@@ -1,0 +1,57 @@
+---
+layout: page
+title: "Notis Privasi (PDPA)"
+description: "Notis privasi abdulmuiz.my selaras dengan Akta Perlindungan Data Peribadi 2010: data yang dikumpul, tujuan, hak anda dan cara menghubungi."
+permalink: /notis-pdpa/
+updated: "14 Disember 2026"
+---
+
+Notis ini menerangkan cara Abdul Mu'iz Abu Bakar ("saya") mengumpul dan menggunakan data peribadi anda melalui laman web abdulmuiz.my, selaras dengan **Akta Perlindungan Data Peribadi 2010 (Akta 709)**.
+
+## 1. Data yang dikumpul
+
+Saya hanya mengumpul data yang anda berikan sendiri, iaitu:
+
+- **Nama, nombor telefon, topik dan mesej** yang anda isi dalam borang "Hubungi Saya", yang dihantar kepada saya melalui WhatsApp;
+- Maklumat yang anda kongsi semasa berhubung dengan saya melalui WhatsApp, emel atau media sosial.
+
+Kalkulator di laman ini dikira dalam pelayar anda sendiri. **Angka yang anda masukkan tidak dihantar atau disimpan** oleh saya, kecuali jika anda memilih untuk menghantarnya melalui butang WhatsApp.
+
+## 2. Tujuan penggunaan
+
+Data anda digunakan untuk:
+
+1. Membalas pertanyaan anda;
+2. Memberi maklumat tentang produk atau perkhidmatan yang anda minta;
+3. Membantu proses permohonan produk, jika anda bersetuju untuk meneruskannya;
+4. Mematuhi keperluan undang-undang dan peraturan.
+
+## 3. Pendedahan kepada pihak ketiga
+
+Saya **tidak menjual atau menyewakan** data peribadi anda. Data anda hanya dikongsi dengan pengeluar produk yang berkaitan (seperti Astute Fund Management Berhad, AIA PUBLIC Takaful Bhd. atau KWSP / i-Lindung) apabila perlu untuk memproses permohonan yang anda setujui, atau apabila dikehendaki oleh undang-undang.
+
+## 4. Kuki dan perkhidmatan pihak ketiga
+
+Laman ini tidak menggunakan kuki pengiklanan. Walau bagaimanapun, kandungan yang dipaparkan daripada pihak ketiga (seperti Google Fonts, TikTok, Facebook, Instagram dan YouTube) mungkin mengumpul data mengikut dasar privasi masing-masing.
+
+## 5. Penyimpanan dan keselamatan
+
+Data anda disimpan hanya selama yang perlu untuk tujuan di atas dan dilindungi dengan langkah keselamatan yang munasabah.
+
+## 6. Hak anda
+
+Anda berhak untuk:
+
+- Meminta akses kepada data peribadi anda;
+- Meminta pembetulan data yang tidak tepat;
+- Menarik balik persetujuan atau meminta saya berhenti menghubungi anda pada bila-bila masa.
+
+## 7. Hubungi saya
+
+Untuk sebarang permintaan berkaitan data peribadi, hubungi:
+
+**Abdul Mu'iz Abu Bakar**
+WhatsApp: [{{ site.contact.whatsapp_display }}](https://wa.me/{{ site.contact.whatsapp }})
+Emel: [{{ site.contact.email }}](mailto:{{ site.contact.email }})
+
+Notis ini mungkin dikemas kini dari semasa ke semasa. Versi terkini sentiasa dipaparkan di halaman ini.

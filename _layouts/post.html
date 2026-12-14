@@ -1,0 +1,38 @@
+---
+layout: default
+---
+{% case page.category %}{% when "Pelaburan" %}{% assign c = "grow" %}{% when "Perlindungan" %}{% assign c = "protect" %}{% else %}{% assign c = "secure" %}{% endcase %}
+<article class="post">
+  <header class="post-hero">
+    <div class="wrap narrow">
+      <nav class="crumbs" aria-label="Laluan"><a href="{{ '/' | relative_url }}">Utama</a> <span>/</span> <a href="{{ '/ilmu-kewangan/' | relative_url }}">Ilmu Kewangan</a> <span>/</span> <span>{{ page.category }}</span></nav>
+      <span class="tag {{ c }} inline">{{ page.category }}</span>
+      <h1>{{ page.title }}</h1>
+      <p class="post-lead">{{ page.description }}</p>
+      <p class="byline">Oleh <b>{{ site.author.name }}</b> · <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d/%-m/%Y" }}</time> · {% assign w = content | number_of_words %}{{ w | divided_by: 200 | at_least: 1 }} min bacaan</p>
+    </div>
+  </header>
+  <div class="wrap narrow post-body">
+    {{ content }}
+    <aside class="post-note"><strong>Penafian:</strong> Artikel ini untuk tujuan pendidikan dan maklumat umum sahaja, bukan nasihat kewangan atau pelaburan. Sila rujuk dokumen rasmi produk (seperti prospektus, Lembaran Penerangan Produk atau sijil takaful) sebelum membuat keputusan.</aside>
+    <aside class="author">
+      <img src="{{ '/assets/photos/muiz-suit-half-body-sq.jpg' | relative_url }}" alt="Abdul Mu'iz Abu Bakar" width="96" height="96" loading="lazy">
+      <div><b>{{ site.author.name }}</b><p>Berkongsi ilmu kewangan dalam Bahasa Melayu melalui abdulmuiz.my. Ada soalan tentang artikel ini? <a href="https://wa.me/{{ site.contact.whatsapp }}?text={{ site.contact.wa_message | append: page.title | uri_escape }}" target="_blank" rel="noopener">Tanya melalui WhatsApp</a>.</p></div>
+    </aside>
+  </div>
+  {% assign rel = site.posts | where_exp: "x", "x.url != page.url" | slice: 0, 3 %}
+  {% if rel.size > 0 %}
+  <section class="sec tint">
+    <div class="wrap">
+      <div class="head"><h2>Artikel lain</h2><a class="more" href="{{ '/ilmu-kewangan/' | relative_url }}">Lihat semua artikel →</a></div>
+      <div class="articles">{% for p in rel %}{% include post-card.html post=p %}{% endfor %}</div>
+    </div>
+  </section>
+  {% endif %}
+</article>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+ {"@type":"ListItem","position":1,"name":"Utama","item":"{{ site.url }}/"},
+ {"@type":"ListItem","position":2,"name":"Ilmu Kewangan","item":"{{ site.url }}/ilmu-kewangan/"},
+ {"@type":"ListItem","position":3,"name":{{ page.title | jsonify }},"item":"{{ page.url | absolute_url }}"}]}
+</script>

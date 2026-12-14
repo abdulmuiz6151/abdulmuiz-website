@@ -1,0 +1,31 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% seo %}
+<meta name="claude:search" content="Laman web abdulmuiz.my, hab ilmu kewangan dalam Bahasa Melayu dengan tema biru laut dan emas. Pelawat membaca artikel Ilmu Kewangan, mencuba kalkulator persaraan dan pertumbuhan pelaburan untuk pendidikan, dan menghubungi melalui WhatsApp. Gaya seperti laman jenama perunding kewangan atau blog kewangan peribadi.">
+{% if site.webmaster_verifications.google != "" %}<meta name="google-site-verification" content="{{ site.webmaster_verifications.google }}">{% endif %}
+<link rel="icon" href="{{ '/assets/favicon-48.png' | relative_url }}" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="{{ '/assets/apple-touch-icon.png' | relative_url }}">
+<meta name="theme-color" content="#0b1f4b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;0,800;1,800;1,900&family=Inter:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/css/style.css' | relative_url }}">
+{% feed_meta %}
+{% if page.url == "/" %}
+<link rel="preload" as="image" href="{{ '/assets/photos/muiz-hero-cutout.webp' | relative_url }}" fetchpriority="high">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "{{ site.author.name }}",
+  "url": "{{ site.url }}/",
+  "image": "{{ site.url }}/assets/photos/muiz-suit-half-body.jpg",
+  "email": "mailto:{{ site.contact.email }}",
+  "telephone": "+{{ site.contact.whatsapp }}",
+  "knowsLanguage": ["ms", "en"],
+  "knowsAbout": ["Pelaburan unit amanah", "Takaful", "i-Lindung KWSP", "Perancangan persaraan", "Literasi kewangan"],
+  "address": { "@type": "PostalAddress", "addressCountry": "MY" },
+  "sameAs": [{% for l in site.social.links %}"{{ l }}"{% unless forloop.last %}, {% endunless %}{% endfor %}]
+}
+</script>
+{% endif %}

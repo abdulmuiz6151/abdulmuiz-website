@@ -1,0 +1,24 @@
+---
+layout: default
+title: "Ilmu Kewangan: Artikel Pelaburan, Takaful & Persaraan"
+description: "Koleksi artikel ilmu kewangan dalam Bahasa Melayu: asas pelaburan unit amanah, takaful dan perlindungan keluarga, serta persediaan persaraan. Ditulis dengan bahasa yang mudah."
+---
+<section class="blog-hero">
+  <div class="wrap">
+    <nav class="crumbs light" aria-label="Laluan"><a href="{{ '/' | relative_url }}">Utama</a> <span>/</span> <span>Ilmu Kewangan</span></nav>
+    <h1>Ilmu Kewangan</h1>
+    <p>Artikel ringkas dan mudah difahami tentang pelaburan, perlindungan dan persaraan. Untuk pendidikan, supaya anda boleh membuat keputusan sendiri dengan lebih yakin.</p>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    {% assign cats = site.posts | map: "category" | uniq %}
+    <div class="filters" role="group" aria-label="Tapis mengikut topik">
+      <button type="button" aria-pressed="true" data-f="">Semua</button>
+      {% for c in cats %}<button type="button" aria-pressed="false" data-f="{{ c }}">{{ c }}</button>{% endfor %}
+    </div>
+    <div class="articles grid-all" id="postList">
+      {% for p in site.posts %}{% include post-card.html post=p %}{% endfor %}
+    </div>
+  </div>
+</section>

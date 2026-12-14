@@ -1,0 +1,9 @@
+{% assign p = include.post %}
+{% case p.category %}{% when "Pelaburan" %}{% assign c = "grow" %}{% when "Perlindungan" %}{% assign c = "protect" %}{% else %}{% assign c = "secure" %}{% endcase %}
+<article class="art" data-cat="{{ p.category }}">
+  <a href="{{ p.url | relative_url }}" class="art-link">
+    <div class="thumb">{% if p.thumb %}<img src="{{ p.thumb | relative_url }}" alt="" loading="lazy" width="300" height="170">{% endif %}<span class="tag {{ c }}">{{ p.category }}</span></div>
+    <h3>{{ p.title }}</h3>
+    <p class="meta"><time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%-d/%-m/%Y" }}</time> · {% assign w = p.content | number_of_words %}{{ w | divided_by: 200 | at_least: 1 }} min bacaan</p>
+  </a>
+</article>

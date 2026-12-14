@@ -1,0 +1,114 @@
+---
+layout: default
+title: "Kalkulator Kewangan: Persaraan, Pertumbuhan Pelaburan & Kelayakan Pelaburan KWSP"
+description: "Kira sasaran persaraan anda, anggaran pertumbuhan pelaburan (sekali gus, bulanan atau tahunan) dan jumlah kelayakan pelaburan KWSP mengikut umur. Untuk tujuan pendidikan."
+---
+<section class="blog-hero">
+  <div class="wrap">
+    <nav class="crumbs light" aria-label="Laluan"><a href="{{ '/' | relative_url }}">Utama</a> <span>/</span> <span>Kalkulator</span></nav>
+    <h1>Kalkulator Kewangan</h1>
+    <p>Masukkan angka anda sendiri dan lihat bagaimana masa, simpanan dan kadar andaian memberi kesan. Semua pengiraan dibuat dalam pelayar anda; tiada data dihantar ke mana-mana.</p>
+  </div>
+</section>
+
+<section class="sec calc-page">
+  <div class="wrap">
+    <div class="ctabs" role="tablist" aria-label="Pilih kalkulator">
+      <a role="tab" href="#persaraan" data-t="persaraan">Persaraan</a>
+      <a role="tab" href="#pelaburan" data-t="pelaburan">Pertumbuhan Pelaburan</a>
+      <a role="tab" href="#kwsp" data-t="kwsp">Kelayakan Pelaburan KWSP</a>
+    </div>
+
+    <!-- PERSARAAN -->
+    <div class="cpanel" data-p="persaraan">
+      <form class="cform" onsubmit="return false">
+        <h2>1. Berapa yang anda perlukan?</h2>
+        <div class="g2">
+          <label>Umur sekarang<input id="p_age" type="number" inputmode="numeric" value="30" min="18" max="70"></label>
+          <label>Umur bersara<input id="p_ret" type="number" inputmode="numeric" value="60" min="40" max="75"></label>
+          <label>Perbelanjaan bulanan semasa bersara (nilai hari ini, RM)<input id="p_exp" type="number" inputmode="numeric" value="3000" step="100"></label>
+          <label>Jangka tempoh persaraan (tahun)<input id="p_yrs" type="number" inputmode="numeric" value="20" min="1" max="50"></label>
+          <label>Kadar inflasi andaian (% setahun)<input id="p_inf" type="number" inputmode="decimal" value="3" step="0.5" min="0" max="10"></label>
+        </div>
+        <h2>2. Simpanan & pelaburan anda</h2>
+        <div class="g2">
+          <label>Simpanan / pelaburan sedia ada (RM)<input id="p_lump" type="number" inputmode="numeric" value="60000" step="1000"></label>
+          <label>Kekerapan tambahan
+            <select id="p_mode"><option value="12">Bulanan</option><option value="1" selected>Tahunan</option><option value="0">Tiada tambahan</option></select>
+          </label>
+          <label>Jumlah tambahan setiap kali (RM)<input id="p_add" type="number" inputmode="numeric" value="15000" step="100"></label>
+          <label>Kadar pulangan andaian (% setahun)<input id="p_rate" type="number" inputmode="decimal" value="6" step="0.5" min="0" max="15"></label>
+        </div>
+      </form>
+      <div class="cres" aria-live="polite">
+        <div class="kpis">
+          <div><span>Sasaran persaraan (selepas inflasi)</span><b id="p_target">-</b><small id="p_target0"></small></div>
+          <div><span>Anggaran nilai pada umur <em id="p_retAge">60</em></span><b id="p_fv" class="gr">-</b><small id="p_put"></small></div>
+        </div>
+        <div class="meter"><i id="p_bar"></i></div>
+        <p class="story" id="p_story"></p>
+        <div class="plan" id="p_plan"></div>
+        <div class="bars" id="p_chart" aria-label="Anggaran nilai mengikut umur"></div>
+      </div>
+    </div>
+
+    <!-- PELABURAN -->
+    <div class="cpanel" data-p="pelaburan" hidden>
+      <form class="cform" onsubmit="return false">
+        <h2>Butiran pelaburan</h2>
+        <div class="g2">
+          <label>Modal permulaan / sekali gus (RM)<input id="i_lump" type="number" inputmode="numeric" value="10000" step="1000"></label>
+          <label>Kekerapan tambahan
+            <select id="i_mode"><option value="12" selected>Bulanan</option><option value="1">Tahunan</option><option value="0">Tiada tambahan</option></select>
+          </label>
+          <label>Jumlah tambahan setiap kali (RM)<input id="i_add" type="number" inputmode="numeric" value="500" step="50"></label>
+          <label>Tempoh (tahun)<input id="i_yrs" type="number" inputmode="numeric" value="15" min="1" max="50"></label>
+          <label>Kadar pulangan andaian (% setahun)<input id="i_rate" type="number" inputmode="decimal" value="5" step="0.5" min="0" max="15"></label>
+        </div>
+      </form>
+      <div class="cres" aria-live="polite">
+        <div class="kpis three">
+          <div><span>Anggaran nilai akhir</span><b id="i_fv" class="gr">-</b></div>
+          <div><span>Jumlah modal anda</span><b id="i_put">-</b></div>
+          <div><span>Anggaran pertumbuhan</span><b id="i_gain" class="gd">-</b></div>
+        </div>
+        <p class="story" id="i_story"></p>
+        <div class="legend"><span class="k1">Modal anda</span><span class="k2">Pertumbuhan (andaian)</span></div>
+        <div class="bars" id="i_chart"></div>
+      </div>
+    </div>
+
+    <!-- KWSP -->
+    <div class="cpanel" data-p="kwsp" hidden>
+      <form class="cform" onsubmit="return false">
+        <h2>Kelayakan Skim Pelaburan Ahli KWSP</h2>
+        <div class="g2">
+          <label>Umur anda<input id="k_age" type="number" inputmode="numeric" value="35" min="18" max="60"></label>
+          <label>Baki Akaun Persaraan (dahulu Akaun 1, RM)<input id="k_bal" type="number" inputmode="numeric" value="80000" step="1000"></label>
+        </div>
+        <p class="hint">Semak baki terkini anda dalam aplikasi KWSP i-Akaun.</p>
+      </form>
+      <div class="cres" aria-live="polite">
+        <div class="kpis three">
+          <div><span>Baki Akaun Persaraan</span><b id="k_b">-</b></div>
+          <div><span>Simpanan Asas umur <em id="k_a">35</em> <small id="k_eff"></small></span><b id="k_req">-</b></div>
+          <div><span>Anggaran jumlah layak dilabur</span><b id="k_out" class="gr">-</b></div>
+        </div>
+        <p class="formula" id="k_formula"></p>
+        <p class="story" id="k_story"></p>
+        <details class="tbl">
+          <summary>Lihat jadual Simpanan Asas mengikut umur</summary>
+          <p class="hint">Sumber: <span id="k_src"></span>. Sila sahkan angka terkini di <a href="https://www.kwsp.gov.my" target="_blank" rel="noopener">kwsp.gov.my</a>.</p>
+          <div class="sa-grid" id="k_grid"></div>
+        </details>
+      </div>
+    </div>
+
+    <p class="calc-note big"><strong>Penafian:</strong> Kalkulator ini untuk tujuan pendidikan sahaja. Hasil ialah pengiraan matematik berdasarkan andaian yang anda masukkan, bukan jaminan pulangan, unjuran mana-mana produk atau nasihat kewangan. Pelaburan boleh naik dan turun, dan prestasi lalu tidak menjamin prestasi masa hadapan. Syarat kelayakan KWSP tertakluk kepada peraturan KWSP yang berkuat kuasa.</p>
+    <div class="calc-cta">
+      <p>Mahu bincang hasil pengiraan anda?</p>
+      <a class="wa-btn" id="calcWa" data-wa="{{ site.contact.whatsapp }}" href="https://wa.me/{{ site.contact.whatsapp }}?text={{ "Assalamualaikum Mu'iz, saya baru guna kalkulator di abdulmuiz.my dan ingin bertanya." | uri_escape }}" target="_blank" rel="noopener">WhatsApp saya <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+<script>window.SIMPANAN_ASAS = {{ site.data.simpanan_asas.jadual | jsonify }};</script>
