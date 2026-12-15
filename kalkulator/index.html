@@ -3,14 +3,37 @@ layout: default
 title: "Kalkulator Kewangan: Persaraan, Pertumbuhan Pelaburan & Kelayakan Pelaburan KWSP"
 description: "Kira sasaran persaraan anda, anggaran pertumbuhan pelaburan (sekali gus, bulanan atau tahunan) dan jumlah kelayakan pelaburan KWSP mengikut umur. Untuk tujuan pendidikan."
 ---
-<section class="blog-hero">
-  <div class="wrap">
-    <nav class="crumbs light" aria-label="Laluan"><a href="{{ '/' | relative_url }}">Utama</a> <span>/</span> <span>Kalkulator</span></nav>
-    <h1>Kalkulator Kewangan</h1>
-    <p>Masukkan angka anda sendiri dan lihat bagaimana masa, simpanan dan kadar andaian memberi kesan. Semua pengiraan dibuat dalam pelayar anda; tiada data dihantar ke mana-mana.</p>
-  </div>
-</section>
-
+<link rel="stylesheet" href="/css/cal00.css">
+<div class="calhub">
+  <section class="ch-hero">
+    <div class="ch-inner">
+      <img src="/assets/photos/muiz-hero-cutout.webp" width="719" height="1090" alt="Abdul Muiz" fetchpriority="high">
+      <h1 lang="en">Financial Calculator Hub</h1>
+      <div class="ch-pitch" lang="en">Plan Smarter. Invest Better.<br><em>Protect Your Future.</em></div>
+      <p>Empat kalkulator kewangan interaktif untuk membantu anda merancang persaraan, mengoptimumkan pelaburan, memanfaatkan KWSP dan melindungi keluarga tersayang.</p>
+      <div class="ch-pillars" lang="en">
+        {% assign subtitles = 'Your Wealth|Your Future|Your Family' | split: '|' %}
+        {% for item in site.data.pillars %}<div>{% include cal-symbol.html name=item.key %}<span><b>{{ item.key | capitalize }}</b>{{ subtitles[forloop.index0] }}</span></div>{% endfor %}
+      </div>
+    </div>
+  </section>
+  <section class="ch-list ch-inner">
+    <h2>Pilih Kalkulator Kewangan Anda</h2>
+    <div class="ch-grid">
+      {% for c in site.data.cal00 %}
+      <article>
+        <img width="623" height="623" src="/assets/cal00/{{ c.image }}.webp" alt="{{ c.alt }}">
+        <h3>{% include cal-symbol.html name=c.icon %}{{ c.title | escape }}</h3>
+        <p>{{ c.text }}</p>
+        {% if c.note %}<small>{{ c.note }}</small>{% endif %}
+        {% if c.link %}<a href="#{{ c.link }}" data-select="{{ c.link }}">{{ c.action }} <span aria-hidden="true">→</span></a>
+        {% else %}<span class="ch-soon">{{ c.action }} · Akan datang</span>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+<div id="ch-tools" tabindex="-1">
 <section class="sec calc-page">
   <div class="wrap">
     <div class="ctabs" role="tablist" aria-label="Pilih kalkulator">
@@ -111,4 +134,17 @@ description: "Kira sasaran persaraan anda, anggaran pertumbuhan pelaburan (sekal
     </div>
   </div>
 </section>
+</div>
+<section class="calhub ch-benefits">
+  <h2>Kelebihan Kalkulator Kami</h2>
+  <ul class="ch-inner">
+    <li>{% include cal-symbol.html name="desktop" %}Mudah Digunakan</li>
+    <li>{% include cal-symbol.html name="chart" %}Analisis Jelas &amp; Praktikal</li>
+    <li>{% include cal-symbol.html name="pdf" %}Laporan Peribadi (PDF)<small>Akan datang</small></li>
+    <li>{% include cal-symbol.html name="mobile" %}Mesra Telefon Bimbit</li>
+    <li>{% include cal-symbol.html name="protect" %}Sesi Perkongsian Kewangan</li>
+  </ul>
+</section>
+{% include am-cta-001.html %}
 <script>window.SIMPANAN_ASAS = {{ site.data.simpanan_asas.jadual | jsonify }};</script>
+<script defer src="/js/cal00.js"></script>

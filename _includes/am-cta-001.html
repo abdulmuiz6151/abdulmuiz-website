@@ -1,0 +1,35 @@
+<link rel="stylesheet" href="/css/am-cta.css">
+<section class="am-invite" aria-label="Sesi bersama Abdul Muiz">
+  <div class="am-meet">
+    <img loading="lazy" width="960" height="960" src="/assets/cal00/coffee.webp" alt="Abdul Muiz bersama secawan kopi">
+    <div class="am-person">
+      <div class="am-quote">
+        <h2>“Jom kita walkthrough<br>hasil analisis ini bersama.”</h2>
+        Hanya 45 minit santai seperti coffee time. Kita bincangkan strategi yang bersesuaian dan langkah seterusnya untuk anda.
+      </div>
+      <div class="am-sign">Abdul Muiz</div>
+      <ul lang="en">
+        <li>Marketing Representative for Astute Fund Management</li>
+        <li>Marketing Affiliate for i-Lindung KWSP</li>
+        <li>Life Planner for AIA Public Takaful</li>
+      </ul>
+    </div>
+    <div class="am-panel">
+      <h2 lang="en">{% include cal-symbol.html name="date" %} Let’s Catch Up!</h2>
+      <ul><li>Sesi Perkongsian Kewangan</li><li>Hanya 45 Minit</li><li>Online / Bersemuka</li></ul>
+      <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Salam%20Muiz%2C%20saya%20ingin%20memohon%20sesi%20perkongsian%20kewangan%2045%20minit." data-am="appointment_click" aria-describedby="am-request">Book an Appointment</a>
+      <small id="am-request">Permohonan melalui WhatsApp sementara menunggu sistem tempahan. Masa perlu disahkan bersama.</small>
+      <a href="{{ site.contact.direct }}" data-am="whatsapp_click">WhatsApp Me<br>{{ site.contact.whatsapp_display }}</a>
+    </div>
+  </div>
+  <address>
+    <a href="tel:+{{ site.contact.whatsapp }}">{{ site.contact.whatsapp_display }}</a>
+    <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>
+    <a href="{{ site.url }}/">www.abdulmuiz.my</a>
+  </address>
+  <div class="am-line">Grow <span>• Secure •</span> Protect</div>
+</section>
+<script>
+document.currentScript.previousElementSibling.querySelectorAll('[data-am]').forEach(a =>
+  a.addEventListener('click', () => window.gtag?.('event', a.dataset.am)));
+</script>
