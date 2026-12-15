@@ -1,0 +1,153 @@
+/* Only the retirement view owns these styles. */
+#retirement{
+  --night:#021837;--ink-rp:#041d4b;--cream:#ffefc9;
+  --panel:linear-gradient(180deg,#097dd0 0,#073364 18%,#00132e 90%);
+  --edge:1px solid #b5c7df;--raised:0 3px 6px #001f5030;
+  background:linear-gradient(115deg,#fff,#e1efff 38%,#fff 58%,#e6f1ff);
+  color:var(--ink-rp);line-height:1.32;overflow-wrap:anywhere;
+}
+#retirement :is(input,button,select,summary,a):focus-visible{outline:3px solid #1972d0;outline-offset:2px;box-shadow:0 0 0 5px #fff}
+.rp-hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(circle at 18% 58%,#205083,transparent 28%),linear-gradient(130deg,#022553,#00122c 55%,#064580);color:white;text-align:center;padding:16px 0 26px;border-bottom:4px solid #edb11c}
+.rp-hero:after{content:"";position:absolute;inset:auto 0 -6px;height:28%;background:url(/assets/v2/wave.svg) center bottom/100% 100%;pointer-events:none;z-index:-1}
+.rp-owner,.rp-sunset{position:absolute;z-index:-2}
+.rp-owner{left:4%;height:125%;top:2%;width:20%;object-position:top;object-fit:contain}
+.rp-sunset{right:0;top:0;height:100%;width:37%;object-fit:cover;object-position:65% center;mask-image:linear-gradient(90deg,transparent,#000 35%),linear-gradient(#000 62%,transparent 98%);mask-composite:intersect}
+.rp-message{width:53%;margin-left:21%;position:relative}
+.rp-message h1,.rp-info h3{display:inline-block;background:var(--sun);color:#141000;padding:5px 28px;border-radius:28px;font:italic 900 clamp(18px,2vw,32px)/1.14 Montserrat,system-ui;box-shadow:0 3px 5px #02123169}
+.rp-message>div{font:italic 900 clamp(27px,3.32vw,58px)/1.04 Montserrat,system-ui;letter-spacing:-.04em;text-align:left;margin:6px auto;width:fit-content;text-shadow:0 3px 4px #001128}
+.rp-message em,.rp-cross strong,.rp-icons svg{color:#ffdc55}
+.rp-message p{margin:8px auto;max-width:46ch;font-size:clamp(15px,1.4vw,21px);font-weight:600;font-style:italic;text-shadow:0 1px 4px #00142b}
+.rp-icons{display:flex;position:relative;margin:14px 9% 0 24%;font-size:clamp(14px,1.36vw,20px);text-align:left;font-weight:700;line-height:1.04;text-shadow:1px 1px 3px #001021}
+.rp-icons span{display:flex;gap:10px;align-items:center;padding-inline:3%;flex:1}
+.rp-icons span+span{border-left:2px solid white}
+.rp-icons svg,.rp-benefits svg{width:clamp(32px,3.7vw,56px);flex-shrink:0;filter:drop-shadow(0 2px 0 #58330044)}
+.rp-wrap{max-width:1400px;margin:auto;padding:0 clamp(12px,2.3vw,34px) 22px}
+.rp-info,.rp-next,.rp-disclaimer{text-align:center}
+.rp-info h2,.rp-next{font:italic 900 clamp(23px,2.6vw,40px)/1.12 Montserrat,system-ui;letter-spacing:-.04em;margin:14px 0 6px}
+.rp-info h2:before,.rp-info h2:after{content:"";display:inline-block;width:6%;height:4px;vertical-align:middle;margin:0 1%;background:linear-gradient(90deg,transparent,#eaa000)}
+.rp-info h2:after{transform:rotate(180deg)}
+.rp-info p{max-width:104ch;margin:6px auto 12px;font-size:clamp(14px,1.2vw,18px);font-weight:600}
+.rp-info h3{font-size:clamp(18px,1.7vw,26px);position:relative}
+.rp-benefits{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin:-5px 0 12px}
+.rp-benefits>div{background:linear-gradient(160deg,#fff 25%,#ffe8b4);border:1px solid #eaba51;border-radius:18px;padding:11px 9px;box-shadow:var(--raised);font-size:clamp(13px,1vw,16px);color:#091a37}
+.rp-benefits b{display:block;font:italic 800 clamp(15px,1.35vw,20px)/1.08 Montserrat,system-ui;margin:1px auto 6px;max-width:15ch}
+.rp-benefits svg{color:#cb7800;width:37px}
+.rp-info strong{font:bold italic clamp(16px,1.6vw,24px) Montserrat,system-ui}
+.rp-grid,#rp-lower,.rp-two,.rp-links{display:grid;gap:12px}
+.rp-grid{grid-template-columns:minmax(340px,35%) 1fr;align-items:start}
+#rp-lower,.rp-links{grid-template-columns:repeat(3,1fr)}
+.rp-two{grid-template-columns:1fr 1fr;gap:8px}
+.rp-box{border:var(--edge);box-shadow:var(--raised);border-radius:16px;background:white;overflow:hidden;color:var(--ink-rp)}
+.rp-box h2,.rp-reports summary{background:var(--panel);color:white;border-top:2px solid #73c9ff;padding:10px 14px;font:italic 800 clamp(16px,1.36vw,21px)/1.16 Montserrat,system-ui;letter-spacing:-.025em}
+.rp-box h2:before{content:"◆";color:#ffd33d;margin-right:9px;font-size:.78em}
+.rp-content{padding:12px 15px;font-size:clamp(14px,1.05vw,16px)}
+.rp-box p{margin:6px 0 10px}
+.rp-box small,.rp-disclaimer{display:block;font-size:13px;margin:6px 0;color:#334b66}
+.rp-box summary{cursor:pointer;font-weight:700;padding-block:9px}
+.rp-box fieldset{padding:7px 0;border:none;margin:8px 0}
+.rp-box legend{font-weight:800;color:#003778;border-bottom:2px solid #efb02f;width:100%;padding:4px 0}
+.rp-box label,.rp-pair{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #d4dfe9;font-weight:600}
+.rp-box label{font-size:14px}
+.rp-box input:not([type=range],[type=checkbox]),.rp-box select{font:700 16px/1.2 Inter,system-ui;border:1px solid #a6bcd4;padding:8px 6px;border-radius:7px;background:#f6faff;color:#002962;width:43%;flex:none}
+.rp-box select{white-space:normal}
+#rp-city,#rp-mode{width:56%}
+.rp-box input[type=range]{width:100%;accent-color:#064c91;margin:0;height:21px;cursor:pointer}
+.rp-box [aria-invalid=true]{outline:2px solid #ad1c0c}
+.rp-box button,.rp-cross button{min-height:42px;cursor:pointer;border:var(--edge);padding:8px 12px;border-radius:12px;font:700 14px Inter,system-ui}
+.rp-box button:not(.gold){background:#e0eeff;color:#06356b}
+.rp-box button:disabled,.rp-cross button:disabled{cursor:default}
+.rp-buttons{display:flex;gap:7px}
+.rp-buttons .gold{flex:1;font:italic 900 18px Montserrat,system-ui}
+#rp-error{color:#a51305;font-weight:700;margin:6px 0}
+.rp-pair b,.rp-pair output{color:#052681;text-align:right;font-weight:800}
+#rp-results{display:grid;gap:12px}
+.rp-target{padding:15px 36% 15px 16px;position:relative;isolation:isolate;border-radius:13px;background:linear-gradient(110deg,#ffdc61,#fff3d2);font-style:italic;font-weight:800;color:#130e04}
+.rp-target:before{content:"";position:absolute;inset:0 0 0 55%;border-radius:12px;z-index:-1;background:url(/assets/retirement/fund.webp) right/cover;mask-image:linear-gradient(90deg,transparent,#000 40%)}
+.rp-target strong,.rp-cross strong{display:block;font:900 clamp(23px,2.6vw,40px)/1.2 Montserrat,system-ui;letter-spacing:-.045em}
+.rp-two>div{border:var(--edge);background:linear-gradient(150deg,#fff,#e6f1ff);border-radius:11px;padding:10px}
+.rp-two{margin:9px 0}
+.rp-two>.rp-pair{flex-direction:column;text-align:center;gap:4px}
+.rp-two>.rp-pair b{font-size:clamp(17px,1.5vw,24px);text-align:center}
+.rp-ringbox{text-align:center}
+.rp-ring{width:104px;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;margin:0 auto 6px;background:conic-gradient(var(--fill) var(--arc),var(--rest) 0);box-shadow:inset 0 -4px 9px #00245022}
+.rp-ring b{display:grid;place-items:center;background:#fff;border-radius:50%;width:80%;height:80%;font-size:15px;line-height:1.05}
+.rp-box h3{font:bold italic 17px Inter,system-ui;margin:12px 0 4px}
+.rp-bar,.rp-axis{display:flex;gap:9px;align-items:center;justify-content:space-between;padding-block:3px}
+.rp-bar i{flex:1;background:#dce7f0;border-radius:12px}
+.rp-bar span{display:block;border-radius:inherit;height:17px;background:linear-gradient(#268ce5,#00225c)}
+.rp-bar+.rp-bar span{background:var(--sun)}
+.rp-line{display:block;width:100%;background:repeating-linear-gradient(0deg,#dae3eb 0 1px,transparent 1px 25%);border-bottom:var(--edge)}
+.rp-legend{display:flex;gap:12px;flex-wrap:wrap;font-weight:700}
+.rp-scroll{overflow:auto;max-height:340px}
+.rp-scroll table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.rp-scroll td,.rp-scroll th{white-space:nowrap;border:var(--edge);padding:7px;text-align:right}
+.rp-scroll thead{position:sticky;top:0;background:#eff7ff}
+.rp-action h2{background:linear-gradient(#cc2623,#710907)}
+.rp-action p{margin-top:12px;font-weight:700}
+.rp-scenarios{grid-column:1/-1}
+.rp-reports{margin:13px 0}
+.rp-reports p,.rp-reports fieldset{padding:10px 16px}
+.rp-cross,.rp-links a{display:flex;align-items:center;justify-content:space-around;background:var(--panel);color:white;border-radius:40px;box-shadow:var(--raised);text-decoration:none;font:bold italic clamp(16px,1.5vw,23px) Montserrat,system-ui;padding:16px;text-align:center}
+.rp-cross strong{font-style:italic;font-size:clamp(24px,3.5vw,54px)}
+.rp-cross button,.rp-links a:nth-child(2){background:var(--sun);color:#07132a;border-radius:35px;font-size:inherit}
+.rp-cross button{padding:12px 4%;max-width:47%}
+.rp-next{font-size:22px}
+.rp-links a{font-size:16px;padding:13px}
+.rp-links a:hover{text-decoration:underline}
+@media(max-width:1050px){
+ .rp-grid{grid-template-columns:330px 1fr}
+ .rp-message h1{font-size:17px;padding:5px 14px}
+ .rp-icons{margin-right:2%;font-size:14px}.rp-icons span{padding-inline:10px}
+ .rp-benefits{grid-template-columns:repeat(3,1fr)}
+ #rp-lower{grid-template-columns:repeat(2,1fr)}
+ .rp-two .rp-pair{flex-direction:column;align-items:center;text-align:center}
+ .rp-hero .rp-owner{top:auto;bottom:0;left:0;height:auto;width:23%}
+}
+@media(max-width:850px){
+ .rp-grid{grid-template-columns:1fr}
+ #rp-form .rp-content{display:grid;gap:6px 18px;grid-template-columns:1fr 1fr}
+ .rp-hero .rp-message{width:54%;margin-left:21%}
+ .rp-message>div{font-size:3.4vw}
+ .rp-icons svg{width:25px}
+ .rp-icons span{gap:4px;font-size:12px}
+}
+@media(max-width:650px){
+ .rp-wrap{padding-inline:11px}
+ .rp-hero{padding:14px 9px 10px}
+ .rp-hero .rp-message{width:100%;margin:0}
+ .rp-message h1{font-size:clamp(14px,4.2vw,19px)}
+ .rp-message>div{font-size:6.6vw}
+ .rp-message p{font-size:14px;margin:8px auto 0}
+ .rp-hero .rp-owner{left:4%;bottom:77px;width:33%;height:171px;object-fit:cover}
+ .rp-sunset{width:80%;height:170px;top:auto;bottom:77px;mask-image:linear-gradient(90deg,transparent,#000 32%)}
+ .rp-icons{display:grid;grid-template-columns:1fr 1fr;margin:183px 0 0;gap:8px 0}
+ .rp-icons span{padding-inline:5px}
+ .rp-hero:after{bottom:62px;height:45px}
+ .rp-info h2:before,.rp-info h2:after{display:none}
+ .rp-info h3{font-size:15px;padding:6px 12px}
+ .rp-benefits{grid-template-columns:1fr 1fr;gap:5px}
+ .rp-info strong{font-size:13px}
+ #rp-form .rp-content{display:block}
+ #rp-lower,.rp-links{grid-template-columns:1fr}
+ .rp-content{padding:10px}
+ .rp-target{padding-right:18%}.rp-target:before{opacity:.4}
+ .rp-two{gap:4px}.rp-two>div{padding:7px 4px}
+ .rp-two .rp-pair{font-size:13px}
+ .rp-two>.rp-pair b{font-size:15px}
+ .rp-cross{flex-direction:column;gap:10px;border-radius:20px}
+ .rp-cross button{max-width:100%}
+ .rp-bar{flex-wrap:wrap}.rp-bar i{order:3;min-width:100%}
+}
+@media(prefers-color-scheme:dark){
+ #retirement{background:#071630;color:#f3f8ff}
+ .rp-box{background:#102649;color:white;border-color:#476383}
+ .rp-box legend,.rp-box small,.rp-disclaimer,.rp-pair b,.rp-pair output{color:#ffdf85}
+ .rp-box .rp-two>div{background:#142f56}
+ .rp-ring b,.rp-scroll thead{color:#061632}
+ .rp-legend,.rp-line{background:white;padding:6px}
+ #rp-error{color:#ffbeb4}
+}
+@media print{
+ #retirement .rp-scroll{max-height:none;overflow:visible}
+ .rp-box,.rp-ring,.rp-line{print-color-adjust:exact;break-inside:avoid}
+}

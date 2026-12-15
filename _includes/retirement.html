@@ -1,0 +1,86 @@
+<link rel="stylesheet" href="/css/retirement.css">
+<section id="retirement" hidden tabindex="-1" aria-label="Kalkulator Persaraan dan Pelaburan">
+  <div class="rp-hero">
+    <img src="/assets/photos/muiz-hero-cutout.webp" alt="Abdul Muiz" class="rp-owner" width="719" height="1090">
+    <img src="/assets/retirement/sunset.webp" alt="Pasangan pesara menikmati matahari terbenam" class="rp-sunset">
+    <div class="rp-message">
+      <h1>Kalkulator Persaraan &amp; Pelaburan</h1>
+      <div lang="en">Plan Today.<br><em>Retire with Confidence.</em></div>
+      <p>Rancang persaraan hari ini untuk masa depan kewangan yang lebih tenang, selesa dan terjamin.</p>
+    </div>
+    <div class="rp-icons">
+      {% assign highlights = 'Sasaran Persaraan|Strategi Pelaburan|Optimumkan KWSP|Lindungi Keluarga' | split: '|' %}
+      {% assign shapes = 'date,chart,bank,protect' | split: ',' %}
+      {% for item in highlights %}{% assign icon = shapes[forloop.index0] %}<span>{% include cal-symbol.html name=icon %}{{ item }}</span>{% endfor %}
+    </div>
+  </div>
+  <div class="rp-wrap">
+    <header class="rp-info">
+      <h2>Adakah Anda Benar-Benar Bersedia untuk Bersara?</h2>
+      <p>Persaraan yang selesa bermula dengan perancangan kewangan yang baik. Kalkulator ini membantu anda memahami jumlah dana persaraan yang diperlukan, menilai kecukupan pelaburan anda serta mengenal pasti jurang kewangan yang perlu ditangani sebelum bersara.</p>
+      <h3>Apa yang Boleh Anda Ketahui?</h3>
+      <div class="rp-benefits">
+        {% assign items = 'Sasaran Dana Persaraan|Potensi Pertumbuhan Pelaburan|Kesan Inflasi|Penyelesaian Hutang|Jurang Dana Persaraan|Strategi Pelaburan' | split: '|' %}
+        {% assign copy = 'Kira dana untuk kehidupan selepas bersara.|Lihat potensi nilai simpanan anda.|Bandingkan kos hari ini dan masa depan.|Ambil kira baki pinjaman ketika bersara.|Kenal pasti kekurangan dana anda.|Bandingkan pilihan caruman berkala.' | split: '|' %}
+        {% assign symbols = 'date,grow,chart,bank,secure,protect' | split: ',' %}
+        {% for item in items %}{% assign icon = symbols[forloop.index0] %}<div>{% include cal-symbol.html name=icon %}<b>{{ item }}</b>{{ copy[forloop.index0] }}</div>{% endfor %}
+      </div>
+      <strong>✓ Percuma　•　✓ Interaktif　•　✓ Analisis Peribadi</strong>
+      <p>Tiada pendaftaran diperlukan untuk pengiraan atau analisis penuh. Semua unjuran ialah ilustrasi, bukan jaminan pulangan pelaburan.</p>
+    </header>
+    <div class="rp-grid">
+      <form id="rp-form" class="rp-box" autocomplete="off" novalidate>
+        <h2>Maklumat Perancangan Anda</h2>
+        <div class="rp-content">
+          <label>Mod <select id="rp-mode"><option>Perancangan Baharu</option><option>Semakan Tahunan</option></select></label>
+          <details><summary>ⓘ Cara memasukkan amaun</summary>Anda boleh memasukkan amaun secara manual atau menggunakan slider. Untuk amaun melebihi RM5 juta, sila masukkan jumlah secara manual.</details>
+          <fieldset><legend>A · Profil Persaraan</legend>
+            <div id="rp-ages"></div>
+            <small>Sehingga umur berapakah anda ingin dana persaraan anda mencukupi untuk membiayai kehidupan?</small>
+            <label>Cadangan Lokasi Persaraan<select id="rp-city"><option value="">Lain-lain Lokasi / Belum Pasti</option>{% for item in site.data.retirement_v1.cities %}<option>{{ item[0] }}</option>{% endfor %}</select></label>
+            <label>Kategori Isi Rumah Ketika Bersara<select id="rp-house"><option>Individu</option><option>Pasangan</option></select></label>
+            <div id="rp-exp"></div>
+            <button type="button" id="rp-adopt" disabled>Guna nilai Belanjawanku</button>
+          </fieldset>
+          <fieldset><legend>B · Pelan Pelaburan</legend>
+            <div id="rp-capital"></div>
+            <label>Kekerapan Pelaburan Tambahan<select id="rp-k"><option value="12">Bulanan</option><option value="4" selected>Suku Tahunan</option><option value="2">Setiap 6 Bulan</option><option value="1">Tahunan</option></select></label>
+            <div class="rp-pair">Amaun Pelaburan Setiap Transaksi <output id="rp-per"></output></div>
+            <div id="rp-other"></div>
+            <small>Masukkan dana lain termasuk KWSP hanya jika belum diambil kira dalam modal atau caruman. Gunakan nilai ketika bersara, sekali sahaja.</small>
+          </fieldset>
+          <fieldset><legend>C · Penyelesaian Hutang Ketika Bersara</legend>
+            <small>Pilihan. Masukkan baki ketika bersara, bukan baki hari ini.</small>
+            <div id="rp-debt"></div>
+            <div class="rp-pair">Jumlah Penyelesaian Hutang <output id="rp-total"></output></div>
+          </fieldset>
+          <fieldset><legend>D · Andaian Kewangan</legend>
+            <div id="rp-rates"></div>
+            <small>Kadar efektif setahun melebihi −100%. Caruman pada akhir tempoh. Pengeluaran pada akhir bulan meningkat mengikut inflasi. Kadar sebenar boleh berbeza.</small>
+          </fieldset>
+          <div id="rp-error" role="alert"></div>
+          <div class="rp-buttons"><button class="gold" type="submit">Kira &amp; Analisis</button><button type="reset">Reset</button></div>
+        </div>
+      </form>
+      <div id="rp-results" tabindex="-1"></div>
+    </div>
+    <p id="rp-status" role="status"></p>
+    <div id="rp-lower"></div>
+    <details class="rp-box rp-reports">
+      <summary>Laporan rasmi · Akan datang</summary>
+      <p>PDF, cetakan laporan rasmi, e-mel dan penghantaran WhatsApp belum tersedia. Tiada maklumat peribadi dikumpulkan di sini.</p>
+      <fieldset disabled><legend>Maklumat penghantaran</legend>
+        <label>Nama<input type="text" required></label><label>E-mel<input type="email" required></label><label>Telefon (untuk WhatsApp)<input type="tel"></label>
+        <label><input type="checkbox" required>Saya bersetuju dengan penggunaan data untuk penghantaran laporan.</label>
+        <label><input type="checkbox">Saya ingin menerima maklumat pemasaran (pilihan).</label>
+        <button>Muat turun PDF</button> <button>Cetak</button> <button>E-mel</button> <button>WhatsApp</button>
+      </fieldset>
+    </details>
+    <div class="rp-cross" id="rp-cross"><div>Ketahui Cara untuk Mencapai<strong id="rp-cta"></strong></div><button disabled>Terokai Strategi Pelaburan Anda<br><small>Akan datang</small></button></div>
+    <h2 class="rp-next">Strategi &amp; Langkah Seterusnya</h2>
+    <nav class="rp-links" aria-label="Langkah seterusnya"><a href="#pelaburan">Tingkatkan Simpanan &amp; Pelaburan</a><a href="#kwsp">Optimumkan KWSP &amp; i-Invest</a><a href="/perkhidmatan/protect/">Sediakan Perlindungan Kewangan</a></nav>
+    <p class="rp-disclaimer">Untuk pendidikan sahaja. Pelaburan boleh naik atau turun. Unjuran ini bukan nasihat kewangan atau jaminan prestasi. Syarat KWSP dan perlindungan tertakluk kepada ketetapan penyedia masing-masing. <a href="/kalkulator/">Kembali ke semua kalkulator</a></p>
+  </div>
+  <script type="application/json" id="rp-data">{{ site.data.retirement_v1 | jsonify }}</script>
+</section>
+<script type="module" src="/js/retirement.js"></script>

@@ -145,43 +145,6 @@
     };
     const pick = (t, cap) => { const s = Math.max(1, Math.ceil(t / cap)); const out = []; for (let y = s; y < t; y += s) out.push(y); out.push(t); return out; };
 
-    /* Persaraan */
-    const P = () => {
-      const age = v('p_age'), ret = Math.max(v('p_ret'), age), t = ret - age;
-      const r = v('p_rate') / 100, inf = v('p_inf') / 100, k = +$('p_mode').value, C = k ? v('p_add') : 0, L = v('p_lump');
-      const t0 = v('p_exp') * 12 * v('p_yrs'), target = t0 * (1 + inf) ** t;
-      const fv = fvL(L, r, t) + C * af(r, k, t), put = L + C * k * t;
-      $('p_target').textContent = rmS(target);
-      $('p_target0').textContent = `${rm(v('p_exp'))} × 12 × ${v('p_yrs')} tahun = ${rm(t0)} (nilai hari ini), diselaraskan dengan inflasi ${v('p_inf')}% selama ${t} tahun`;
-      $('p_retAge').textContent = ret; $('p_fv').textContent = rmS(fv);
-      $('p_put').textContent = `Jumlah modal anda: ${rm(put)}`;
-      $('p_bar').style.width = Math.min(100, target ? fv / target * 100 : 100) + '%';
-      $('p_story').textContent = `Jika anda mempunyai ${rm(L)} sekarang` + (C ? ` dan menambah ${rm(C)} ${modeTxt(k)}` : '') +
-        ` sehingga umur ${ret} (${t} tahun), pada kadar pulangan andaian ${v('p_rate')}% setahun, anggaran nilai simpanan anda ialah ${rm(fv)}.`;
-      const gap = target - fv;
-      let h;
-      if (t <= 0) {
-        h = '<p class="warn">Umur bersara mesti melebihi umur sekarang. Sila semak kedua-dua umur.</p>';
-        $('p_plan').innerHTML = h;
-        $('p_chart').replaceChildren();
-        $('p_story').textContent = '';
-        return;
-      }
-      if (gap <= 0) h = `<p class="ok">Berdasarkan andaian ini, anggaran nilai melebihi sasaran sebanyak <b>${rm(-gap)}</b>.</p>`;
-      else {
-        const kk = k || 1, need = Math.max(0, (target - fvL(L, r, t)) / af(r, kk, t));
-        const lumpNeed = Math.max(0, (target - C * af(r, k, t)) / (1 + r) ** t);
-        h = `<p class="warn">Anggaran kekurangan: <b>${rm(gap)}</b> (${Math.round(fv / target * 100)}% daripada sasaran).</p>
-        <p><b>Cara untuk capai sasaran</b> pada kadar andaian yang sama, contohnya:</p>
-        <ul><li>Tambah sekitar <b>${rm(need)}</b> ${modeTxt(kk)} (bersama simpanan sedia ada ${rm(L)}), atau</li>
-        <li>Kekalkan tambahan sekarang, dan mulakan dengan jumlah sekali gus sekitar <b>${rm(lumpNeed)}</b> hari ini, atau</li>
-        <li>Gabungkan: lewatkan umur bersara, kurangkan perbelanjaan sasaran, atau tingkatkan tempoh menyimpan.</li></ul>`;
-      }
-      $('p_plan').innerHTML = h;
-      bars($('p_chart'), pick(t || 1, 8).map(y => { const a = L + C * k * y, tot = fvL(L, r, y) + C * af(r, k, y); return { l: 'Umur ' + (age + y), a: Math.min(a, tot), b: Math.max(0, tot - a) }; }),
-        Math.max(target, fv) * 1.02, target);
-    };
-
     /* Pelaburan */
     const I = () => {
       const t = Math.max(1, Math.round(v('i_yrs'))), r = v('i_rate') / 100, k = +$('i_mode').value, C = k ? v('i_add') : 0, L = v('i_lump');
@@ -226,7 +189,7 @@
       let m = "Assalamualaikum Mu'iz, saya baru guna kalkulator di abdulmuiz.my. ";
       if (t === 'pelaburan') m += `Kalkulator Pertumbuhan Pelaburan: ${$('i_story').textContent}`;
       else if (t === 'kwsp') m += `Kelayakan Pelaburan KWSP: umur ${$('k_a').textContent}, baki ${$('k_b').textContent}, anggaran layak dilabur ${$('k_out').textContent}.`;
-      else m += `Kalkulator Persaraan: sasaran ${$('p_target').textContent}. ${$('p_story').textContent}`;
+      else m += 'Saya ingin bertanya tentang persaraan.';
       b.href = 'https://wa.me/' + b.dataset.wa + '?text=' + encodeURIComponent(m + ' Saya ingin berbincang.');
     };
     window.addEventListener('hashchange', waSync);
@@ -238,7 +201,7 @@
       form.append(warning);
     }
     const all = () => {
-      P(); I(); K(); waSync();
+      I(); K(); waSync();
       for (const form of forms) {
         const bad = [...form.querySelectorAll('input[type=number]')].find(input =>
           input.value === '' || input.validity.rangeUnderflow || input.validity.rangeOverflow ||
