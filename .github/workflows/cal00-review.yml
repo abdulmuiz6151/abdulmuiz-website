@@ -1,16 +1,14 @@
 name: CAL-00 review
 on:
-  push:
-    branches: [redesign-cal00]
   pull_request:
     branches: [main]
-    types: [opened, reopened]
+    types: [opened, reopened, synchronize]
     paths: ['_data/cal00.yml']
 permissions:
   contents: read
 jobs:
   preview:
-    if: github.event_name == 'push' || github.head_ref == 'redesign-cal00'
+    if: github.head_ref == 'redesign-cal00'
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
