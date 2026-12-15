@@ -50,7 +50,16 @@ description: "Hab ilmu kewangan dalam Bahasa Melayu oleh Abdul Mu'iz Abu Bakar. 
   </section>
   <dialog id="estimate" aria-label="Anggaran persaraan"><form method="dialog"><button aria-label="Tutup">×</button></form>{% include quick-calc.html %}</dialog>
   <section class="intro" id="tentang">
+    {% assign video = site.intro_video_url | strip %}
+    {% assign protocol = video | slice: 0, 8 %}
+    {% if protocol == "https://" %}
+    <a class="intro-video" href="{{ video | escape }}" target="_blank" rel="noopener noreferrer">
+      <img src="/assets/v2/about.webp" loading="lazy" alt="Abdul Muiz Abu Bakar">
+      <span><b aria-hidden="true">▶</b> Tonton video pengenalan ↗</span>
+    </a>
+    {% else %}
     <img src="/assets/v2/about.webp" loading="lazy" alt="Abdul Muiz Abu Bakar">
+    {% endif %}
     <div><b class="eyebrow">TENTANG SAYA</b><h2>Kenali Muiz</h2>
       <p>Saya Abdul Muiz. Saya membantu individu dan keluarga memahami pilihan kewangan dan membuat keputusan yang sesuai dengan matlamat jangka panjang mereka.</p>
       <div class="topics"><span>Pendidikan<br>Kewangan</span><span>Perancangan<br>Kewangan</span><span>Perlindungan<br>Keluarga</span><span>Pembinaan<br>Kekayaan</span></div>

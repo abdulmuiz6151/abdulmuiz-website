@@ -88,7 +88,7 @@ dialog form button{float:right;border:none;background:var(--tint);color:inherit;
 .spark{display:flex;gap:3px;align-items:end;margin:auto auto 12px;width:85%;height:50px}
 .spark i{flex:1;background:linear-gradient(#9bda08,#368000)}
 .intro{grid-template-columns:1.12fr 1fr .76fr;gap:3%;align-items:center}
-.intro>img{width:100%;height:100%;max-height:310px;object-fit:cover;border-radius:16px}
+.intro>img,.intro-video img{width:100%;height:100%;max-height:310px;object-fit:cover;border-radius:16px}
 .eyebrow{display:inline-block;font-size:12px;background:var(--sun);color:#071634;padding:3px 16px;border-radius:20px;margin-bottom:5px}
 .intro aside{background:linear-gradient(125deg,#fffaf1,#fff0d0);text-align:left;align-self:stretch;justify-content:center;padding:22px}
 .intro h3{font-size:24px}
@@ -201,3 +201,8 @@ body .btn-wa,body .svc-btns .btn-wa,body .wa-btn:hover{color:#001c15}
  .bar .book{padding-inline:18px}
 }
 .vcard.grow img{height:auto;max-height:87%;object-fit:contain;object-position:right bottom}
+
+.intro-video{position:relative;display:block;align-self:stretch}
+.intro-video span{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);width:max-content;max-width:95%;padding:10px 16px;border-radius:25px;background:#031935;color:white;text-align:center;font:600 14px/1.4 Inter,system-ui}
+.intro-video b{color:#ffdb73;margin-right:5px}
+.intro-video:hover span,.intro-video:focus-visible span{background:#0b3970}
