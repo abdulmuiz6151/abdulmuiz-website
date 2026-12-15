@@ -151,3 +151,17 @@
  #retirement .rp-scroll{max-height:none;overflow:visible}
  .rp-box,.rp-ring,.rp-line{print-color-adjust:exact;break-inside:avoid}
 }
+.rp-icons span{background:linear-gradient(90deg,#00163333,#00163399)}
+.rp-icons span:last-child{background:linear-gradient(90deg,#001633b8,#001633aa);border-radius:0 12px 12px 0}
+.rp-icons span{padding-block:5px}
+@media(min-width:651px) and (max-width:1050px){
+ .rp-hero .rp-owner{top:5px;bottom:auto;height:110%;object-position:top}
+ .rp-sunset{width:34%;mask-image:linear-gradient(90deg,transparent,#000 42%),linear-gradient(#000 58%,transparent 98%);mask-composite:intersect}
+ .rp-message p{max-width:88%;text-shadow:1px 1px 4px #00142b}
+}
+@media(max-width:650px){
+ .rp-hero .rp-owner,.rp-sunset{bottom:106px}
+ .rp-icons{margin-top:195px}
+ .rp-icons span:nth-child(3){border:0}
+ .rp-hero:after{bottom:92px}
+}

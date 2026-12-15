@@ -6,7 +6,7 @@ const form=el('form');
 const track=event=>window.gtag?.('event',event);
 const rm=(v,d=0)=>v===null?'—':(v<0?'−':'')+'RM'+Math.abs(v).toLocaleString('en-MY',{minimumFractionDigits:d,maximumFractionDigits:d});
 const cents=v=>rm(v,2);
-const pct=v=>v===null?'Tiada sasaran':v<100&&v>=99.95?'<100%':Number(v.toFixed(1))+'%';
+const pct=v=>v===null?'Tidak terpakai':v<100&&v>=99.95?'<100%':Number(v.toFixed(1))+'%';
 const pair=(title,value)=>'<div class="rp-pair"><span>'+title+'</span><b>'+value+'</b></div>';
 const panel=(title,body,cls='')=>'<section class="rp-box '+cls+'"><h2>'+title+'</h2><div class="rp-content">'+body+'</div></section>';
 const paragraph=s=>'<p>'+s+'</p>';
@@ -47,6 +47,7 @@ function read(){
       if(cash(group))x[key]=money(input.value,group==='debt'||group==='other');
       else{
         if(!Number.isFinite(input.valueAsNumber))throw Error('Masukkan nombor yang sah.');
+        if(group==='rates' && input.valueAsNumber<=-100)throw Error('Masukkan kadar melebihi −100%.');
         x[key]=input.valueAsNumber/(group==='rates'?100:1);
       }
     }catch(e){input.setAttribute('aria-invalid','true');throw Error(el('name-'+key).textContent+' — '+e.message)}
@@ -111,11 +112,11 @@ function render(x,y){
   const options=[['Konservatif',x.r-.02],['Asas',x.r],['Lebih tinggi',x.r+.02]].map(([name,r])=>{
     try{return pair(name+' · '+rate(r),cents(calculate({...x,r}).gross))}catch{return pair(name,'Di luar julat sah')}
   }).join('');
-  el('results').innerHTML=panel('Hasil Analisis Persaraan Anda',summary)+panel('Unjuran Pelaburan Tahunan',projection(y.rows));
+  el('results').innerHTML=panel('Hasil Analisis Persaraan Anda',summary)+panel('Unjuran Pelaburan Tahunan',projection(y.rows))+
+    panel('Senario Pulangan',paragraph('Dana kasar bagi pelan semasa jika pulangan sebelum bersara berubah ±2 mata peratusan. Andaian lain kekal. Pulangan lebih tinggi tidak dijamin dan boleh melibatkan risiko lebih tinggi.')+options,'rp-scenarios');
   el('lower').innerHTML=panel('Analisis &amp; Rumusan Peribadi',story)+benchmarks(x,y)+panel('Strategi Pelaburan',strategy)+
     panel('Unjuran Kecukupan Dana','<div class="rp-two">'+ring(y.adequacy,'Pelan semasa')+ring(y.adjusted,y.n?'Pelan disemak':'Tiada tempoh','#087340')+'</div>'+pair('Unjuran dana kasar disemak',cents(y.revisedGross)))+
-    panel('Your Retirement Action Plan','<b>Current Plan → Financial Gap → Target Plan</b>'+pair('Dana semasa pada persaraan',cents(y.gross))+pair('Jurang',cents(y.gap))+pair('Sasaran',cents(y.target))+paragraph(action),'rp-action')+
-    panel('Senario Pulangan',paragraph('Dana kasar bagi pelan semasa jika pulangan sebelum bersara berubah ±2 mata peratusan. Andaian lain kekal. Pulangan lebih tinggi tidak dijamin dan boleh melibatkan risiko lebih tinggi.')+options,'rp-scenarios');
+    panel('Your Retirement Action Plan','<b>Current Plan → Financial Gap → Target Plan</b>'+pair('Dana semasa pada persaraan',cents(y.gross))+pair('Jurang',cents(y.gap))+pair('Sasaran',cents(y.target))+paragraph(action),'rp-action');
   el('cta').textContent=cents(y.living);
 }
 function update(submitted=false){
@@ -123,6 +124,7 @@ function update(submitted=false){
   form.querySelectorAll('[aria-invalid]').forEach(e=>e.removeAttribute('aria-invalid'));
   try{
     const x=read(),y=calculate(x);
+    if(!Number.isFinite(data.ria.targets.Dipertingkatkan*Math.pow(1+x.i,y.n)))throw Error('Semak kadar inflasi dan tempoh.');
     render(x,y);
     el('error').textContent='';
     el('results').hidden=el('lower').hidden=el('cross').hidden=false;
@@ -136,7 +138,11 @@ function update(submitted=false){
     el('error').textContent=err.message;
     el('status').textContent='';
     el('results').hidden=el('lower').hidden=el('cross').hidden=true;
-    if(submitted)(form.querySelector('[aria-invalid]')||el('error')).scrollIntoView({block:'center'});
+    if(submitted){
+      const bad=form.querySelector('[aria-invalid]')||el('error');
+      bad.focus();
+      bad.scrollIntoView({block:'center'});
+    }
   }
 }
 function start(){if(!started){started=true;track('calculator_start')}}
