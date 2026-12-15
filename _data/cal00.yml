@@ -1,0 +1,29 @@
+- title: Perancangan Persaraan & Pelaburan
+  image: retirement
+  alt: Pasangan pesara di taman
+  text: Ketahui sasaran dana persaraan dan strategi pelaburan tambahan untuk masa depan yang lebih selesa.
+  link: persaraan
+  action: Mula Analisis
+  icon: grow
+- title: Strategi Pelaburan
+  image: growth
+  alt: Susunan syiling emas dan anak panah menaik
+  text: Simulasi pertumbuhan pelaburan melalui Compound Growth, Dollar Cost Averaging (DCA) dan perbandingan strategi pelaburan.
+  note: DCA lanjutan dan perbandingan strategi akan datang
+  link: pelaburan
+  action: Mula Simulasi
+  icon: chart
+- title: Pelaburan KWSP (EPF)
+  image: epf
+  alt: Ilustrasi bangunan KWSP
+  text: Semak kelayakan dan terokai EPF Strategic Investment Roadmap untuk memahami potensi pelaburan jangka panjang.
+  note: Roadmap akan datang
+  link: kwsp
+  action: Semak Kelayakan
+  icon: bank
+- title: Keperluan Perlindungan Kewangan
+  image: family
+  alt: Ibu bapa bersama dua anak
+  text: Analisis keperluan Hibah, Critical Illness dan Emergency Fund untuk anda dan keluarga.
+  action: Semak Perlindungan
+  icon: secure
