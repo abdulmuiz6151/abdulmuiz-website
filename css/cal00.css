@@ -52,9 +52,9 @@
 }
 @media(max-width:700px){
  .ch-hero .ch-inner{padding:22px 4% 28px;background-size:auto,auto,auto 56%;background-position:center,center,95% top}
- .ch-hero img{width:38%;height:auto;top:18px;bottom:auto}
+ .ch-hero img{width:35%;height:auto;top:12px;bottom:auto}
  .ch-hero h1,.ch-pitch{margin-left:39%;font-size:4vw;transform:none;padding:5px}
- .ch-pitch{font-size:5vw;line-height:1.16}.ch-pitch em{border:0}
+ .ch-pitch{min-height:40vw;font-size:5vw;line-height:1.16}.ch-pitch em{border:0}
  .ch-hero p{margin:1em 0;max-width:none;position:relative;background:#031e40ed;padding:12px;border-radius:12px}
  .ch-pillars{margin:0;justify-content:space-around;font-size:12px;text-align:center}.ch-pillars div{display:block;flex:1;padding:0 2px}
  .calhub h2{font-size:25px}.ch-list h2:before,.ch-list h2:after{display:none}
@@ -62,6 +62,6 @@
 }
 @media(max-width:540px){
  .ch-grid article{padding:0 16px 16px}.ch-grid img{position:static;width:calc(100% + 32px);max-width:none;margin:0 -16px 3px;height:52vw;object-position:center 33%;mask-image:none}
- .ch-grid article:last-child img{height:74vw}
+ .ch-grid article:last-child img,.ch-grid article:first-child img{height:74vw;object-position:center top}
  .ch-grid h3{font-size:20px}
 }

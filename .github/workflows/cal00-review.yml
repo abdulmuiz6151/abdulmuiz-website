@@ -2,10 +2,15 @@ name: CAL-00 review
 on:
   push:
     branches: [redesign-cal00]
+  pull_request:
+    branches: [main]
+    types: [opened, reopened]
+    paths: ['_data/cal00.yml']
 permissions:
   contents: read
 jobs:
   preview:
+    if: github.event_name == 'push' || github.head_ref == 'redesign-cal00'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -22,6 +27,7 @@ jobs:
           tools/node_modules/.bin/playwright install --with-deps chromium
           mkdir screens
           python3 -m http.server 4100 --directory _site &
+          curl --retry 5 --retry-connrefused -fsS http://localhost:4100/kalkulator/ -o /dev/null
           node tools/cal00.cjs
       - uses: actions/upload-artifact@v4
         if: always()
