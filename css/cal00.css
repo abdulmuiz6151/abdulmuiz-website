@@ -65,3 +65,16 @@
  .ch-grid article:last-child img,.ch-grid article:first-child img{height:74vw;object-position:center top}
  .ch-grid h3{font-size:20px}
 }
+.ch-grid a{text-decoration:none}
+.ch-grid article:last-child img{object-position:center top}
+@media(max-width:700px){
+ .ch-hero .ch-inner:after{height:28px}
+ .ch-hero .ch-inner{padding-bottom:38px}
+ .ch-hero img{mask-image:linear-gradient(black 75%,transparent)}
+ .ch-hero h1{font-size:3.45vw;letter-spacing:-.045em}
+ .ch-pitch{font-size:5.4vw;min-height:44vw;text-wrap:balance;background:linear-gradient(#04193499,transparent)}
+ .ch-grid article:last-child img{height:auto;aspect-ratio:1}
+}
+@media(min-width:541px) and (max-width:700px){
+ .ch-grid article:last-child img{height:100%}
+}

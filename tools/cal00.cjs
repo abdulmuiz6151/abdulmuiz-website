@@ -40,6 +40,16 @@ const {chromium,expect}=require('@playwright/test');
  await expect(q('[data-p='+id+']')).toBeVisible();
  await expect(q('.cpanel:visible')).toHaveCount(1);
  }
+ await p.evaluate(()=>document.querySelectorAll('[data-am]').forEach(a=>{
+   a.addEventListener('click',e=>e.preventDefault());
+   a.click();
+ }));
+ const events=await p.evaluate(()=>window.dataLayer.filter(e=>e[0]==='event').map(e=>e[1]));
+ expect(events).toEqual(expect.arrayContaining(['calculator_hub_view','calculator_select','appointment_click','whatsapp_click']));
+ await p.goto('http://localhost:4100/');
+ await expect(q('.portrait')).toBeVisible();
+ await expect(q('.calhub')).toHaveCount(0);
+ await expect(q('link[href*="cal00.css"]')).toHaveCount(0);
  expect(errors).toEqual([]);
  console.log(width,'passed');
  await p.close();
