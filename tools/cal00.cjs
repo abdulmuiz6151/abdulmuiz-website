@@ -15,6 +15,11 @@ const {chromium,expect}=require('@playwright/test');
  for(const scheme of ['light','dark']){
  await p.emulateMedia({colorScheme:scheme});
  await p.screenshot({fullPage:true,path:'screens/'+width+'-'+scheme+'.png'});
+ if(scheme==='light' && [1440,390].includes(width)){
+   const thumb=await p.screenshot({type:'jpeg',quality:48,fullPage:true});
+   const encoded=thumb.toString('base64');
+   for(let i=0;i<encoded.length;i+=6000)console.log('preview'+width+'='+encoded.slice(i,i+6000));
+ }
  expect(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
  }
  await expect(q('.brand img')).toHaveAttribute('src','/assets/v2/am.webp');

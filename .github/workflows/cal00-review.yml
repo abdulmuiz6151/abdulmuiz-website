@@ -11,7 +11,7 @@ permissions:
 jobs:
   preview:
     if: github.event_name == 'push' || github.head_ref == 'redesign-cal00'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
