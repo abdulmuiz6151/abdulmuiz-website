@@ -1,26 +1,34 @@
 <a class="skip" href="#isi">Langkau ke kandungan</a>
 <div class="strip">
   <div class="wrap strip-in">
-    <p class="gsp">Grow <i>•</i> Secure <i>•</i> Protect</p>
+    <p class="gsp">Grow <i>♦</i> Secure <i>♦</i> Protect <span>│　{{ site.tagline }}</span></p>
     <div class="follow"><span>Ikuti saya:</span>{% include socials.html %}</div>
   </div>
 </div>
 <header class="top">
   <div class="wrap bar">
     <a class="brand" href="{{ '/' | relative_url }}" aria-label="Abdul Mu'iz, laman utama">
-      <span class="badge"><img src="{{ '/assets/logo-am-3d.webp' | relative_url }}" alt="" width="360" height="283"></span>
-      <span class="word"><b>ABDUL MU'IZ</b><small>YOUR FINANCIAL KNOWLEDGE HUB</small></span>
+      <span class="badge"><img src="{{ '/assets/v2/am.webp' | relative_url }}" alt="" width="360" height="283"></span>
+      <span class="word"><b>ABDUL MU’IZ</b><small>YOUR FINANCIAL KNOWLEDGE HUB</small></span>
     </a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
     {% assign u = page.url %}
     <nav id="nav" aria-label="Menu utama">
-      <a href="{{ '/' | relative_url }}"{% if u == "/" %} class="on" aria-current="page"{% endif %}>Utama</a>
-      <a href="{{ '/#tentang' | relative_url }}">Tentang Saya</a>
-      <a href="{{ '/perkhidmatan/' | relative_url }}">Perkhidmatan</a>
-      <a href="{{ '/kalkulator/' | relative_url }}"{% if page.url contains '/kalkulator/' %} class="on" aria-current="page"{% endif %}>Kalkulator</a>
-      <a href="{{ '/ilmu-kewangan/' | relative_url }}"{% if u contains "/ilmu-kewangan/" %} class="on" aria-current="page"{% endif %}>Ilmu Kewangan</a>
-      <a href="{{ '/sertai/' | relative_url }}"{% if u contains "/sertai/" %} class="on" aria-current="page"{% endif %}>Sertai Kami</a>
-      <a href="{{ '/#hubungi' | relative_url }}">Hubungi</a>
+      <a href="/" {% if u == "/" %}class="on" aria-current="page"{% endif %}>Utama</a>
+      <a href="/#tentang">Tentang Saya</a>
+      {% for group in site.data.navigation %}
+      <details class="drop"><summary>{{ group.title }}</summary>
+        <div>{% for item in group.links %}<a href="{{ item[1] }}">{{ item[0] }}</a>{% endfor %}</div>
+      </details>
+      {% endfor %}
+      <a href="/#hubungi">Hubungi</a>
     </nav>
+    <button class="finder" aria-label="Cari artikel" aria-controls="searchBox" type="button"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg></button>
+    <a class="gold book" href="{{ site.contact.direct }}">Tempah Sesi</a>
   </div>
 </header>
+<dialog id="searchBox" aria-label="Cari artikel">
+  <form method="dialog"><button aria-label="Tutup">×</button></form>
+  <label>Cari artikel<input type="search" autofocus></label>
+  <div aria-live="polite">{% for post in site.posts %}<a href="{{ post.url }}">{{ post.title | escape }}</a>{% endfor %}<p hidden>Tiada artikel ditemui.</p></div>
+</dialog>

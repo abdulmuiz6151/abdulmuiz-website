@@ -3,138 +3,91 @@ layout: default
 title: "Abdul Mu'iz | Your Financial Knowledge Hub"
 description: "Hab ilmu kewangan dalam Bahasa Melayu oleh Abdul Mu'iz Abu Bakar. Fahami pelaburan unit amanah, i-Lindung KWSP dan perlindungan takaful dengan mudah. Grow • Secure • Protect."
 ---
-<section class="hero">
-  <img class="sky" src="{{ '/assets/hero-bg.webp' | relative_url }}" alt="" aria-hidden="true">
-  <svg class="swoosh back" viewBox="0 0 1200 560" preserveAspectRatio="none" aria-hidden="true">
-    <defs><linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#8a5f0a"/><stop offset=".25" stop-color="#e9c25a"/><stop offset=".45" stop-color="#fff1bf"/><stop offset=".6" stop-color="#d9a83a"/><stop offset="1" stop-color="#9a6f10"/></linearGradient>
-      <linearGradient id="navyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3f8f"/><stop offset="1" stop-color="#081638"/></linearGradient>
-      <filter id="rsh" x="-5%" y="-20%" width="110%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#06122e" flood-opacity=".35"/></filter></defs>
-    <path d="M0 330 C220 380 460 470 720 560 L0 560Z" fill="url(#navyg)" filter="url(#rsh)"/>
-    <path d="M1200 390 C1040 480 860 530 640 548 L1200 560Z" fill="url(#navyg)" filter="url(#rsh)"/>
-    <path d="M1200 352 C1020 474 840 526 600 552 C850 536 1040 492 1200 384Z" fill="url(#gold)" filter="url(#rsh)"/>
-    <path d="M1200 358 C1020 478 840 528 640 549" fill="none" stroke="#fff6d6" stroke-width="2" opacity=".8"/>
-  </svg>
-
-  <div class="wrap hero-grid">
-    <figure class="person">
-      <img src="{{ '/assets/photos/muiz-hero-cutout.webp' | relative_url }}" alt="Abdul Mu'iz Abu Bakar" width="719" height="1057" fetchpriority="high">
-      <svg class="swoosh front" viewBox="0 0 500 300" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M-20 30 C140 80 330 180 520 310 L520 336 C330 206 140 104 -20 58Z" fill="url(#gold)" filter="url(#rsh)"/>
-        <path d="M-20 36 C140 86 330 186 520 316" fill="none" stroke="#fff6d6" stroke-width="2" opacity=".85"/>
-        <path d="M-20 76 C130 124 310 220 470 320" fill="none" stroke="url(#gold)" stroke-width="4" opacity=".8"/>
-      </svg>
-      <figcaption class="namecard">
-        <span class="sig">Abdul Mu'iz<br>Bin Abu Bakar</span>
-        <ul>
-          <li>Wakil Pemasaran, Astute Fund Management</li>
-          <li>Rakan Affiliate i-Lindung KWSP</li>
-          <li>Life Planner, AIA Public Takaful</li>
-        </ul>
-      </figcaption>
-    </figure>
-
-    <div class="hero-copy">
-      <h1><span>Grow &amp; Protect</span><span>Your Future <em>With&nbsp;Me</em></span></h1>
-      <p class="ribbon"><span>Your Financial Knowledge Hub</span></p>
-      <p class="hero-lead">Ilmu kewangan yang jelas dan praktikal, untuk membantu anda merancang pelaburan, perlindungan dan persaraan dengan lebih yakin.</p>
+<section class="skyline">
+  <div class="wrap stage">
+    <div class="pitch">
+      <p class="kicker">Perancangan kewangan &amp; pendidikan kewangan</p>
+      <h1>Grow &amp; Protect<br><em>Your Future</em> With Me</h1>
+      <p>Ilmu, strategi dan penyelesaian kewangan yang praktikal<br> untuk kehidupan anda, keluarga dan masa depan yang lebih terjamin.</p>
+      <div class="actions">
+        <a class="gold" href="{{ site.contact.direct }}">Tempah Sesi Perbincangan 45 Minit　→</a>
+        <a class="outline" href="#tentang">Kenali Muiz　↓</a>
+      </div>
+      <div class="shortcuts"><a href="#kalkulator">▥　Kalkulator</a><a href="#ilmu">▤　Artikel Kewangan</a><a href="/galeri/">▧　Galeri</a></div>
     </div>
-
-    <div class="pillars" id="perkhidmatan">
-      <a class="pillar grow" href="{{ '/perkhidmatan/grow/' | relative_url }}">
-        <svg viewBox="0 0 64 64" aria-hidden="true"><path class="f" d="M8 54h8V40H8zM22 54h8V32h-8zM36 54h8V24h-8zM50 54h8V14h-8z"/><path d="M10 30 L28 18 L36 24 L54 8" class="s"/><path d="M44 8h10v10" class="s"/></svg>
-        <b>GROW</b><i>Your Wealth</i>
-        <strong>Unit Amanah &amp; Private Mandate</strong>
-        <span>Astute Fund Management</span>
-      </a>
-      <a class="pillar secure" href="{{ '/perkhidmatan/secure/' | relative_url }}">
-        <svg viewBox="0 0 64 64" aria-hidden="true"><path class="s gold" d="M32 5l21 8v15c0 14-9 24-21 30C20 52 11 42 11 28V13z"/><path class="s gold" d="M22 31l7 7 13-14"/></svg>
-        <b>SECURE</b><i>Your Future</i>
-        <strong>i-Lindung KWSP</strong>
-        <span>Perlindungan hibah dan penyakit kritikal</span>
-      </a>
-      <a class="pillar protect" href="{{ '/perkhidmatan/protect/' | relative_url }}">
-        <svg viewBox="0 0 64 64" aria-hidden="true"><path class="f" d="M4 30a28 22 0 0 1 56 0z"/><path class="s" d="M32 8v-4"/><circle class="f" cx="22" cy="40" r="4"/><circle class="f" cx="42" cy="40" r="4"/><circle class="f" cx="32" cy="43" r="3.4"/><path class="f" d="M14 60c0-8 4-13 8-13s8 5 8 13zM34 60c0-8 4-13 8-13s8 5 8 13zM26 60c0-6 3-10 6-10s6 4 6 10z"/></svg>
-        <b>PROTECT</b><i>Your Family</i>
-        <strong>AIA Public Takaful</strong>
-        <span>Perlindungan takaful untuk diri dan keluarga</span>
-      </a>
-    </div>
+    <img class="portrait" src="/assets/photos/muiz-hero-cutout.webp" alt="Abdul Muiz" fetchpriority="high">
+    <div class="credentials"><div>Abdul Muiz</div>{% include roles.html %}</div>
   </div>
 </section>
-
-<section class="sec">
-  <div class="wrap two">
-    <div id="ilmu">
-      <div class="head"><h2>Artikel Terkini</h2><a class="more" href="{{ '/ilmu-kewangan/' | relative_url }}">Lihat semua artikel →</a></div>
-      <div class="articles">{% for p in site.posts limit:3 %}{% include post-card.html post=p %}{% endfor %}</div>
-      {% if site.posts.size > 3 %}
-      <div class="more-posts">
-        <h3>Artikel lain</h3>
-        <ul class="post-list">
-          {% for p in site.posts offset:3 limit:5 %}{% case p.category %}{% when "Pelaburan" %}{% assign c = "grow" %}{% when "Perlindungan" %}{% assign c = "protect" %}{% else %}{% assign c = "secure" %}{% endcase %}
-          <li><a href="{{ p.url | relative_url }}"><span class="dot {{ c }}">{{ p.category }}</span><span class="t">{{ p.title }}</span><time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%-d/%-m/%Y" }}</time></a></li>
-          {% endfor %}
-        </ul>
-      </div>
-      {% else %}
-      <div class="more-posts">
-        <h3>Jelajah mengikut topik</h3>
-        <ul class="post-list topics">
-          <li><a href="{{ '/ilmu-kewangan/#Pelaburan' | relative_url }}"><span class="dot grow">Pelaburan</span><span class="t">Unit amanah, pengkompaunan dan cara pelaburan berfungsi</span><span class="go">→</span></a></li>
-          <li><a href="{{ '/ilmu-kewangan/#Perlindungan' | relative_url }}"><span class="dot protect">Perlindungan</span><span class="t">Takaful hayat, perubatan dan istilah yang perlu difahami</span><span class="go">→</span></a></li>
-          <li><a href="{{ '/ilmu-kewangan/#Persaraan' | relative_url }}"><span class="dot secure">Persaraan</span><span class="t">Simpanan KWSP dan perancangan untuk hari tua</span><span class="go">→</span></a></li>
-          <li><a href="{{ '/kalkulator/' | relative_url }}"><span class="dot gold">Kalkulator</span><span class="t">Kira sasaran persaraan, pertumbuhan pelaburan dan kelayakan KWSP</span><span class="go">→</span></a></li>
-        </ul>
-      </div>
-      {% endif %}
+<div class="wrap landing">
+  <section class="pillars" id="perkhidmatan" aria-label="Perkhidmatan">
+    {% for s in site.data.pillars %}
+    <a class="vcard {{ s.key }}" href="/perkhidmatan/{{ s.key }}/">
+      <img src="/assets/v2/{{ s.key }}.webp" alt="">
+      <div><svg viewBox="0 0 40 40" aria-hidden="true"><path d="{{ s.path }}"/></svg><h2>{{ s.key | upcase }}</h2>
+      <strong>{{ s.name }}</strong></div>
+      <p>{{ s.text }}</p><b>{{ s.link }}　→</b>
+    </a>
+    {% endfor %}
+  </section>
+  <section id="kalkulator" class="calculators" aria-label="Kalkulator kewangan">
+    <div><h2>Kalkulator<br>Kewangan Anda</h2>
+      <p>Buat anggaran, rancang strategi dan lihat unjuran kewangan anda.</p>
+      <a class="gold" href="/kalkulator/">Terokai Semua Kalkulator →</a>
     </div>
-
-    <aside class="calc" id="kalkulator" aria-labelledby="calcTitle">
-      <div class="calc-head">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="4" width="36" height="40" rx="6"/><g class="w"><rect x="12" y="10" width="24" height="8" rx="2"/><rect x="12" y="23" width="6" height="5" rx="1"/><rect x="21" y="23" width="6" height="5" rx="1"/><rect x="30" y="23" width="6" height="5" rx="1"/><rect x="12" y="32" width="6" height="5" rx="1"/><rect x="21" y="32" width="6" height="5" rx="1"/><rect x="30" y="32" width="6" height="5" rx="1"/></g></svg>
-        <div><h2 id="calcTitle">Kalkulator Persaraan</h2><p>Kira sendiri, faham konsepnya</p></div>
-      </div>
-      <div class="calc-body">
-        <div class="pane" data-pane="ret">
-          <label>Perbelanjaan bulanan semasa bersara (RM)<input id="rExp" type="number" inputmode="numeric" min="0" step="100" value="3000"></label>
-          <label>Jangka tempoh persaraan (tahun)<input id="rYrs" type="number" inputmode="numeric" min="1" max="50" value="20"></label>
-          <p class="out-l">Anggaran jumlah yang diperlukan</p>
-          <p class="out" id="rOut">RM 720,000</p>
-          <p class="how">Perbelanjaan bulanan × 12 × bilangan tahun, tanpa mengambil kira inflasi.</p>
-        </div>
-        <a class="calc-go" href="{{ '/kalkulator/#persaraan' | relative_url }}">Bagaimana nak capai sasaran ini? Kira di Kalkulator Persaraan penuh →</a>
-        <div class="calc-links">
-          <a href="{{ '/kalkulator/#pelaburan' | relative_url }}">Pertumbuhan Pelaburan</a>
-          <a href="{{ '/kalkulator/#kwsp' | relative_url }}">Kelayakan Pelaburan KWSP</a>
-        </div>
-        <p class="calc-note"><strong>Untuk tujuan pendidikan sahaja.</strong> Hasil ialah pengiraan matematik berdasarkan andaian yang anda masukkan, bukan jaminan pulangan dan bukan nasihat kewangan.</p>
-      </div>
+    <article><h3>Kalkulator Persaraan</h3><p>Anggarkan jumlah dana yang diperlukan semasa persaraan.</p>
+      <strong id="summaryValue">RM720,000</strong><small id="example">Contoh RM3,000 × 12 × 20 tahun</small>
+      <button class="gold" id="quick" aria-controls="estimate">Kira Sekarang　→</button>
+    </article>
+    <article><h3>Pertumbuhan Pelaburan</h3><p>Unjuran nilai pelaburan mengikut tempoh dan kadar andaian.</p>
+      <div class="spark" aria-hidden="true">{% for i in (1..10) %}<i style="height:{{ i | times:i }}%"></i>{% endfor %}</div>
+      <a class="gold" href="/kalkulator/#pelaburan">Kira Pertumbuhan　→</a>
+    </article>
+    <article><h3>Kelayakan Pelaburan KWSP</h3><p>Semak anggaran kelayakan anda di bawah i-Invest.</p>
+      <strong class="epf">KWSP <small>i-Invest</small></strong>
+      <a class="gold" href="/kalkulator/#kwsp">Semak Kelayakan　→</a>
+    </article>
+  </section>
+  <dialog id="estimate" aria-label="Anggaran persaraan"><form method="dialog"><button aria-label="Tutup">×</button></form>{% include quick-calc.html %}</dialog>
+  <section class="intro" id="tentang">
+    <img src="/assets/v2/about.webp" loading="lazy" alt="Abdul Muiz Abu Bakar">
+    <div><b class="eyebrow">TENTANG SAYA</b><h2>Kenali Muiz</h2>
+      <p>Saya Abdul Muiz. Saya membantu individu dan keluarga memahami pilihan kewangan dan membuat keputusan yang sesuai dengan matlamat jangka panjang mereka.</p>
+      <div class="topics"><span>Pendidikan<br>Kewangan</span><span>Perancangan<br>Kewangan</span><span>Perlindungan<br>Keluarga</span><span>Pembinaan<br>Kekayaan</span></div>
+      <a class="gold" href="/tentang-saya/">Baca Selanjutnya　→</a>
+    </div>
+    <aside><h3>Sesi Perkongsian<br>45 Minit</h3>
+      <ul><li>Kenali situasi kewangan anda</li><li>Terokai pilihan yang sesuai</li><li>Rangka langkah seterusnya</li></ul>
+      <a class="gold" href="{{ site.contact.direct }}">Tempah Sekarang　→</a>
     </aside>
-  </div>
-</section>
-
-<section class="sec tint" id="tentang">
-  <div class="wrap two vid-row">
-    <div>
-      <div class="head"><h2 class="yt">Video Terkini</h2></div>
-      <!-- GANTI: video "Kenali Mu'iz" (YouTube embed) apabila sudah dirakam. -->
-      <div class="video" role="img" aria-label="Ruang video Kenali Mu'iz">
-        <img src="{{ '/assets/photos/muiz-baju-melayu-arms-crossed.jpg' | relative_url }}" alt="" loading="lazy">
-        <span class="vt">KENALI<br>MU'IZ</span>
-        <span class="play" aria-hidden="true"></span>
-        <span class="soon">Akan datang</span>
+  </section>
+  <section id="ilmu">
+    <div class="vhead"><div><b>ILMU KEWANGAN</b><h2>Artikel Terkini</h2></div>
+      <a href="/ilmu-kewangan/">Lihat arkib →</a>
+      <div class="filters" role="group" aria-label="Kategori artikel">
+        {% assign cats = 'Semua Artikel,Pelaburan,Persaraan,Perlindungan' | split: ',' %}
+        {% for cat in cats %}<button data-f="{% unless forloop.first %}{{ cat }}{% endunless %}" aria-pressed="{{ forloop.first }}">{{ cat }}</button>{% endfor %}
       </div>
     </div>
-    <div class="about-box">
-      <h2>Kenali Mu'iz</h2>
-      <p>Saya Abdul Mu'iz Abu Bakar. Laman ini saya bina sebagai hab ilmu kewangan untuk keluarga Malaysia: tempat bertanya, belajar dan memahami pilihan yang ada, dengan bahasa yang mudah.</p>
-      <p class="sm">Siri video pengenalan sedang dirakam:</p>
-      <ul class="vlist">
-        <li><span class="pl" aria-hidden="true"></span>Kenali Mu'iz<em>Akan datang</em></li>
-        <li><span class="pl" aria-hidden="true"></span>Pengenalan pelaburan unit amanah<em>Akan datang</em></li>
-        <li><span class="pl" aria-hidden="true"></span>Pengenalan i-Lindung KWSP<em>Akan datang</em></li>
-      </ul>
-      <p><a class="more" href="{{ '/galeri/' | relative_url }}">Lihat galeri aktiviti saya →</a></p>
+    <div id="postList" class="articles">
+      {% for post in site.posts %}
+        {% assign cat = post.category %}
+        {% case cat %}{% when 'Pelaburan' %}{% assign cover = 'invest' %}{% when 'Persaraan' %}{% assign cover = 'beach' %}{% else %}{% assign cover = 'family' %}{% endcase %}
+        <article class="art" data-cat="{{ cat }}" {% if forloop.index > 3 %}hidden{% endif %}>
+          <a href="{{ post.url }}"><div class="cover"><img src="/assets/v2/{{ cover }}.webp" loading="lazy" alt=""><b>{{ cat }}</b></div>
+          <h3>{{ post.title | escape }}</h3><p class="meta">{{ post.date | date: "%d/%m/%Y" }}　·　{{ post.content | number_of_words | divided_by:200 | at_least:1 }} min bacaan　→</p></a>
+        </article>
+      {% endfor %}
     </div>
-  </div>
-</section>
+  </section>
+  <section>
+    <div class="vhead"><h2>Ikuti Perkongsian Terkini</h2>{% include socials.html %}</div>
+    <div class="channels">
+      <a href="{{ site.social_links.facebook }}">Facebook<br>Aktiviti Muiz ↗</a>
+      <a href="{{ site.social_links.instagram }}">Instagram<br>Ilmu kewangan ↗</a>
+      <a href="{{ site.social_links.tiktok }}">TikTok<br>Video ringkas ↗</a>
+      <a href="/ilmu-kewangan/#Pelaburan">Bacaan<br>Pelaburan →</a>
+    </div>
+    <details id="feedPanel"><summary>Lihat suapan sosial dan video</summary>{% include social-feed.html %}</details>
+  </section>
+</div>
