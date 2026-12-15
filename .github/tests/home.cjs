@@ -55,6 +55,7 @@ fs.mkdirSync('review',{recursive:true});
         await click('.finder');await page.fill('#searchBox input','kwsp');
         check(await page.locator('#searchBox a:visible').count()>0,'search');
         await page.keyboard.press('Escape');
+        check(!await page.isVisible('#searchBox'),'search closes');
         await click('#quick');await fill({rExp:2000,rYrs:15});
         check((await text('#rOut')).includes('360,000'),'quick');
         await page.keyboard.press('Escape');
@@ -80,6 +81,8 @@ fs.mkdirSync('review',{recursive:true});
         await go('/galeri/');await click('.gal-item');await page.keyboard.press('ArrowRight');
         await page.locator('#lightbox img').evaluate(i=>i.decode());await page.keyboard.press('Escape');
         check(!await page.isVisible('#lightbox'),'gallery');
+        await go('/tentang-saya/');
+        check(await page.isVisible('main h1'),'profile');
         entry.completed=true;
       }catch(e){results.errors.push(name+' '+e.message)}
       save();
@@ -102,6 +105,15 @@ fs.mkdirSync('review',{recursive:true});
       if(hash && ids[pathname] && !['/kalkulator/','/ilmu-kewangan/'].includes(pathname))check(ids[pathname].includes(decodeURIComponent(hash.slice(1))),link);
     }
     results.links=links.size;
+    results.desktopFindings=[];
+    await page.setViewportSize({width:1440,height:900});
+    for(const [url] of results.pages){
+      await go(url);
+      const findings=await scan();
+      if(findings.length)results.desktopFindings.push([url,findings]);
+    }
+    check(!results.desktopFindings.length,'desktop page accessibility');
+    await page.setViewportSize({width:390,height:844});
     await page.emulateMedia({colorScheme:'dark'});await go('/');
     results.dark=await scan();check(!results.dark.length,'dark contrast');
     check(!await size(),'dark overflow');

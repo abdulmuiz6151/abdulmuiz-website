@@ -159,3 +159,45 @@ body .btn-wa,body .svc-btns .btn-wa,body .wa-btn:hover{color:#001c15}
  .wa{padding:18px;gap:12px}.wa h2{font-size:19px}.wa-ico{width:48px}.wa-btn{font-size:14px;padding:10px}.wa p{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+.channels a{background-repeat:no-repeat}
+.channels a:nth-child(2){background-position:center,100% 58%;background-size:cover,190% auto}
+.channels a:first-child{background-position:center,left 24%}
+.vcard strong{background:none}
+.vcard img{height:68%;mask-image:linear-gradient(90deg,transparent,#000 31%),linear-gradient(transparent,#000 15%);mask-composite:intersect}
+.skyline:before{background-position:center,12% top}
+.foot .fine{margin-top:20px}
+@media(min-width:701px) and (max-width:1040px){
+ .skyline:before{background-size:cover,auto 100%;background-position:center,65% center}
+ .stage{min-height:378px}
+ .credentials{width:21%}
+ .pitch{width:54%}
+ .stage .portrait{width:24%;left:55%}
+ .credentials>div{font-size:32px}
+ .landing .articles{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .landing .art h3{font-size:15px}
+ .vcard img{height:45%;width:39%}
+ .vcard p{width:77%}
+ .vcard b{display:inline-block;max-width:64%}
+ .foot-grid{grid-template-columns:1.2fr 1fr 1fr}
+ .foot-brand{grid-column:1/-1}
+ .foot-grid>div+div{border:none;padding:0}
+}
+@media(max-width:700px){
+ .channels a:first-child{background-size:cover,cover;background-position:center,center 25%}
+ .skyline:before{background-position:center,80% bottom}
+ .stage .portrait{max-height:49%}
+ .credentials{margin-top:42px}
+ .vcard strong{display:inline}
+ .vhead .filters{display:grid;grid-template-columns:1fr 1fr;width:100%}
+ .topics{font-size:11px}
+}
+.post-body .post-cta a.btn-wa{color:#001c15}
+.big404{color:light-dark(#86600e,#f5cc6d)}
+.pitch h1{font-family:"Times New Roman",Times,serif}
+.foot .fine p{max-width:none}
+@media(min-width:1211px) and (max-width:1320px){
+ .bar{gap:6px}
+ nav#nav a,.drop summary{padding-inline:8px}
+ .bar .book{padding-inline:18px}
+}
+.vcard.grow img{height:auto;max-height:87%;object-fit:contain;object-position:right bottom}

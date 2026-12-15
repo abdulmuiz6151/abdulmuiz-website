@@ -20,6 +20,12 @@
   });
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
+    const modal = document.querySelector('dialog[open]');
+    if (modal && modal.id === 'searchBox') {
+      e.preventDefault();
+      modal.close();
+      return;
+    }
     const current = groups.find(g => g.open);
     if (current) { close(); current.querySelector('summary').focus(); }
     else if (nav.classList.contains('open')) { btn.click(); btn.focus(); }
@@ -224,7 +230,26 @@
       b.href = 'https://wa.me/' + b.dataset.wa + '?text=' + encodeURIComponent(m + ' Saya ingin berbincang.');
     };
     window.addEventListener('hashchange', waSync);
-    const all = () => { P(); I(); K(); waSync(); };
+    const forms = [...page.querySelectorAll('.cpanel .cform')];
+    for (const form of forms) {
+      const warning = document.createElement('p');
+      warning.className = 'input-warning';
+      warning.setAttribute('role','status');
+      form.append(warning);
+    }
+    const all = () => {
+      P(); I(); K(); waSync();
+      for (const form of forms) {
+        const bad = [...form.querySelectorAll('input[type=number]')].find(input =>
+          input.value === '' || input.validity.rangeUnderflow || input.validity.rangeOverflow ||
+          input.valueAsNumber < 0 || input.valueAsNumber > 1e12);
+        const warning = form.querySelector('.input-warning');
+        warning.textContent = bad ? 'Semak nilai untuk ' + bad.closest('label').firstChild.textContent.trim() + '.' : '';
+        warning.hidden = !bad;
+        const result = form.parentElement.querySelector('.cres');
+        if (result) result.hidden = !!bad;
+      }
+    };
     page.querySelectorAll('input,select').forEach(el => el.addEventListener('input', all));
     all();
   }
