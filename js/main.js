@@ -11,11 +11,47 @@
     if (e.target.tagName === 'A') { nav.classList.remove('open'); btn.setAttribute('aria-expanded', false); }
   });
 
+  const groups = [...nav.querySelectorAll('details')];
+  const close = except => groups.forEach(g => { if (g !== except) g.open = false; });
+  groups.forEach(g => g.addEventListener('toggle', () => { if (g.open) close(g); }));
+  document.addEventListener('click', e => {
+    if (!nav.contains(e.target) || e.target.closest('a')) close();
+    if (!e.target.closest('.bar') && nav.classList.contains('open')) btn.click();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    const modal = document.querySelector('dialog[open]');
+    if (modal && modal.id === 'searchBox') {
+      e.preventDefault();
+      modal.close();
+      return;
+    }
+    const current = groups.find(g => g.open);
+    if (current) { close(); current.querySelector('summary').focus(); }
+    else if (nav.classList.contains('open')) { btn.click(); btn.focus(); }
+  });
+  const search = document.getElementById('searchBox');
+  document.querySelector('.finder').onclick = () => search.showModal();
+  search.querySelector('input').oninput = e => {
+    const q = e.target.value.trim().toLowerCase();
+    search.querySelectorAll('a').forEach(a => a.hidden = !a.textContent.toLowerCase().includes(q));
+    search.querySelector('p').hidden = !!search.querySelector('a:not([hidden])');
+  };
+  const quick = document.getElementById('quick');
+  if (quick) quick.onclick = () => document.getElementById('estimate').showModal();
+  if (location.hash === '#borang') document.querySelector('.contact-panel').open = true;
+
   /* kalkulator */
   const rm = n => 'RM ' + Math.round(n).toLocaleString('en-MY');
   const num = id => Math.max(0, parseFloat(document.getElementById(id).value) || 0);
   const calc = () => {
-    document.getElementById('rOut').textContent = rm(num('rExp') * 12 * num('rYrs'));
+    const total = num('rExp') * 12 * num('rYrs');
+    const ok = Number.isFinite(total) && num('rYrs') >= 1 && num('rYrs') <= 50;
+    document.getElementById('rOut').textContent = ok ? rm(total) : 'Semak input anda';
+    if (quick) {
+      document.getElementById('summaryValue').textContent = ok ? rm(total) : '—';
+      document.getElementById('example').textContent = ok ? rm(num('rExp')) + ' × 12 × ' + num('rYrs') + ' tahun' : 'Masukkan tempoh 1 hingga 50 tahun';
+    }
     if (!document.getElementById('iOut')) return;
     const P = num('iAmt'), n = Math.round(num('iYrs') * 12), r = num('iRate') / 100 / 12;
     const fv = r ? P * ((1 + r) ** n - 1) / r : P * n;
@@ -36,7 +72,11 @@
   const fl = document.querySelectorAll('.filters button');
   fl.forEach(b => b.addEventListener('click', () => {
     fl.forEach(x => x.setAttribute('aria-pressed', x === b));
-    document.querySelectorAll('#postList .art').forEach(a => { a.hidden = !!b.dataset.f && a.dataset.cat !== b.dataset.f; });
+    let count = 0;
+    const limit = document.querySelector('.landing') ? 3 : Infinity;
+    document.querySelectorAll('#postList .art').forEach(a => {
+      a.hidden = (!!b.dataset.f && a.dataset.cat !== b.dataset.f) || ++count > limit;
+    });
   }));
   const h = decodeURIComponent(location.hash.slice(1));
   const pre = [...fl].find(b => b.dataset.f && b.dataset.f === h);
@@ -77,7 +117,10 @@
   const page = document.querySelector('.calc-page');
   if (page) {
     const $ = id => document.getElementById(id);
-    const v = id => { const n = parseFloat($(id).value); return isFinite(n) ? Math.max(0, n) : 0; };
+    const v = id => {
+      const input = $(id), n = input.valueAsNumber;
+      return Number.isFinite(n) ? Math.min(Number(input.max || 1e12), Math.max(0, n)) : 0;
+    };
     const rm = n => 'RM' + Math.round(n).toLocaleString('en-MY');
     const rmS = n => n >= 1e6 ? 'RM' + (n / 1e6).toFixed(2).replace(/\.?0+$/, '') + ' juta' : rm(n);
     /* nilai masa depan: modal L, tambahan C setiap tempoh, k kali setahun (0 = tiada), kadar tahunan r, t tahun */
@@ -117,6 +160,13 @@
         ` sehingga umur ${ret} (${t} tahun), pada kadar pulangan andaian ${v('p_rate')}% setahun, anggaran nilai simpanan anda ialah ${rm(fv)}.`;
       const gap = target - fv;
       let h;
+      if (t <= 0) {
+        h = '<p class="warn">Umur bersara mesti melebihi umur sekarang. Sila semak kedua-dua umur.</p>';
+        $('p_plan').innerHTML = h;
+        $('p_chart').replaceChildren();
+        $('p_story').textContent = '';
+        return;
+      }
       if (gap <= 0) h = `<p class="ok">Berdasarkan andaian ini, anggaran nilai melebihi sasaran sebanyak <b>${rm(-gap)}</b>.</p>`;
       else {
         const kk = k || 1, need = Math.max(0, (target - fvL(L, r, t)) / af(r, kk, t));
@@ -134,7 +184,7 @@
 
     /* Pelaburan */
     const I = () => {
-      const t = Math.max(1, v('i_yrs')), r = v('i_rate') / 100, k = +$('i_mode').value, C = k ? v('i_add') : 0, L = v('i_lump');
+      const t = Math.max(1, Math.round(v('i_yrs'))), r = v('i_rate') / 100, k = +$('i_mode').value, C = k ? v('i_add') : 0, L = v('i_lump');
       const fv = fvL(L, r, t) + C * af(r, k, t), put = L + C * k * t;
       $('i_fv').textContent = rmS(fv); $('i_put').textContent = rmS(put); $('i_gain').textContent = rmS(fv - put);
       $('i_story').textContent = `Modal permulaan ${rm(L)}` + (C ? ` dan tambahan ${rm(C)} ${modeTxt(k)}` : ' tanpa tambahan') +
@@ -180,7 +230,26 @@
       b.href = 'https://wa.me/' + b.dataset.wa + '?text=' + encodeURIComponent(m + ' Saya ingin berbincang.');
     };
     window.addEventListener('hashchange', waSync);
-    const all = () => { P(); I(); K(); waSync(); };
+    const forms = [...page.querySelectorAll('.cpanel .cform')];
+    for (const form of forms) {
+      const warning = document.createElement('p');
+      warning.className = 'input-warning';
+      warning.setAttribute('role','status');
+      form.append(warning);
+    }
+    const all = () => {
+      P(); I(); K(); waSync();
+      for (const form of forms) {
+        const bad = [...form.querySelectorAll('input[type=number]')].find(input =>
+          input.value === '' || input.validity.rangeUnderflow || input.validity.rangeOverflow ||
+          input.valueAsNumber < 0 || input.valueAsNumber > 1e12);
+        const warning = form.querySelector('.input-warning');
+        warning.textContent = bad ? 'Semak nilai untuk ' + bad.closest('label').firstChild.textContent.trim() + '.' : '';
+        warning.hidden = !bad;
+        const result = form.parentElement.querySelector('.cres');
+        if (result) result.hidden = !!bad;
+      }
+    };
     page.querySelectorAll('input,select').forEach(el => el.addEventListener('input', all));
     all();
   }

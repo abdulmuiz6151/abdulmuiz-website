@@ -1,0 +1,38 @@
+name: Homepage V2 preview
+on:
+  push:
+    branches: [redesign-v2]
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2'
+          bundler-cache: true
+      - run: bundle exec jekyll build --trace
+        env:
+          JEKYLL_ENV: production
+          PAGES_REPO_NWO: abdulmuiz6151/abdulmuiz-website
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --ignore-scripts playwright@1.57.0 axe-core@4.10.3
+      - run: npx playwright install --only-shell chromium
+      - run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory _site > /dev/null 2>&1 &
+          node .github/tests/home.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: homepage-review
+          path: |
+            review/
+            _site/
+          retention-days: 14

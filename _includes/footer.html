@@ -2,13 +2,14 @@
   <div class="wrap">
     <div class="wa">
       <svg class="wa-ico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#fff"/><path fill="#25d366" d="M32 10a21 21 0 0 0-18 32l-3 11 11-3a21 21 0 1 0 10-40z"/><path fill="#fff" d="M25 21c-1 0-2 1-2 3 0 3 2 7 6 11s8 6 11 6c2 0 3-1 3-2v-3l-5-2-2 2c-2-1-6-4-7-7l2-2-2-5z"/></svg>
-      <h2>Bercakap Dengan Saya Melalui WhatsApp</h2>
-      <p>Ada soalan tentang pelaburan, perlindungan atau persediaan persaraan? Hubungi saya, tanpa sebarang kewajipan.</p>
-      <a class="wa-btn" href="https://wa.me/{{ site.contact.whatsapp }}?text={{ site.contact.wa_message | uri_escape }}" target="_blank" rel="noopener">Chat Sekarang <span aria-hidden="true">→</span></a>
+      <div><h2>Bercakap Dengan Saya Melalui WhatsApp</h2>
+      <p>Ada soalan tentang pelaburan, perlindungan atau persediaan persaraan? Hubungi saya, tanpa sebarang kewajipan.</p></div>
+      <a class="wa-btn" href="{{ site.contact.direct }}" target="_blank" rel="noopener">Chat Sekarang di WhatsApp <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
 
+<details class="contact-panel"><summary>Mahukan panggilan semula? Buka borang hubungan</summary>
 <section class="sec tint form-sec" id="borang">
   <div class="wrap form-grid">
     <div>
@@ -18,7 +19,7 @@
     </div>
     <form class="lead" id="leadForm" data-key="{{ site.contact.web3forms_key }}" data-wa="{{ site.contact.whatsapp }}" novalidate>
       <input type="hidden" name="subject" value="Pertanyaan baru dari abdulmuiz.my">
-      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+      <input type="checkbox" name="botcheck" class="hp" hidden aria-hidden="true" tabindex="-1" autocomplete="off">
       <label>Nama<input name="nama" required autocomplete="name"></label>
       <label>No. telefon<input name="telefon" type="tel" required inputmode="tel" autocomplete="tel" placeholder="01X-XXX XXXX"></label>
       <label>Topik
@@ -37,7 +38,8 @@
     </form>
   </div>
 </section>
-{% if page.url == "/" %}{% include social-feed.html %}{% endif %}
+
+</details>
 <footer class="foot">
   <svg class="foot-swoosh" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="goldf" x1="0" x2="1"><stop offset="0" stop-color="#9a6f10"/><stop offset=".45" stop-color="#f7dc87"/><stop offset="1" stop-color="#b8860b"/></linearGradient></defs><path d="M0 0 C300 70 900 70 1200 0" fill="none" stroke="url(#goldf)" stroke-width="6"/></svg>
   <div class="wrap foot-grid">
@@ -48,7 +50,7 @@
     <div>
       <h2 class="fh">Pautan Pantas</h2>
       <ul class="links">
-        <li><a href="{{ '/#tentang' | relative_url }}">Tentang Saya</a></li><li><a href="{{ '/perkhidmatan/' | relative_url }}">Perkhidmatan</a></li>
+        <li><a href="{{ '/tentang-saya/' | relative_url }}">Tentang Saya</a></li><li><a href="{{ '/perkhidmatan/' | relative_url }}">Perkhidmatan</a></li>
         <li><a href="{{ '/kalkulator/' | relative_url }}">Kalkulator</a></li><li><a href="{{ '/ilmu-kewangan/' | relative_url }}">Ilmu Kewangan</a></li><li><a href="{{ '/galeri/' | relative_url }}">Galeri</a></li>
         <li><a href="{{ '/#hubungi' | relative_url }}">Hubungi</a></li><li><a href="{{ '/sertai/' | relative_url }}">Sertai Kami</a></li>
       </ul>
@@ -59,7 +61,8 @@
     </div>
     <div>
       <h2 class="fh">Hubungi Saya</h2>
-      <p class="ct"><span>WhatsApp</span><a href="https://wa.me/{{ site.contact.whatsapp }}" target="_blank" rel="noopener">{{ site.contact.whatsapp_display }}</a></p>
+      <p class="ct"><span>WhatsApp</span><a href="{{ site.contact.direct }}" target="_blank" rel="noopener">Chat sekarang</a></p>
+      <p class="ct"><a href="tel:+{{ site.contact.whatsapp }}">{{ site.contact.whatsapp_display }}</a></p><p class="ct">Setia Fontains, Penang</p>
       <p class="ct"><span>Emel</span><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></p>
     </div>
   </div>

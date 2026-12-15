@@ -1,0 +1,15 @@
+- key: grow
+  name: Pelaburan & Pertumbuhan Aset
+  text: Bina dan kembangkan aset secara konsisten dan berdisiplin.
+  link: Ketahui Pelaburan
+  path: M5 31 16 19 22 24 34 8 M23 8H34V19
+- key: secure
+  name: i-Lindung & Dana Kecemasan
+  text: Sediakan perlindungan kewangan untuk situasi tidak dijangka.
+  link: Ketahui i-Lindung
+  path: M20 4Q27 10 34 10Q34 28 20 36Q6 28 6 10Q14 10 20 4Z
+- key: protect
+  name: Takaful & Perlindungan Keluarga
+  text: Lindungi insan tersayang dan kelangsungan kewangan keluarga.
+  link: Ketahui Takaful
+  path: M20 4Q27 10 34 10Q34 28 20 36Q6 28 6 10Q14 10 20 4Z M14 19L19 24 27 15

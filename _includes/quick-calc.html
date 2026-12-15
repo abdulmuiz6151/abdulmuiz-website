@@ -1,0 +1,21 @@
+    <aside class="calc" aria-labelledby="calcTitle">
+      <div class="calc-head">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="4" width="36" height="40" rx="6"/><g class="w"><rect x="12" y="10" width="24" height="8" rx="2"/><rect x="12" y="23" width="6" height="5" rx="1"/><rect x="21" y="23" width="6" height="5" rx="1"/><rect x="30" y="23" width="6" height="5" rx="1"/><rect x="12" y="32" width="6" height="5" rx="1"/><rect x="21" y="32" width="6" height="5" rx="1"/><rect x="30" y="32" width="6" height="5" rx="1"/></g></svg>
+        <div><h2 id="calcTitle">Kalkulator Persaraan</h2><p>Kira sendiri, faham konsepnya</p></div>
+      </div>
+      <div class="calc-body">
+        <div class="pane" data-pane="ret">
+          <label>Perbelanjaan bulanan semasa bersara (RM)<input id="rExp" type="number" inputmode="numeric" min="0" step="100" value="3000"></label>
+          <label>Jangka tempoh persaraan (tahun)<input id="rYrs" type="number" inputmode="numeric" min="1" max="50" value="20"></label>
+          <p class="out-l">Anggaran jumlah yang diperlukan</p>
+          <p class="out" id="rOut" aria-live="polite">RM 720,000</p>
+          <p class="how">Perbelanjaan bulanan × 12 × bilangan tahun, tanpa mengambil kira inflasi.</p>
+        </div>
+        <a class="calc-go" href="{{ '/kalkulator/#persaraan' | relative_url }}">Bagaimana nak capai sasaran ini? Kira di Kalkulator Persaraan penuh →</a>
+        <div class="calc-links">
+          <a href="{{ '/kalkulator/#pelaburan' | relative_url }}">Pertumbuhan Pelaburan</a>
+          <a href="{{ '/kalkulator/#kwsp' | relative_url }}">Kelayakan Pelaburan KWSP</a>
+        </div>
+        <p class="calc-note"><strong>Untuk tujuan pendidikan sahaja.</strong> Hasil ialah pengiraan matematik berdasarkan andaian yang anda masukkan, bukan jaminan pulangan dan bukan nasihat kewangan.</p>
+      </div>
+    </aside>
