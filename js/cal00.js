@@ -4,13 +4,15 @@
   const cards = Array.from(document.querySelectorAll('[data-select]'));
   function show() {
     const investing = location.hash === '#pelaburan';
-    const planning = investing || location.hash === '#persaraan';
+    const kwsp = location.hash === '#kwsp';
+    const planning = investing || kwsp || location.hash === '#persaraan';
+    document.getElementById('kwsp-planner').hidden = !kwsp;
     document.getElementById('investment').hidden = !investing;
     const planner = document.getElementById('retirement');
-    planner.hidden = investing || !planning;
+    planner.hidden = investing || kwsp || !planning;
     document.querySelectorAll('.calhub').forEach(el => el.hidden = planning);
     if (planning) {
-      (investing ? document.getElementById("investment") : planner).focus({preventScroll:true});
+      (kwsp ? document.getElementById("kwsp-planner") : investing ? document.getElementById("investment") : planner).focus({preventScroll:true});
       window.scrollTo({top:0,behavior:'instant'});
     }
     tools.hidden = planning || !cards.some(a => a.hash === location.hash);

@@ -65,8 +65,18 @@ const {chromium}=require('playwright'), assert=require('node:assert/strict'), fs
      if(theme==='light'&&(width===1440||width===390)){
       await p.click('#iv-generate');await p.waitForSelector('#iv-pages img');
       await p.locator('#investment .rp-reports').screenshot({path:path+'-report.png'});
-      const bytes=Buffer.from(await p.evaluate(async()=>Array.from(new Uint8Array(await (await fetch(document.querySelector('#iv-save').href)).arrayBuffer()))));
+      const bytes=Buffer.from(await p.evaluate(async()=>{
+        const blob=await (await fetch(document.getElementById('iv-save').href)).blob();
+        const reader=new FileReader();
+        return new Promise((resolve,reject)=>{
+          reader.onload=()=>resolve(reader.result.split(',')[1]);
+          reader.onerror=()=>reject(reader.error);
+          reader.readAsDataURL(blob);
+        });
+      }),'base64');
       const raw=bytes.toString('latin1'),pages=await p.locator('#iv-pages img').count();
+      const summary=raw.indexOf('Ringkasan pelaburan');
+      assert.ok(summary>0 && (raw.slice(0,summary).match(/Paparan kalkulator/g)||[]).length>=2);
       assert.ok(raw.startsWith('%PDF')&&raw.includes('/Count '+pages+' ')&&pages>=4&&raw.includes('wa.me/601112118547')&&raw.includes('Penafian'));
       fs.writeFileSync(path+'.pdf',bytes);
       console.log(id,width,pages,bytes.length);
@@ -117,7 +127,7 @@ const {chromium}=require('playwright'), assert=require('node:assert/strict'), fs
   assert.equal(await p.evaluate(()=>window.shared),'application/pdf');
   await p.goto(url+'#persaraan');await p.click('#rp-transfer');await p.waitForSelector('#iv-view0 .iv-take');
   assert.match(await p.innerText('#iv-view0 .iv-take'),/CAL-01/);
-  await p.goto(url+'#kwsp');await p.waitForSelector('#k_out');assert.match(await p.innerText('#k_out'),/RM/);
+  await p.goto(url+'#kwsp');await p.waitForSelector('#kw-elig');assert.match(await p.innerText('#kw-elig'),/RM/);
   await p.goto(url);await p.waitForSelector('[data-select=pelaburan]');await p.goto(base);await p.waitForSelector('header');
   assert.deepEqual(errors,[]);console.log('PASS routes, forms, print, mock Tally, PDF, tabs');
  }finally{console.log(errors);await b.close()}

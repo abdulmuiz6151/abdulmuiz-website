@@ -1,0 +1,44 @@
+name: CAL-03 development review
+on:
+  push:
+    branches: [redesign-cal03]
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tools/*.test.mjs
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2'
+          bundler-cache: true
+      - run: bundle exec jekyll build --trace
+        env:
+          JEKYLL_ENV: production
+          PAGES_REPO_NWO: abdulmuiz6151/abdulmuiz-website
+      - run: npm install --no-save --ignore-scripts playwright@1.57.0 axe-core@4.10.3
+      - run: npx playwright install --only-shell chromium
+      - run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory _site >/dev/null 2>&1 &
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:4173/kalkulator/ -o /dev/null
+          mkdir -p screens review
+          node tools/kwsp-browser.cjs
+          node tools/cal00.cjs
+          node tools/investment-browser.cjs
+          node tools/retirement-browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kwsp-review
+          path: |
+            review/
+            _site/
+          retention-days: 14

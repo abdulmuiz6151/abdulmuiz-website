@@ -149,8 +149,8 @@ fs.mkdirSync('review',{recursive:true});
    }
    for(const event of ['calculator_view','calculator_start','calculator_calculate','calculator_analysis_view'])assert(events.some(e=>e[1]===event));
    await p.click('.rp-links a[href="#pelaburan"]');await p.waitForSelector('#iv-tab0');
-   await go('/kalkulator/#kwsp');await p.waitForSelector('#k_out');
-   await p.click('[data-t=persaraan]');await p.waitForSelector('#rp-A');
+   await go('/kalkulator/#kwsp');await p.waitForSelector('#kw-elig');
+   await go('/kalkulator/#persaraan');await p.waitForSelector('#rp-A');
    assert.equal(await p.locator('.brand .word b').innerText(),'abdulmuiz.my');
 
    assert.equal(item.light.length+item.dark.length,0);
