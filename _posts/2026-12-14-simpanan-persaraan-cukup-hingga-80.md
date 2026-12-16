@@ -4,6 +4,7 @@ description: "Ramai bekerja hingga 60 tetapi perlu wang persaraan hingga 80. Rea
 category: Persaraan
 thumb: /assets/blog/poster/persaraan-hingga-80-thumb.webp
 poster: /assets/blog/poster/persaraan-hingga-80.webp
+image: /assets/blog/poster/persaraan-hingga-80.webp
 cta: astute
 ---
 

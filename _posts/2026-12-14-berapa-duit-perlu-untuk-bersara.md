@@ -5,6 +5,7 @@ category: Persaraan
 thumb: /assets/blog/bersara.svg
 cta: persaraan
 poster: /assets/blog/poster/berapa-perlu-bersara.webp
+image: /assets/blog/poster/berapa-perlu-bersara.webp
 ---
 
 "Cukup ke duit saya bila bersara nanti?" Ini antara soalan kewangan yang paling kerap bermain di fikiran, tetapi jarang dijawab dengan angka yang jelas.

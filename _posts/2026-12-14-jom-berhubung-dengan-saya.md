@@ -4,6 +4,7 @@ description: "Ikuti perkongsian ilmu pelaburan, perlindungan dan persaraan di Fa
 category: Pelaburan
 thumb: /assets/blog/poster/connect-with-me-thumb.webp
 poster: /assets/blog/poster/connect-with-me.webp
+image: /assets/blog/poster/connect-with-me.webp
 cta: persaraan
 ---
 

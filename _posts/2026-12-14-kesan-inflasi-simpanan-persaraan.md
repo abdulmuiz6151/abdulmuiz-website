@@ -4,6 +4,7 @@ description: "Bagaimana inflasi menghakis kuasa beli simpanan persaraan. Contoh 
 category: Persaraan
 thumb: /assets/blog/poster/kesan-inflasi-thumb.webp
 poster: /assets/blog/poster/kesan-inflasi.webp
+image: /assets/blog/poster/kesan-inflasi.webp
 cta: persaraan
 ---
 

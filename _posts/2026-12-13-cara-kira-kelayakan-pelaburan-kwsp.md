@@ -5,6 +5,7 @@ category: Persaraan
 thumb: /assets/blog/kwsp-pelaburan.svg
 cta: astute
 poster: /assets/blog/poster/kwsp-30-peratus.webp
+image: /assets/blog/poster/kwsp-30-peratus.webp
 ---
 
 Ramai ahli KWSP tidak tahu bahawa sebahagian simpanan mereka boleh dilaburkan dalam dana unit amanah yang diluluskan, melalui **Skim Pelaburan Ahli KWSP**. Soalan yang paling kerap ditanya ialah: "Berapa sebenarnya jumlah yang saya layak?"

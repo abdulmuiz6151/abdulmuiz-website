@@ -5,6 +5,7 @@ category: Perlindungan
 thumb: /assets/blog/i-lindung.svg
 cta: ilindung
 poster: /assets/blog/poster/ilindung-dua-pelan.webp
+image: /assets/blog/poster/ilindung-dua-pelan.webp
 ---
 
 Ramai ahli KWSP mahu mempunyai perlindungan hayat atau penyakit kritikal, tetapi terasa berat untuk menambah satu lagi bayaran bulanan. **i-Lindung** ialah inisiatif KWSP yang membolehkan ahli membeli perlindungan insurans atau takaful dengan menggunakan simpanan KWSP mereka.

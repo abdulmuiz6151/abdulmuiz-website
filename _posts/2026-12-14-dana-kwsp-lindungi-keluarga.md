@@ -4,6 +4,7 @@ description: "Perbandingan mudah pelan hibah dan pelan penyakit kritikal melalui
 category: Perlindungan
 thumb: /assets/blog/poster/dana-kwsp-lindungi-keluarga-thumb.webp
 poster: /assets/blog/poster/dana-kwsp-lindungi-keluarga.webp
+image: /assets/blog/poster/dana-kwsp-lindungi-keluarga.webp
 cta: ilindung
 ---
 

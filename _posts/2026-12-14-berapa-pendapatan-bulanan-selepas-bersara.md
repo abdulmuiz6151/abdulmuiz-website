@@ -4,6 +4,7 @@ description: "RM2,500, RM3,500 atau RM5,000 sebulan? Kira jumlah simpanan yang d
 category: Persaraan
 thumb: /assets/blog/poster/pendapatan-bersara-kwsp-thumb.webp
 poster: /assets/blog/poster/pendapatan-bersara-kwsp.webp
+image: /assets/blog/poster/pendapatan-bersara-kwsp.webp
 cta: astute
 ---
 

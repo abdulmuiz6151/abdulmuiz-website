@@ -4,6 +4,7 @@ description: "Ejen takaful, ejen unit amanah dan ejen hartanah boleh menambah sa
 category: Perlindungan
 thumb: /assets/blog/poster/calling-all-agents-thumb.webp
 poster: /assets/blog/poster/calling-all-agents.webp
+image: /assets/blog/poster/calling-all-agents.webp
 cta: ilindung
 ---
 

@@ -4,6 +4,7 @@ description: "Perbandingan unit amanah dan private mandate dari segi konsep, pen
 category: Pelaburan
 thumb: /assets/blog/poster/unit-trust-vs-private-mandate-thumb.webp
 poster: /assets/blog/poster/unit-trust-vs-private-mandate.webp
+image: /assets/blog/poster/unit-trust-vs-private-mandate.webp
 cta: astute
 ---
 

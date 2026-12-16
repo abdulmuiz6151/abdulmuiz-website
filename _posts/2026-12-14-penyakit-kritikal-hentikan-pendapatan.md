@@ -4,6 +4,7 @@ description: "Kad perubatan membayar bil hospital, tetapi siapa yang membayar an
 category: Perlindungan
 thumb: /assets/blog/poster/penyakit-kritikal-pendapatan-thumb.webp
 poster: /assets/blog/poster/penyakit-kritikal-pendapatan.webp
+image: /assets/blog/poster/penyakit-kritikal-pendapatan.webp
 cta: ilindung
 ---
 
