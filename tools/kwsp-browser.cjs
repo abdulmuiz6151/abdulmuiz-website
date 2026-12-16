@@ -51,7 +51,14 @@ const {chromium}=require('playwright'),fs=require('node:fs'),assert=require('nod
    if(width===390)await help.tap();else await help.hover();
    await q('#kw-tip').waitFor();await p.keyboard.press('Escape');
    assert.ok(await q('#kw-tip').isHidden());
-   await field('age').focus();await q('#kw-results th button').first().focus();await q('#kw-tip').waitFor();await p.keyboard.press('Escape');
+   await field('age').focus();
+   const yearHelp=q('#kw-results th button').first();
+   await yearHelp.scrollIntoViewIfNeeded();
+   await yearHelp.focus();
+   await help.dispatchEvent('pointerout',{bubbles:true});
+   await q('#kw-tip').waitFor();
+   assert.match(await q('#kw-tip').innerText(),/Nombor tahun/);
+   await p.keyboard.press('Escape');
    if(width===390||width===1440){
     await q('#kw-person').fill('Contoh');
     await q('#kw-generate').click();

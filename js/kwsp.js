@@ -133,9 +133,13 @@ function showTip(b){if(anchor!==b)hideTip();anchor=b;tip.textContent=b.dataset.h
 function hideTip(){anchor?.removeAttribute('aria-describedby');anchor=null;tip.hidden=true}
 const section=document.getElementById('kwsp-planner');
 section.addEventListener('pointerover',e=>{const b=e.target.closest('[data-help]');if(b)showTip(b)});
-section.addEventListener('pointerout',e=>{if(e.target.closest('[data-help]'))hideTip()});
+// Focusing a distant cell scrolls the previous hovered icon out from under
+// the pointer. Its delayed pointerout must not dismiss the new focus tooltip.
+section.addEventListener('pointerout',e=>{
+ if(anchor && e.target.closest('[data-help]')===anchor && document.activeElement!==anchor)hideTip();
+});
 section.addEventListener('focusin',e=>{const b=e.target.closest('[data-help]');if(b)showTip(b)});
-section.addEventListener('focusout',hideTip);
+section.addEventListener('focusout',e=>{if(e.target===anchor)hideTip()});
 section.addEventListener('click',e=>{const b=e.target.closest('[data-help]');if(b){showTip(b);e.preventDefault()}else hideTip()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hideTip()});window.addEventListener('scroll',()=>{
  if(!anchor)return;
