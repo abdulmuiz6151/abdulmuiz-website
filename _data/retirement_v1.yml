@@ -1,0 +1,24 @@
+edition: "2024/2025"
+verified: "2026-12-16"
+source: "https://www.kwsp.gov.my/documents/20119/1234828/My_Money_Matters_2.0_BM.pdf#page=17"
+# Warga emas, RM sebulan. Nilai bagi isi rumah, bukan setiap orang.
+cities:
+  Lembah Klang: {Individu: 2690, Pasangan: 3390}
+  Georgetown: {Individu: 2620, Pasangan: 3300}
+  Johor Bahru: {Individu: 2500, Pasangan: 3180}
+  Seremban: {Individu: 2440, Pasangan: 3080}
+  Kota Kinabalu: {Individu: 2430, Pasangan: 3080}
+  Ipoh: {Individu: 2370, Pasangan: 3020}
+  Melaka: {Individu: 2360, Pasangan: 3000}
+  Kuching: {Individu: 2300, Pasangan: 2940}
+  Kuantan: {Individu: 2300, Pasangan: 2940}
+  Kuala Terengganu: {Individu: 2220, Pasangan: 2870}
+  Kota Bharu: {Individu: 2200, Pasangan: 2840}
+  Alor Setar: {Individu: 2160, Pasangan: 2760}
+ria:
+  source: https://www.kwsp.gov.my/en/w/news/epf-policy-product-enhancements-2026
+  schedule: https://www.kwsp.gov.my/documents/d/guest/ria_my#page=2
+  effective: "2026-01-01"
+  targets: {Asas: 390000, Mencukupi: 650000, Dipertingkatkan: 1300000}
+  # Tahun, asas skim pelaburan, ambang pengeluaran lebihan
+  phases: [[2026,290000,1100000],[2027,340000,1200000],[2028,390000,1300000]]
