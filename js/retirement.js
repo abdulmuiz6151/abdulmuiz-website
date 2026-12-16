@@ -1,5 +1,7 @@
 import {calculate,money,factor} from './retirement-engine.js';
 
+import {bindReport} from './report.js';
+import {retirementReport} from './retirement-report.js';
 const el=id=>document.getElementById('rp-'+id);
 const data=JSON.parse(el('data').textContent);
 const form=el('form');
@@ -273,7 +275,13 @@ function render(x,y){
   el('cta').textContent=cents(y.living);
   el('cta-note').textContent='Dana kehidupan selepas hutang · Sasaran termasuk hutang '+cents(y.target);
 }
+const resetReport=bindReport(el,async name=>{
+  const x=read();
+  return retirementReport(x,calculate(x),name,el('mode').selectedIndex===1);
+});
 function update(submitted=false){
+  resetReport();
+  el('generate').disabled=true;
   dismiss();
   sync();
   form.querySelectorAll('[aria-invalid]').forEach(e=>e.removeAttribute('aria-invalid'));
@@ -281,6 +289,7 @@ function update(submitted=false){
     const x=read(),y=calculate(x);
     if(!Number.isFinite(data.ria.targets.Dipertingkatkan*Math.pow(1+x.i,y.n)))throw Error('Semak kadar inflasi dan tempoh.');
     render(x,y);
+    el('generate').disabled=false;
     el('error').textContent='';
     el('results').hidden=el('lower').hidden=el('cross').hidden=false;
     el('status').textContent=submitted?'Analisis dikemas kini. Sasaran keseluruhan '+cents(y.target):'';
@@ -318,7 +327,7 @@ el('adopt').onclick=()=>{
   el('E').dispatchEvent(new Event('input',{bubbles:true}));
 };
 form.onsubmit=e=>{e.preventDefault();start();track('calculator_calculate');update(true)};
-form.onreset=()=>setTimeout(()=>{started=false;selectedYears=null;update()},0);
+form.onreset=()=>setTimeout(()=>{el('person').value='';started=false;selectedYears=null;update()},0);
 document.querySelector('.rp-links').onclick=e=>{if(e.target.closest('a'))track('calculator_cross_navigation')};
 document.querySelector('.rp-reports').ontoggle=e=>{if(e.target.open)track('report_request')};
 function enter(){if(location.hash==='#persaraan'){track('calculator_view');update()}}

@@ -74,14 +74,18 @@
     <p id="rp-status" role="status"></p>
     <div id="rp-lower"></div>
     <details class="rp-box rp-reports">
-      <summary>Laporan rasmi · Akan datang</summary>
-      <p>PDF, cetakan laporan rasmi, e-mel dan penghantaran WhatsApp belum tersedia. Tiada maklumat peribadi dikumpulkan di sini.</p>
-      <fieldset disabled><legend>Maklumat penghantaran</legend>
-        <label>Nama<input type="text" required></label><label>E-mel<input type="email" required></label><label>Telefon (untuk WhatsApp)<input type="tel"></label>
-        <label><input type="checkbox" required>Saya bersetuju dengan penggunaan data untuk penghantaran laporan.</label>
-        <label><input type="checkbox">Saya ingin menerima maklumat pemasaran (pilihan).</label>
-        <button>Muat turun PDF</button> <button>Cetak</button> <button>E-mel</button> <button>WhatsApp</button>
-      </fieldset>
+      <summary>Laporan persaraan · 4 halaman PDF</summary>
+      <div class="rp-content">
+        <p>Ringkasan, graf, strategi caruman dan langkah seterusnya. Laporan dijana pada peranti anda.</p>
+        <label>Nama pada laporan (pilihan)<input id="rp-person" type="text" autocomplete="off" maxlength="56" placeholder="Nama anda"></label>
+        <button type="button" id="rp-generate">Jana laporan PDF</button>
+        <div id="rp-feedback" role="status"></div>
+        <div id="rp-ready" hidden>
+          <div id="rp-pages"></div>
+          <div class="rp-actions"><a id="rp-save">Muat turun PDF</a><button type="button" id="rp-print">Cetak</button><button type="button" id="rp-share">Kongsi PDF</button></div>
+          <small id="rp-guide"></small>
+        </div>
+      </div>
     </details>
     <div class="rp-cross" id="rp-cross"><div>Ketahui Cara untuk Mencapai<strong id="rp-cta"></strong><small id="rp-cta-note"></small></div><button disabled>Terokai Strategi Pelaburan Anda<br><small>Akan datang</small></button></div>
     <h2 class="rp-next">Strategi &amp; Langkah Seterusnya</h2>
