@@ -29,7 +29,23 @@ dialog::backdrop{background:#03132acc}
 dialog form button{float:right;border:none;background:var(--tint);color:inherit;font-size:25px;cursor:pointer;width:40px;height:40px}
 #searchBox input,#searchBox a{display:block;padding:14px;width:100%;margin-top:10px;border:1px solid var(--line);border-radius:8px}
 [hidden]{display:none!important}
-@media(max-width:1210px){
+@media(width > 700px){
+ .menu-btn{display:none}
+ nav#nav{display:flex;position:static;flex-direction:row;align-items:center;background:none;border:0;padding:0}
+ .drop summary,.bar .book,.bar .word{white-space:nowrap}
+ .drop:last-of-type>div{left:auto;right:0}
+}
+@media(700px < width <= 1210px){
+ .bar{gap:4px}
+ .bar .book{padding-inline:12px;font-size:14px}
+ nav#nav>a,.drop summary{padding-inline:6px;font-size:13px}
+}
+@media(700px < width <= 1120px){
+ .bar{flex-wrap:wrap;padding-block:5px;row-gap:0}
+ nav#nav{order:5;flex-basis:100%;justify-content:space-between}
+ html{scroll-padding-top:110px}
+}
+@media(max-width:700px){
  .menu-btn{display:block;order:5}
  nav#nav{display:none;position:absolute;inset:100% 0 auto;flex-direction:column;align-items:stretch;background:var(--deep);padding:10px 20px 20px;max-height:75dvh;overflow:auto}
  nav#nav.open{display:flex}
