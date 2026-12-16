@@ -6,19 +6,16 @@
 #iv-tabs,.iv-grid,.iv-graphs,#investment [role=tabpanel]{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
 #iv-tabs{margin:16px 0;grid-template-columns:repeat(3,1fr)}
 #iv-tabs button,.iv-stat,.iv-take{background:linear-gradient(white,#e4eeff);border:var(--edge);border-radius:13px;font-weight:750;color:#061d43;padding:14px;box-shadow:var(--raised);cursor:pointer}
-#iv-tabs [aria-selected=true]{background:var(--panel);border:2px solid #efb300;color:#ffdc58}
 #investment [role=tabpanel]{grid-template-columns:minmax(340px,36%) minmax(0,1fr);align-items:start}
 #investment :is(form,.iv-results,.iv-grid>*,.iv-graphs>*){min-width:0}
 #investment #iv-view2{grid-template-columns:1fr}
-#iv-view2 .iv-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:12px}
+#iv-view2 .iv-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:12px}
 .iv-results{display:grid;gap:12px;grid-template-columns:100%}
 .iv-results>.iv-grid,.iv-take{grid-column:1/-1}
 .iv-graphs{grid-template-columns:1.6fr 1fr}
 .iv-field,.iv-pair{padding:7px 0;border-bottom:1px solid #ccd9eb;font-weight:650;position:relative}
-.iv-field label,.iv-pair,#investment .rp-reports label{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.iv-field label span{padding-right:18px}
+.iv-pair,#investment .rp-reports label{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .iv-pair output{color:#084391}
-#investment .iv-tip{position:absolute;right:45%;top:9px;padding:0;border:0;width:19px;height:19px;border-radius:50%;font:italic bold 15px Georgia;background:#064681;color:white}
 .iv-buttons{display:flex;justify-content:center;gap:10px;margin-top:15px}
 #investment .iv-buttons button,#iv-generate,#iv-save{background:linear-gradient(#fff4bd,#ffc100);color:#061736;padding:11px 24px;font-weight:800;border:var(--edge);border-radius:12px;box-shadow:var(--raised);cursor:pointer}
 #investment .iv-buttons button[type=reset]{background:#edf4ff}
@@ -46,8 +43,6 @@
 @media(max-width:990px){#investment [role=tabpanel]{grid-template-columns:100%}.iv-graphs{grid-template-columns:100%}}
 @media(max-width:680px){#iv-tabs{grid-template-columns:100%;gap:6px}#iv-tabs button{padding:9px}#investment .rp-message>div{font-size:16px}#investment .rp-reports label{display:block}#investment #iv-person{width:100%}.iv-grid:has(.iv-stat){grid-template-columns:100%}}
 #iv-notice{display:block;padding:14px;border-left:4px solid #dfa628;background:#eff4fb;color:#344967;margin-bottom:10px}
-#investment .iv-tip{width:22px;height:22px}
-#investment .iv-field label span{padding-right:22px}
 #investment .iv-buttons button{cursor:pointer}
 #investment .iv-results:focus{outline-offset:3px}
 #investment .iv-results>.iv-grid{align-items:start}
@@ -65,3 +60,39 @@
  #iv-view1 .iv-bar span{height:24px}
 }
 @media(max-width:680px){.iv-plot{overflow-x:auto}.iv-plot canvas{min-width:500px}}
+#investment .rp-icons svg{aspect-ratio:1;height:auto;align-self:center}
+#investment .rp-owner{object-fit:contain}
+#investment .rp-sunset{object-fit:cover}
+#iv-tabs button{background:linear-gradient(#fff6cb,#ffce39 72%,#ffbc12);color:#101b30;border:1px solid #cc9000;position:relative;overflow:hidden}
+#iv-tabs button[aria-selected=true]{background:linear-gradient(#b7eaff,#58b5ff);border:2px solid #075096;color:#050c17;box-shadow:inset 0 -4px #09529b,0 3px 7px #042b4a33}
+#iv-tabs button:hover{filter:brightness(1.05)}
+@media(prefers-reduced-motion:no-preference){
+ #iv-tabs button:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 34%,#ffffffa6 50%,transparent 66%);transform:translateX(-100%);animation:iv-glint 4.5s ease-in-out 1;pointer-events:none}
+ #iv-tabs button:nth-child(2):after{animation-delay:.85s}
+ #iv-tabs button:nth-child(3):after{animation-delay:1.7s}
+ @keyframes iv-glint{0%{transform:translateX(-100%)}20%,100%{transform:translateX(100%)}}
+}
+.iv-field{display:grid;grid-template-columns:minmax(0,1fr) minmax(145px,47%);align-items:center;gap:4px 10px}
+.iv-field>input[type=range]{grid-column:1/-1}
+#investment .iv-field label{display:inline;border:0;padding:0;line-height:1.35}
+#investment .iv-tip{display:inline-grid;place-items:center;vertical-align:super;min-height:0;width:16px;height:16px;border-radius:50%;background:#094a8b;color:white;font:italic 700 12px/1 Georgia;padding:0;border:0;position:relative}
+#investment .iv-tip:before{content:"";position:absolute;inset:-4px}
+#investment [role=tooltip]{position:fixed;inset:auto;margin:0;padding:12px 14px;width:min(290px,calc(100vw - 16px));font:500 14px/1.45 system-ui;color:white;background:#06244a;border:1px solid #77bdf3;border-radius:10px;box-shadow:0 5px 18px #00153336}
+.iv-control{position:relative;min-width:0}
+#investment .iv-control :is(input,select){width:100%;height:48px;min-width:0}
+#investment .iv-control:has(.iv-arrows) input{padding-right:34px}
+.iv-arrows{position:absolute;right:1px;top:1px;bottom:1px;display:grid;width:30px}
+#investment .iv-arrows button{background:#e2efff;border:none;border-left:1px solid #aec5de;border-radius:0 6px 0 0;font:11px/1 system-ui;color:#053c73;min-height:0;padding:0}
+#investment .iv-arrows button+button{border-radius:0 0 6px 0;border-top:1px solid #aec5de}
+#investment .iv-arrows button:hover{background:#ffdc68}
+.iv-pair{flex-wrap:wrap}
+.iv-pair output{white-space:nowrap;font-variant-numeric:tabular-nums}
+#iv-view2 .iv-fields{align-items:start}
+#iv-view2 .iv-fields .iv-pair{grid-column:1/-1;order:1;background:#edf5ff;padding:8px 12px;border-radius:8px}
+@media(max-width:500px){
+ .iv-field{grid-template-columns:100%;gap:5px}
+ #investment .iv-control select{height:42px}
+ #investment .iv-arrows{width:38px}
+ #investment .iv-control:has(.iv-arrows) input{padding-right:42px}
+}
+@media(prefers-reduced-motion:no-preference){#iv-tabs button:after{animation-name:none}#investment:not([hidden]) #iv-tabs button:after{animation-name:iv-glint}}

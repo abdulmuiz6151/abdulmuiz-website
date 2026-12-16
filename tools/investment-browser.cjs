@@ -25,6 +25,25 @@ const {chromium}=require('playwright'), assert=require('node:assert/strict'), fs
   });
   await p.goto(url+'#pelaburan');
   await p.waitForSelector('#iv-tab0');
+  await p.setViewportSize({width:1440,height:900});
+  for(const [i,key,initial,after] of [[0,'P','60000','61000'],[1,'S','1.00','1.01'],[2,'r0','5','6']]){
+   await p.click('#iv-tab'+i);
+   const view=p.locator('#iv-view'+i),tip=view.locator('.iv-tip').first();
+   const rect=await tip.boundingBox();assert.equal(rect.width,rect.height);
+   await tip.hover();await p.waitForSelector('#investment [role=tooltip]:visible');
+   await p.keyboard.press('Escape');assert.equal(await p.isVisible('#investment [role=tooltip]'),false);
+   const field=view.locator('[name='+key+']');
+   assert.equal(await field.inputValue(),initial);
+   await field.locator('..').locator('[data-dir="1"]').click();
+   assert.equal(await field.inputValue(),after);
+   await field.press('ArrowDown');assert.equal(Number(await field.inputValue()),Number(initial));
+   if(i===2){
+    await view.locator('[name=annual0]').press('ArrowUp');
+    assert.equal(await view.locator('[name=annual0]').inputValue(),'0.1');
+   }
+   await view.locator('[type=reset]').click();
+  }
+  console.log('PASS round icons, hover, Escape and numeric controls');
   const modules=['compound','dca','comparison'];
   for(const [width,height] of [[1440,900],[1280,800],[768,1024],[390,844]]){
    await p.setViewportSize({width,height});

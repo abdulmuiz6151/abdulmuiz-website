@@ -11,13 +11,47 @@ const rm=n=>'RM'+fmt(n), pct=n=>n==null?'N/A':fmt(n)+'%';
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const card=(title,body)=>'<section class="rp-box"><h2>'+title+'</h2><div class="rp-content">'+body+'</div></section>';
 const table=rows=>'<div class="iv-scroll" tabindex="0"><table>'+rows.map((row,i)=>'<tr>'+row.map(v=>i?'<td>'+esc(v)+'</td>':'<th scope="col">'+esc(v)+'</th>').join('')+'</tr>').join('')+'</table></div>';
-const tip=s=>'<button type="button" class="iv-tip" aria-label="Maklumat" aria-expanded="false">i</button><small hidden>'+s+'</small>';
+let fieldId=0;
+const hints={
+  r:'Pulangan efektif setahun sebelum caj. Jika kadar sudah bersih, biarkan caj tahunan kosong.',
+  entry:'Peratus yang ditolak sekali daripada modal permulaan.',
+  top:'Peratus yang ditolak daripada setiap pelaburan tambahan.',
+  annual:'Caj atas nilai aset selepas pertumbuhan, sebelum pelaburan tambahan. Masukkan kurang daripada 100%.',
+  n:'Jumlah tahun wang dilaburkan, termasuk tempoh selepas pelaburan berkala tamat.',
+  k:'Pelaburan setahun dibahagi sama rata mengikut kekerapan ini.',
+  N:'Bilangan belian dalam setahun, bermula pada Januari.',
+  path:'Harga unit ilustrasi dari Januari hingga Disember, bukan data sejarah.',
+  count:'Bandingkan dua hingga lima pilihan menggunakan modal dan jadual yang sama.'
+};
 function field(key,label,value,options,info=''){
-  const control=Array.isArray(options)?'<select name="'+key+'">'+options.map(([v,t])=>'<option value="'+v+'" '+(v===value?'selected':'')+'>'+t+'</option>').join('')+'</select>':
-    '<input name="'+key+'" '+(options==='name'?'maxlength="24"':'inputmode="decimal"')+' value="'+value+'">';
-  return '<div class="iv-field"><label><span>'+label+'</span>'+control+'</label>'+(info?tip(info):'')+
+  const id='iv-field-'+(++fieldId),kind=key.replace(/\d+$/,'');
+  const numeric=!Array.isArray(options)&&options!=='name';
+  const control=Array.isArray(options)?'<select id="'+id+'" name="'+key+'">'+options.map(([v,t])=>'<option value="'+v+'" '+(v===value?'selected':'')+'>'+t+'</option>').join('')+'</select>':
+    '<input id="'+id+'" name="'+key+'" '+(numeric?'inputmode="decimal"':'maxlength="24"')+' value="'+value+'">';
+  const hint=info||hints[kind];
+  const help=hint?'&nbsp;<button type="button" class="iv-tip" aria-label="Maklumat '+label+'" aria-expanded="false" aria-describedby="'+id+'-tip">i</button><span role="tooltip" popover="manual" id="'+id+'-tip">'+hint+'</span>':'';
+  const arrows=numeric?'<span class="iv-arrows"><button type="button" data-dir="1" aria-label="Naikkan '+label+'">▲</button><button type="button" data-dir="-1" aria-label="Turunkan '+label+'">▼</button></span>':'';
+  return '<div class="iv-field"><div><label for="'+id+'">'+label+'</label>'+help+'</div><div class="iv-control">'+control+arrows+'</div>'+
     (options==='cash'?'<input aria-label="'+label+' (peluncur)" type="range" min="0" max="5000000" step="1" value="'+value+'" data-key="'+key+'">':'')+'</div>';
 }
+function step(input,dir){
+  const key=input.name.replace(/\d+$/,''),moneyField=['P','C','B'].includes(key);
+  const delta=moneyField?1000:key==='S'?.01:['annual','entry','top'].includes(key)?.1:1;
+  const min=key==='r'?-99.99:key==='S'?.0001:key==='n'?1:0;
+  const max=key==='n'?50:key==='h'?Math.min(40,Number(input.form.elements.n.value)||40):
+    key==='annual'?99.99:['entry','top'].includes(key)?100:Infinity;
+  const raw=input.value.trim();
+  let v;
+  try{v=moneyField?money(raw||'0'):Number(raw)}catch{return}
+  if(!Number.isFinite(v))return;
+  input.value=String(+Math.min(max,Math.max(min,v+delta*dir)).toFixed(8));
+  input.dispatchEvent(new Event('input',{bubbles:true}));
+}
+let closeHelp=()=>{};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeHelp()});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.iv-tip,[role=tooltip]'))closeHelp()});
+window.addEventListener('resize',()=>closeHelp());
+window.addEventListener('scroll',()=>closeHelp(),true);
 const cash=(key,label,value)=>field(key,label,value,'cash','Taip amaun melebihi RM5 juta secara manual. Peluncur terhad kepada RM5 juta.');
 const transaction='<div class="iv-pair">Amaun setiap transaksi <output></output></div>';
 const common=cash('P','Modal permulaan (RM)',60000)+cash('C','Pelaburan setahun (RM)',12000)+
@@ -37,7 +71,7 @@ let current=0,model,target=null;
 const clear=bindReport(el,async name=>report(model,name,el('notice').textContent));
 const forms=[],tabs=[];
 function activate(i){
-  current=i;
+  closeHelp();current=i;
   tabs.forEach((tab,j)=>{
     tab.tabIndex=i===j?0:-1;
     tab.setAttribute('aria-selected',String(i===j));
@@ -68,14 +102,32 @@ titles.forEach((title,i)=>{
   };
   f.onreset=()=>{if(i===0)target=null;queueMicrotask(update)};
   f.onsubmit=e=>{e.preventDefault();update();if(model){const results=f.nextElementSibling.firstElementChild;results.tabIndex=-1;results.focus();results.scrollIntoView({block:'center'});window.gtag?.('event','calculator_calculate',{calculator:ids[i]})}};
+  for(const arrows of f.querySelectorAll('.iv-arrows')){
+    const input=arrows.previousElementSibling;
+    for(const btn of arrows.children)btn.onclick=()=>step(input,Number(btn.dataset.dir));
+    input.onkeydown=e=>{
+      if(['ArrowUp','ArrowDown'].includes(e.key)){
+        e.preventDefault();step(input,e.key==='ArrowUp'?1:-1);
+      }
+    };
+  }
   for(const b of f.querySelectorAll('.iv-tip')){
-    const toggle=open=>{b.nextElementSibling.hidden=!open;b.setAttribute('aria-expanded',String(open))};
-    b.onclick=()=>toggle(b.nextElementSibling.hidden);
-    b.setAttribute('aria-label','Maklumat '+b.parentElement.querySelector('label span').textContent);
-    b.nextElementSibling.id='iv-info-'+i+'-'+b.parentElement.querySelector('input').name;
-    b.setAttribute('aria-controls',b.nextElementSibling.id);
-    b.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
-    b.onblur=()=>toggle(false);
+    const hint=b.nextElementSibling;
+    let timer;
+    const hide=()=>{
+      clearTimeout(timer);hint.hidePopover();b.setAttribute('aria-expanded','false');
+    };
+    const show=()=>{
+      closeHelp();closeHelp=hide;hint.showPopover();b.setAttribute('aria-expanded','true');
+      const rect=b.getBoundingClientRect();
+      hint.style.left=Math.max(8,Math.min(innerWidth-hint.offsetWidth-8,rect.left-18))+'px';
+      hint.style.top=(rect.bottom+hint.offsetHeight+8<innerHeight?rect.bottom+5:rect.top-hint.offsetHeight-5)+'px';
+    };
+    b.onpointerenter=e=>{if(e.pointerType==='mouse')show()};
+    b.onpointerleave=e=>{if(e.pointerType==='mouse')timer=setTimeout(hide,160)};
+    hint.onpointerenter=()=>clearTimeout(timer);
+    hint.onpointerleave=hide;
+    b.onfocus=show;b.onclick=show;b.onblur=hide;
   }
 });
 function simulate(f){
@@ -197,6 +249,7 @@ function update(){
   el('generate').disabled=!model;
 }
 function route(){
+  closeHelp();
   clear();
   if(location.hash!=='#pelaburan')return;
   try{
