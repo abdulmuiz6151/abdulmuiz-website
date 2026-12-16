@@ -91,8 +91,14 @@ export function bindReport(el,build){
     const id=version,paper=el('pages').cloneNode(true);paper.id='rp-paper';
     document.body.append(paper);
     try{
-      // Decode long reports in sequence to avoid exhausting the browser image cache.
-      for(const image of paper.children)await image.decode();
+      // Wait for valid JPEGs without pinning every A4 page in the decode cache.
+      await Promise.all([...paper.children].map(image=>{
+        if(image.complete)return image.naturalWidth?undefined:Promise.reject(new Error('Invalid page'));
+        return new Promise((resolve,reject)=>{
+          image.onload=resolve;
+          image.onerror=reject;
+        });
+      }));
       if(id!==version){paper.remove();return}
       document.body.classList.add('rp-printing');
       window.addEventListener('afterprint',()=>{paper.remove();document.body.classList.remove('rp-printing')},{once:true});
