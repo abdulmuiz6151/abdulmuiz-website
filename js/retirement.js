@@ -1,4 +1,4 @@
-import {calculate,money,factor} from './retirement-engine.js';
+import {calculate,money,factor,handoff} from './retirement-engine.js';
 
 import {bindReport} from './report.js';
 import {retirementReport,nextSteps} from './retirement-report.js';
@@ -280,6 +280,15 @@ function render(x,y){
   el('cta').textContent=cents(y.living);
   el('cta-note').textContent='Dana kehidupan selepas hutang · Sasaran termasuk hutang '+cents(y.target);
 }
+el('transfer').onclick=()=>{
+  try{
+    const x=read(),out=calculate(x);
+    if(!out.n||out.n>50)throw Error();
+    handoff(x,out,sessionStorage);
+    sessionStorage.setItem('am.transfer.time',String(Date.now()));
+  }catch{el('error').textContent='Pelan tidak dapat dipindahkan. Buka kalkulator melalui pautan di bawah.';return}
+  location.hash='pelaburan';
+};
 const resetReport=bindReport(el,async name=>{
   const x=read();
   return retirementReport(x,calculate(x),name,el('mode').selectedIndex===1);

@@ -1,0 +1,67 @@
+#investment{--ink-rp:#041d4b;--panel:linear-gradient(#097dd0,#073364 18%,#00132e 90%);--edge:1px solid #b5c7df;--raised:0 3px 6px #001f5030;color:var(--ink-rp);background:linear-gradient(115deg,#fff,#e4f0ff 40%,#fff 74%,#e6f1ff);line-height:1.4;overflow-wrap:anywhere}
+#investment [hidden]{display:none!important}
+#investment :focus-visible{outline:3px solid #2676d7;outline-offset:2px}
+#investment .rp-message>div{font-size:clamp(20px,2vw,36px);text-align:center;margin-block:16px}
+#investment .rp-message h1{max-width:23em}
+#iv-tabs,.iv-grid,.iv-graphs,#investment [role=tabpanel]{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
+#iv-tabs{margin:16px 0;grid-template-columns:repeat(3,1fr)}
+#iv-tabs button,.iv-stat,.iv-take{background:linear-gradient(white,#e4eeff);border:var(--edge);border-radius:13px;font-weight:750;color:#061d43;padding:14px;box-shadow:var(--raised);cursor:pointer}
+#iv-tabs [aria-selected=true]{background:var(--panel);border:2px solid #efb300;color:#ffdc58}
+#investment [role=tabpanel]{grid-template-columns:minmax(340px,36%) minmax(0,1fr);align-items:start}
+#investment :is(form,.iv-results,.iv-grid>*,.iv-graphs>*){min-width:0}
+#investment #iv-view2{grid-template-columns:1fr}
+#iv-view2 .iv-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:12px}
+.iv-results{display:grid;gap:12px;grid-template-columns:100%}
+.iv-results>.iv-grid,.iv-take{grid-column:1/-1}
+.iv-graphs{grid-template-columns:1.6fr 1fr}
+.iv-field,.iv-pair{padding:7px 0;border-bottom:1px solid #ccd9eb;font-weight:650;position:relative}
+.iv-field label,.iv-pair,#investment .rp-reports label{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.iv-field label span{padding-right:18px}
+.iv-pair output{color:#084391}
+#investment .iv-tip{position:absolute;right:45%;top:9px;padding:0;border:0;width:19px;height:19px;border-radius:50%;font:italic bold 15px Georgia;background:#064681;color:white}
+.iv-buttons{display:flex;justify-content:center;gap:10px;margin-top:15px}
+#investment .iv-buttons button,#iv-generate,#iv-save{background:linear-gradient(#fff4bd,#ffc100);color:#061736;padding:11px 24px;font-weight:800;border:var(--edge);border-radius:12px;box-shadow:var(--raised);cursor:pointer}
+#investment .iv-buttons button[type=reset]{background:#edf4ff}
+#investment [role=alert],.iv-stat.loss strong{color:#a11616}
+.iv-grid:has(.iv-stat){grid-template-columns:repeat(auto-fit,minmax(155px,1fr))}
+.iv-stat,.iv-take{cursor:auto;background:linear-gradient(white,#fff0ca);text-align:center;padding:12px 6px;border-color:#e5bb61}
+.iv-stat strong{display:block;font-size:clamp(18px,1.6vw,26px);letter-spacing:-.035em}
+.iv-stat:first-child{background:linear-gradient(white,#dfeaff);border-color:#afc5dd}
+.iv-take strong{margin-right:10px;font-size:1.13em;font-style:italic}
+.iv-plot canvas{width:100%;height:auto}
+.iv-allocation{text-align:center;font-weight:bold}
+.iv-allocation>div{margin:6px auto;max-width:165px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#072958 var(--portion),#ffc436 0)}
+.iv-allocation b{width:58%;aspect-ratio:1;border-radius:50%;background:white;display:grid;place-items:center}
+.iv-bar{font-weight:bold;margin-bottom:6px}
+.iv-bar span{display:block;height:10px;border-radius:5px}
+.iv-scroll{overflow:auto;max-height:340px}
+#investment table{border-collapse:collapse;white-space:nowrap;width:100%;font-size:14px}
+#investment :is(td,th){padding:6px;text-align:right;border-bottom:var(--edge);color:#052454}
+#investment tr:nth-child(odd){background:#edf4ff}
+#investment th{position:sticky;top:0;background:#e0edff}
+#iv-pages{display:flex;gap:12px;overflow:auto;background:#dbe5f1;padding:10px;scroll-snap-type:x mandatory}
+#iv-pages img{width:min(100%,500px);flex:none;scroll-snap-align:center;height:auto}
+[data-theme=dark] #investment{background:#041831}
+[data-theme=dark] #investment :is(.rp-info,.rp-disclaimer,.rp-disclaimer a){color:#fff}
+@media(max-width:990px){#investment [role=tabpanel]{grid-template-columns:100%}.iv-graphs{grid-template-columns:100%}}
+@media(max-width:680px){#iv-tabs{grid-template-columns:100%;gap:6px}#iv-tabs button{padding:9px}#investment .rp-message>div{font-size:16px}#investment .rp-reports label{display:block}#investment #iv-person{width:100%}.iv-grid:has(.iv-stat){grid-template-columns:100%}}
+#iv-notice{display:block;padding:14px;border-left:4px solid #dfa628;background:#eff4fb;color:#344967;margin-bottom:10px}
+#investment .iv-tip{width:22px;height:22px}
+#investment .iv-field label span{padding-right:22px}
+#investment .iv-buttons button{cursor:pointer}
+#investment .iv-results:focus{outline-offset:3px}
+#investment .iv-results>.iv-grid{align-items:start}
+#investment .iv-results>.iv-grid>section:last-child:nth-child(4){grid-column:1/-1}
+@media(min-width:991px){
+ #investment :is(#iv-view0,#iv-view1) .iv-results{display:contents}
+ #iv-view0 .iv-graphs{grid-template-columns:1.5fr 1fr}
+ #iv-view0 form{grid-row:1/3}
+ #iv-view1 .iv-graphs{grid-column:1/-1;grid-template-columns:1.5fr 1fr}
+ #iv-view1 .iv-results>.iv-grid{grid-template-columns:1fr 1.5fr}
+ #iv-view1 .iv-results>.iv-grid section:last-child{grid-row:1;grid-column:1}
+ #iv-view1 .iv-stat{padding:28px 15px;font-size:18px}
+ #iv-view1 .iv-stat strong{margin-block:14px;font-size:clamp(21px,2.3vw,34px)}
+ #iv-view1 .iv-bar{margin:15px auto}
+ #iv-view1 .iv-bar span{height:24px}
+}
+@media(max-width:680px){.iv-plot{overflow-x:auto}.iv-plot canvas{min-width:500px}}

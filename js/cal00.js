@@ -3,12 +3,14 @@
   const tools = document.getElementById('ch-tools');
   const cards = Array.from(document.querySelectorAll('[data-select]'));
   function show() {
-    const planning = location.hash === '#persaraan';
+    const investing = location.hash === '#pelaburan';
+    const planning = investing || location.hash === '#persaraan';
+    document.getElementById('investment').hidden = !investing;
     const planner = document.getElementById('retirement');
-    planner.hidden = !planning;
+    planner.hidden = investing || !planning;
     document.querySelectorAll('.calhub').forEach(el => el.hidden = planning);
     if (planning) {
-      planner.focus({preventScroll:true});
+      (investing ? document.getElementById("investment") : planner).focus({preventScroll:true});
       window.scrollTo({top:0,behavior:'instant'});
     }
     tools.hidden = planning || !cards.some(a => a.hash === location.hash);

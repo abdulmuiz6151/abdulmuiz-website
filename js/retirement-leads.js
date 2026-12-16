@@ -1,6 +1,6 @@
 // Only Tally's own contact form is embedded. No calculator values in the URL.
 const dialog=document.getElementById('am-lead');
-const save=document.getElementById('rp-save');
+let save;
 const host=dialog.querySelector('#am-host');
 const retry=dialog.querySelector('#am-retry');
 const done=dialog.querySelector('#am-done');
@@ -16,7 +16,10 @@ function clearForm(){
   frame=null;
   retry.removeAttribute('href');
 }
-save.addEventListener('click',event=>{
+for(const button of document.querySelectorAll('#rp-save,#iv-save'))button.addEventListener('click',event=>{
+  save=button;
+  const subject=save.id==='iv-save'?'pelaburan':'persaraan';
+  dialog.querySelector('.am-tag').textContent='LAPORAN '+subject.toUpperCase()+' · PERCUMA';
   if(!save.hasAttribute('href')||completed===save.href)return;
   event.preventDefault();
   clearForm();
@@ -24,7 +27,7 @@ save.addEventListener('click',event=>{
   done.hidden=delay.hidden=true;
   title.hidden=request.hidden=false;
   frame=document.createElement('iframe');
-  frame.title='Permintaan laporan persaraan';
+  frame.title='Permintaan laporan '+subject;
   frame.referrerPolicy='no-referrer';
   frame.src=origin+'/embed/'+formId+'?hideTitle=1&transparentBackground=1&alignLeft=1&dynamicHeight=1';
   timer=setTimeout(()=>{delay.hidden=false},15000);
@@ -42,7 +45,7 @@ window.addEventListener('message',event=>{
     clearTimeout(timer);delay.hidden=true;
     if(height>250&&height<3000)frame.style.height=Math.ceil(height)+'px';
   }
-  if(data.event!=='Tally.FormSubmitted'||report!==save.href||completed===report)return;
+  if((save.id==='iv-save'&&data.payload?.formId!==formId)||data.event!=='Tally.FormSubmitted'||report!==save.href||completed===report)return;
   completed=report;
   clearForm();
   retry.href=report;
@@ -55,4 +58,4 @@ window.addEventListener('message',event=>{
 });
 dialog.querySelector('.am-exit').onclick=()=>dialog.close();
 dialog.addEventListener('close',clearForm);
-new MutationObserver(()=>{if(dialog.open&&report!==save.href)dialog.close()}).observe(save,{attributes:true,attributeFilter:['href']});
+for(const button of document.querySelectorAll("#rp-save,#iv-save"))new MutationObserver(()=>{if(dialog.open&&report!==save.href)dialog.close()}).observe(button,{attributes:true,attributeFilter:['href']});
