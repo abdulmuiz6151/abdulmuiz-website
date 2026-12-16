@@ -4,6 +4,7 @@ description: "Kewangan yang sihat bukan sekadar menyimpan. Kenali tiga tonggak G
 category: Persaraan
 thumb: /assets/blog/poster/grow-protect-banner-thumb.webp
 poster: /assets/blog/poster/grow-protect-banner.webp
+image: /assets/blog/poster/grow-protect-banner.webp
 cta: persaraan
 ---
 

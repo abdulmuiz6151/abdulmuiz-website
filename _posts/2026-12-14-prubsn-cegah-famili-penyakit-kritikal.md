@@ -4,6 +4,7 @@ description: "Sakit kritikal boleh mengubah segalanya. Kenali PruBSN Cegah Famil
 category: Perlindungan
 thumb: /assets/blog/poster/cegah-famili-thumb.webp
 poster: /assets/blog/poster/cegah-famili.webp
+image: /assets/blog/poster/cegah-famili.webp
 cta: ilindung
 ---
 

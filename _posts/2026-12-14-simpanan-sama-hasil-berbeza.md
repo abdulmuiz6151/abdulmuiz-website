@@ -4,6 +4,7 @@ description: "RM15,000 setahun selama 20 tahun boleh menjadi RM330,000 atau lebi
 category: Pelaburan
 thumb: /assets/blog/poster/simpanan-sama-hasil-berbeza-thumb.webp
 poster: /assets/blog/poster/simpanan-sama-hasil-berbeza.webp
+image: /assets/blog/poster/simpanan-sama-hasil-berbeza.webp
 cta: astute
 ---
 

@@ -4,6 +4,7 @@ description: "Persaraan yang selesa memerlukan perancangan jangka panjang. Kenal
 category: Persaraan
 thumb: /assets/blog/poster/pelaburan-persaraan-thumb.webp
 poster: /assets/blog/poster/pelaburan-persaraan.webp
+image: /assets/blog/poster/pelaburan-persaraan.webp
 cta: astute
 ---
 

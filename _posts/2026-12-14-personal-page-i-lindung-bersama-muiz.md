@@ -4,6 +4,7 @@ description: "Personal page i-Lindung ialah pusat maklumat sehenti untuk melihat
 category: Perlindungan
 thumb: /assets/blog/poster/personal-page-ilindung-thumb.webp
 poster: /assets/blog/poster/personal-page-ilindung.webp
+image: /assets/blog/poster/personal-page-ilindung.webp
 cta: ilindung
 ---
 

@@ -4,6 +4,7 @@ description: "Ramai menyangka penama KWSP akan menerima semua simpanan. Bagi ahl
 category: Perlindungan
 thumb: /assets/blog/poster/penamaan-kwsp-bukan-hibah-thumb.webp
 poster: /assets/blog/poster/penamaan-kwsp-bukan-hibah.webp
+image: /assets/blog/poster/penamaan-kwsp-bukan-hibah.webp
 cta: ilindung
 ---
 

@@ -4,6 +4,7 @@ description: "Penerangan mudah tentang private mandate: portfolio pelaburan indi
 category: Pelaburan
 thumb: /assets/blog/poster/apa-itu-private-mandate-thumb.webp
 poster: /assets/blog/poster/apa-itu-private-mandate.webp
+image: /assets/blog/poster/apa-itu-private-mandate.webp
 cta: astute
 ---
 

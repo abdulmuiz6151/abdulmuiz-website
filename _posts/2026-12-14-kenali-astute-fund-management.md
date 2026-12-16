@@ -4,6 +4,7 @@ description: "Siapa Astute Fund Management? Sejarah sejak 1997, lesen Suruhanjay
 category: Pelaburan
 thumb: /assets/blog/poster/kenali-astute-thumb.webp
 poster: /assets/blog/poster/kenali-astute.webp
+image: /assets/blog/poster/kenali-astute.webp
 cta: astute
 ---
 

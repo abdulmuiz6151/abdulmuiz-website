@@ -63,6 +63,8 @@ webmaster_verifications:
 # Artikel: URL bersih seperti /ilmu-kewangan/apa-itu-unit-amanah/
 permalink: /ilmu-kewangan/:title/
 defaults:
+  - scope: { path: "" }
+    values: { image: /assets/og-default.jpg }   # gambar kongsi lalai (1200x630) untuk Google/Facebook/WhatsApp
   - scope: { path: "", type: posts }
     values: { layout: post }
 

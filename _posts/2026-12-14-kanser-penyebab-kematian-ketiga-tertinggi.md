@@ -4,6 +4,7 @@ description: "Kanser antara penyebab kematian utama di Malaysia. Ketahui mengapa
 category: Perlindungan
 thumb: /assets/blog/poster/kanser-ilindung-thumb.webp
 poster: /assets/blog/poster/kanser-ilindung.webp
+image: /assets/blog/poster/kanser-ilindung.webp
 cta: ilindung
 ---
 

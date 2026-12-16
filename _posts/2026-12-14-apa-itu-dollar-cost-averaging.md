@@ -4,6 +4,7 @@ description: "Dollar Cost Averaging ialah strategi melabur jumlah tetap secara b
 category: Pelaburan
 thumb: /assets/blog/poster/dollar-cost-averaging-thumb.webp
 poster: /assets/blog/poster/dollar-cost-averaging.webp
+image: /assets/blog/poster/dollar-cost-averaging.webp
 cta: astute
 ---
 

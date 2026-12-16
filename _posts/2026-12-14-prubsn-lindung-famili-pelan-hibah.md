@@ -4,6 +4,7 @@ description: "Jika anda tiada esok, bagaimana keluarga meneruskan hidup? Kenali 
 category: Perlindungan
 thumb: /assets/blog/poster/lindung-famili-thumb.webp
 poster: /assets/blog/poster/lindung-famili.webp
+image: /assets/blog/poster/lindung-famili.webp
 cta: ilindung
 ---
 
