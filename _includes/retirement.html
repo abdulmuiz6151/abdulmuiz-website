@@ -21,7 +21,7 @@
       <h3>Apa yang Boleh Anda Ketahui?</h3>
       <div class="rp-benefits">
         {% assign items = 'Sasaran Dana Persaraan|Potensi Pertumbuhan Pelaburan|Kesan Inflasi|Penyelesaian Hutang|Jurang Dana Persaraan|Strategi Pelaburan' | split: '|' %}
-        {% assign copy = 'Kira dana untuk kehidupan selepas bersara.|Lihat potensi nilai simpanan anda.|Bandingkan kos hari ini dan masa depan.|Ambil kira baki pinjaman ketika bersara.|Kenal pasti kekurangan dana anda.|Bandingkan pilihan caruman berkala.' | split: '|' %}
+        {% assign copy = 'Kira dana untuk kehidupan selepas bersara.|Lihat potensi nilai simpanan anda.|Bandingkan kos hari ini dan masa depan.|Ambil kira baki pinjaman ketika bersara.|Kenal pasti kekurangan dana anda.|Bandingkan pilihan pelaburan berkala.' | split: '|' %}
         {% assign symbols = 'date,grow,chart,bank,secure,protect' | split: ',' %}
         {% for item in items %}{% assign icon = symbols[forloop.index0] %}<div>{% include cal-symbol.html name=icon %}<b>{{ item }}</b>{{ copy[forloop.index0] }}</div>{% endfor %}
       </div>
@@ -54,7 +54,7 @@
               <div class="rp-axis"><span>1%</span><span>15%</span></div>
             </div>
             <p class="rp-note" id="rp-otherNote"></p>
-            <small>Masukkan hanya dana yang belum dikira dalam modal atau caruman. Jika anda sudah ada unjuran KWSP, pilih “Nilai ketika bersara” untuk mengelakkan pengiraan pulangan dua kali.</small>
+            <small>Masukkan hanya dana yang belum dikira dalam modal atau pelaburan berkala. Jika anda sudah ada unjuran KWSP, pilih “Nilai ketika bersara” untuk mengelakkan pengiraan pulangan dua kali.</small>
           </fieldset>
           <fieldset><legend>C · Penyelesaian Hutang Ketika Bersara</legend>
             <small>Pilihan. Masukkan baki ketika bersara, bukan baki hari ini.</small>
@@ -63,7 +63,7 @@
           </fieldset>
           <fieldset><legend>D · Andaian Kewangan</legend>
             <div id="rp-rates"></div>
-            <small>Kadar efektif setahun melebihi −100%. Caruman pada akhir tempoh. Pengeluaran pada akhir bulan meningkat mengikut inflasi. Kadar sebenar boleh berbeza.</small>
+            <small>Kadar efektif setahun melebihi −100%. Pelaburan berkala pada akhir tempoh. Pengeluaran pada akhir bulan meningkat mengikut inflasi. Kadar sebenar boleh berbeza.</small>
           </fieldset>
           <div id="rp-error" role="alert"></div>
           <div class="rp-buttons"><button class="gold" type="submit">Kira &amp; Analisis</button><button type="reset">Reset</button></div>
@@ -74,19 +74,23 @@
     <p id="rp-status" role="status"></p>
     <div id="rp-lower"></div>
     <details class="rp-box rp-reports">
-      <summary>Laporan rasmi · Akan datang</summary>
-      <p>PDF, cetakan laporan rasmi, e-mel dan penghantaran WhatsApp belum tersedia. Tiada maklumat peribadi dikumpulkan di sini.</p>
-      <fieldset disabled><legend>Maklumat penghantaran</legend>
-        <label>Nama<input type="text" required></label><label>E-mel<input type="email" required></label><label>Telefon (untuk WhatsApp)<input type="tel"></label>
-        <label><input type="checkbox" required>Saya bersetuju dengan penggunaan data untuk penghantaran laporan.</label>
-        <label><input type="checkbox">Saya ingin menerima maklumat pemasaran (pilihan).</label>
-        <button>Muat turun PDF</button> <button>Cetak</button> <button>E-mel</button> <button>WhatsApp</button>
-      </fieldset>
+      <summary>Laporan persaraan · PDF lengkap</summary>
+      <div class="rp-content">
+        <p>Ringkasan, graf, strategi pelaburan dan langkah seterusnya. Laporan dijana pada peranti anda.</p>
+        <label>Nama pada laporan (pilihan)<input id="rp-person" type="text" autocomplete="off" maxlength="56" placeholder="Nama anda"></label>
+        <button type="button" id="rp-generate">Jana laporan PDF</button>
+        <div id="rp-feedback" role="status"></div>
+        <div id="rp-ready" hidden>
+          <div id="rp-pages"></div>
+          <div class="rp-actions"><a id="rp-save">Muat turun PDF</a><button type="button" id="rp-print">Cetak</button><button type="button" id="rp-share">Kongsi PDF</button></div>
+          <small id="rp-guide"></small>
+        </div>
+      </div>
     </details>
     <div class="rp-cross" id="rp-cross"><div>Ketahui Cara untuk Mencapai<strong id="rp-cta"></strong><small id="rp-cta-note"></small></div><button disabled>Terokai Strategi Pelaburan Anda<br><small>Akan datang</small></button></div>
     <h2 class="rp-next">Strategi &amp; Langkah Seterusnya</h2>
     <nav class="rp-links" aria-label="Langkah seterusnya"><a href="#pelaburan">Tingkatkan Simpanan &amp; Pelaburan</a><a href="#kwsp">Optimumkan KWSP &amp; i-Invest</a><a href="/perkhidmatan/protect/">Sediakan Perlindungan Kewangan</a></nav>
-    <p class="rp-disclaimer">Untuk pendidikan sahaja. Pelaburan boleh naik atau turun. Unjuran ini bukan nasihat kewangan atau jaminan prestasi. Syarat KWSP dan perlindungan tertakluk kepada ketetapan penyedia masing-masing. <a href="/kalkulator/">Kembali ke semua kalkulator</a></p>
+    <p class="rp-disclaimer"><span id="rp-notice">Penafian: Kalkulator ini untuk tujuan pendidikan sahaja. Hasil ialah pengiraan matematik berdasarkan andaian yang anda masukkan, bukan jaminan pulangan, unjuran mana-mana produk atau nasihat kewangan. Pelaburan boleh naik dan turun, dan prestasi lalu tidak menjamin prestasi masa hadapan. Syarat kelayakan KWSP tertakluk kepada peraturan KWSP yang berkuat kuasa.</span> <a href="/kalkulator/">Kembali ke semua kalkulator</a></p>
   </div>
   <script type="application/json" id="rp-data">{{ site.data.retirement_v1 | jsonify }}</script>
 </section>

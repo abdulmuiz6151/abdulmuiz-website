@@ -7,9 +7,11 @@
 </div>
 <header class="top">
   <div class="wrap bar">
-    <a class="brand" href="{{ '/' | relative_url }}" aria-label="Abdul Mu'iz, laman utama">
+    {% assign domain_brand = false %}
+    {% if page.url == '/' or page.url == '/kalkulator/' %}{% assign domain_brand = true %}{% endif %}
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="{% if domain_brand %}abdulmuiz.my{% else %}Abdul Mu'iz{% endif %}, laman utama">
       <span class="badge"><img src="{{ '/assets/v2/am.webp' | relative_url }}" alt="" width="360" height="283"></span>
-      <span class="word"><b>ABDUL MU’IZ</b><small>YOUR FINANCIAL KNOWLEDGE HUB</small></span>
+      <span class="word"><b>{% if domain_brand %}abdulmuiz.my{% else %}ABDUL MU’IZ{% endif %}</b><small>YOUR FINANCIAL KNOWLEDGE HUB</small></span>
     </a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
     {% assign u = page.url %}

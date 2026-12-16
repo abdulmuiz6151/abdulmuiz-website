@@ -1,5 +1,7 @@
 import {calculate,money,factor} from './retirement-engine.js';
 
+import {bindReport} from './report.js';
+import {retirementReport,nextSteps} from './retirement-report.js';
 const el=id=>document.getElementById('rp-'+id);
 const data=JSON.parse(el('data').textContent);
 const form=el('form');
@@ -88,7 +90,7 @@ const fields=[
 ];
 const modeLabel=el('mode').parentElement;
 modeLabel.outerHTML='<div class="rp-pair rp-mode"><span><label for="rp-mode">Mod</label>'+
-  help('mod perancangan','Perancangan Baharu bermula dengan modal yang ingin dilaburkan hari ini. Untuk Semakan Tahunan, kemas kini umur, baki tempoh caruman dan nilai pasaran terkini. Nilai ini sudah termasuk pelaburan lama. Masukkan caruman akan datang sahaja.')+
+  help('mod perancangan','Perancangan Baharu bermula dengan modal yang ingin dilaburkan hari ini. Untuk Semakan Tahunan, kemas kini umur, baki tempoh pelaburan berkala dan nilai pasaran terkini. Nilai ini sudah termasuk pelaburan lama. Masukkan pelaburan berkala akan datang sahaja.')+
   '</span>'+el('mode').outerHTML+'</div>';
 const cash=group=>!['ages','rates'].includes(group);
 const definitions={
@@ -107,7 +109,7 @@ for(const [group,key,label,value] of fields){
 el('rates').insertAdjacentHTML('beforeend','<p class="rp-note">Pasaran tidak berubah secara automatik apabila anda bersara. Kedua-dua kadar boleh sama. Gunakan kadar berbeza jika anda menjangka campuran pelaburan berubah selepas bersara.</p>');
 el('capital').insertAdjacentHTML('beforeend',
   '<div class="rp-pair"><span><label for="rp-years">Tempoh pelaburan berkala</label>'+
-  help('tempoh pelaburan berkala','Pilih berapa tahun anda mahu mencarum bermula sekarang. Hadnya 40 tahun atau sehingga bersara, mana yang lebih awal. Pelan asal dan pelan disemak menggunakan tempoh yang sama.')+
+  help('tempoh pelaburan berkala','Pilih berapa tahun anda mahu melabur bermula sekarang. Hadnya 40 tahun atau sehingga bersara, mana yang lebih awal. Pelan asal dan pelan disemak menggunakan tempoh yang sama.')+
   '</span><b id="rp-duration"></b></div><input id="rp-years" type="range" min="1" max="40" step="1" value="20"><p class="rp-note" id="rp-schedule"></p>');
 let selectedYears=null;
 function syncYears(){
@@ -168,6 +170,11 @@ function compare(a,b){
   return [['Tanpa inflasi',a],['Dengan inflasi',b]].map(([label,v])=>
     '<div class="rp-bar">'+label+'<i><span style="width:'+100*(v/Math.max(a,b,1))+'%"></span></i><b>'+cents(v)+'</b></div>').join('');
 }
+function actionPanel(x,y){
+ const {heading,items,rows,target,max,short}=nextSteps(x,y);
+ const bars=rows.map(r=>'<div class="rp-stage"><span>Umur '+r.age+'</span><div><i style="width:'+100*Math.min(r.capital,r.value)/max+'%"></i><i style="width:'+100*Math.max(0,r.value-r.capital)/max+'%"></i><em style="left:'+100*target/max+'%"></em></div><b>'+rm(r.value)+'</b></div>').join('');
+ return panel(short?'Cara mencapai sasaran':'Semakan pelan','<strong>'+heading+'</strong><p>Pada kadar andaian yang sama</p><ul>'+items.map(v=>'<li>'+v+'</li>').join('')+'</ul>'+bars+'<small>Biru menunjukkan baki modal dan emas menunjukkan keuntungan. Garis merah ialah sasaran pelaburan utama selepas mengambil kira dana lain ('+cents(target)+').</small>','rp-steps');
+}
 function projection(rows){
   const lines=[['capital','Modal semasa','#955100'],['value','Unjuran semasa','#0754b5'],['adjustedCapital','Modal disemak','#8c3693'],['adjustedValue','Unjuran disemak','#087143']];
   const max=Math.max(1,...rows.flatMap(row=>lines.map(([key])=>row[key])));
@@ -176,9 +183,9 @@ function projection(rows){
     return '<polyline stroke="'+color+'" stroke-width="3" '+(idx>=2?'stroke-dasharray="8 5"':'')+' fill="none" points="'+coords+'"/>';
   }).join('');
   const notes=[
-    'Modal permulaan dan caruman pelan asal setakat umur tersebut, tanpa pulangan. Garisan mendatar apabila caruman tamat.',
-    'Nilai pelaburan pelan asal termasuk anggaran pulangan terkumpul. Baki terus dilaburkan selepas caruman tamat.',
-    'Modal permulaan dan caruman selepas ditambah amaun yang diperlukan untuk menutup jurang persaraan, tanpa pulangan.',
+    'Modal permulaan dan pelaburan berkala pelan asal setakat umur tersebut, tanpa pulangan. Garisan mendatar apabila pelaburan berkala tamat.',
+    'Nilai pelaburan pelan asal termasuk anggaran pulangan terkumpul. Baki terus dilaburkan selepas pelaburan berkala tamat.',
+    'Modal permulaan dan pelaburan berkala selepas ditambah amaun yang diperlukan untuk menutup jurang persaraan, tanpa pulangan.',
     'Nilai pelaburan termasuk pulangan jika anda mengikut pelan tambahan. Jika tiada tambahan diperlukan, garisan kedua-dua pelan bertindih.'
   ];
   const legend=lines.map(([,name,c],j)=>'<span style="color:'+c+'">'+(j<2?'━ ':'┅ ')+name+help(name,notes[j])+'</span>').join(' ');
@@ -203,12 +210,12 @@ function benchmarks(x,y){
 const rate=x=>Number((x*100).toPrecision(6))+'%';
 function render(x,y){
   const otherNote=x.otherRate===null?'Nilai ketika bersara '+cents(y.other)+' digunakan terus tanpa tambahan pulangan.':
-    cents(x.O)+' pada '+rate(x.otherRate)+' setahun selama '+y.n+' tahun → '+cents(y.other)+' pada umur '+x.R+'. Anggaran pertumbuhan '+cents(y.other-x.O)+' tanpa caruman baharu.';
+    cents(x.O)+' pada '+rate(x.otherRate)+' setahun selama '+y.n+' tahun → '+cents(y.other)+' pada umur '+x.R+'. Anggaran pertumbuhan '+cents(y.other-x.O)+' tanpa pelaburan berkala baharu.';
   el('otherNote').textContent=x.O?otherNote:'Contohnya, baki KWSP yang berasingan daripada pelaburan utama.'+(x.otherRate===null?'':' Kadar ini hanya andaian.');
   el('schedule').textContent=y.n?
-    cents(x.C)+' × '+y.years+' tahun = '+cents(x.C*y.years)+' caruman, tanpa modal awal atau pulangan. '+
-    (y.years<y.n?'Caruman tamat pada umur '+(x.A+y.years)+'. Baki terus dilaburkan selama '+(y.n-y.years)+' tahun lagi tanpa caruman baharu.':'Caruman diteruskan sehingga bersara.') :
-    'Anda bersara sekarang. Tiada caruman baharu.';
+    cents(x.C)+' × '+y.years+' tahun = '+cents(x.C*y.years)+' pelaburan berkala, tanpa modal awal atau pulangan. '+
+    (y.years<y.n?'Pelaburan berkala tamat pada umur '+(x.A+y.years)+'. Baki terus dilaburkan selama '+(y.n-y.years)+' tahun lagi tanpa pelaburan berkala baharu.':'Pelaburan berkala diteruskan sehingga bersara.') :
+    'Anda bersara sekarang. Tiada pelaburan berkala baharu.';
   const frequency=el('k').selectedOptions[0].textContent.toLowerCase();
   const alloc=y.gross?y.net/y.gross*100:null;
   const livingNote='Dana untuk '+(12*y.m)+' pengeluaran bulanan dari umur '+x.R+' hingga '+x.L+'. Pengeluaran pertama '+cents(y.monthly)+' pada akhir bulan. Belanja berubah mengikut inflasi '+rate(x.i)+' setahun. Baki dana diandaikan memberi pulangan '+rate(x.q)+' setahun.';
@@ -229,7 +236,7 @@ function render(x,y){
   const short=y.gap>=.005, over=y.surplus>=.005;
   const summary=card('goal','Sasaran dana persaraan keseluruhan',totalNote,y.target,'Kos hidup '+cents(y.living)+' + hutang '+cents(x.D))+
     card('fund', (x.O?'Unjuran dana terkumpul':'Unjuran nilai pelaburan')+' pada umur '+x.R,
-      'Modal berkembang sehingga bersara. Setiap caruman berkembang dari tarikh transaksi. Dana lain ditambah sekali sebelum hutang dibayar.',y.gross,basis+'<br>'+growth+sources)+
+      'Modal berkembang sehingga bersara. Setiap pelaburan berkala berkembang dari tarikh transaksi. Dana lain ditambah sekali sebelum hutang dibayar.',y.gross,basis+'<br>'+growth+sources)+
     card(short?'gap':'met',short?'Jurang dana persaraan':over?'Sasaran tercapai · Lebihan dana':'Sasaran tercapai · Tiada jurang',
       'Jumlah ini membandingkan dana terkumpul dengan sasaran termasuk hutang. Hutang tidak ditolak kali kedua.',short?y.gap:over?y.surplus:0,
       over?'Dana '+cents(y.gross)+' − sasaran '+cents(y.target):'Sasaran '+cents(y.target)+' − dana '+cents(y.gross))+
@@ -244,7 +251,7 @@ function render(x,y){
     '<div>'+net+'</div><div>'+enough+'</div></div><p class="rp-note">'+(y.gap?'Sasaran keseluruhan '+cents(y.target)+' − unjuran terkumpul '+cents(y.gross)+' = kekurangan '+cents(y.gap)+'.':'Unjuran anda mencapai sasaran keseluruhan. Lebihan '+cents(y.surplus)+'.')+'</p><h3>Perbandingan sasaran termasuk hutang</h3>'+compare(y.noInflation,y.target)+
     '<h3>Anggaran perbelanjaan bulanan</h3>'+compare(x.E,y.monthly)+pair('Mampu ditampung oleh dana bersih anda pada bulan pertama',cents(y.affordable))+
     '<small>Tanpa inflasi menggunakan nilai hari ini. Kadar pulangan selepas bersara kekal sama. Bahagian carta dihadkan pada 100%, angka sebenar dipaparkan.</small>';
-  const action=!y.n?(y.gap?'Tiada tempoh untuk caruman baharu. Kekurangan segera ialah '+cents(y.gap)+'. Semak perbelanjaan, dana lain atau masa persaraan.':'Tempoh caruman telah tamat. Tiada tambahan diperlukan.'):
+  const action=!y.n?(y.gap?'Tiada tempoh untuk pelaburan berkala baharu. Kekurangan segera ialah '+cents(y.gap)+'. Semak perbelanjaan, dana lain atau masa persaraan.':'Tempoh pelaburan berkala telah tamat. Tiada tambahan diperlukan.'):
     !y.gap?'Unjuran semasa mencapai sasaran. Tiada tambahan diperlukan.':
     'Untuk '+y.years+' tahun pertama, tambahan '+cents(y.extra)+' setahun ('+cents(y.extraPer)+' setiap transaksi) menjadikan jumlah baharu '+cents(y.revised)+' setahun atau '+cents(y.revisedPer)+' secara '+frequency+'.';
   const story=paragraph((y.n?'Anda mempunyai '+y.n+' tahun sebelum bersara.':'Anda bersara sekarang.')+' Dana terkumpul diunjurkan '+cents(y.gross)+'. Selepas bayaran hutang '+cents(y.paid)+', baki untuk '+y.m+' tahun ialah '+cents(y.net)+'.')+
@@ -252,7 +259,7 @@ function render(x,y){
     paragraph('Inflasi '+rate(x.i)+' mengubah sasaran sebanyak '+cents(y.target-y.noInflation)+'. Keperluan bulanan menjadi '+cents(y.monthly)+'. Dana bersih boleh menampung '+cents(y.affordable)+' pada bulan pertama.');
   const every={12:'sebulan',4:'setiap suku tahun',2:'setiap 6 bulan',1:'setahun'}[x.k];
   const strategy=pair('Tempoh dan pulangan',y.n+' tahun · '+rate(x.r),'Tempoh dari umur sekarang hingga umur bersara dan anggaran pulangan tahunan sepanjang tempoh itu.')+
-    pair('Tempoh caruman',y.years+' tahun','Caruman pelan asal dan disemak berhenti pada umur '+(x.A+y.years)+'. Baki kekal dilaburkan sehingga umur '+x.R+'.')+
+    pair('Tempoh pelaburan berkala',y.years+' tahun','Pelaburan berkala pelan asal dan disemak berhenti pada umur '+(x.A+y.years)+'. Baki kekal dilaburkan sehingga umur '+x.R+'.')+
     pair('Modal permulaan',cents(x.P),'Wang yang sudah dilaburkan pada permulaan pelan. Untuk semakan tahunan, gunakan nilai pasaran semasa.')+
     (y.n?pair('Pelan anda setahun',cents(x.C),'Jumlah tahunan yang anda tetapkan dalam bahagian B. Angka ini kekal walaupun terdapat jurang dana.')+
       (x.k===1?'':pair('Pelan anda '+every,cents(y.per),cents(x.C)+' dibahagi '+x.k+' transaksi setahun.'))+
@@ -261,11 +268,11 @@ function render(x,y){
       pair('Jumlah disemak setahun',cents(y.revised),'Pelan asal '+cents(x.C)+' + tambahan '+cents(y.extra)+'. Jumlah ini sudah merangkumi pelan asal.')+
       (x.k===1?'':pair('Jumlah disemak '+every,cents(y.revisedPer),cents(y.revised)+' dibahagi '+x.k+' transaksi. Gunakan angka ini sebagai jumlah setiap transaksi jika anda memilih pelan disemak.'))+
       '<p class="rp-note">'+(y.gap?'Untuk menutup jurang '+cents(y.gap)+', anggaran pelaburan setahun untuk '+y.years+' tahun pertama ialah <b>'+cents(x.C)+' + '+cents(y.extra)+' = '+cents(y.revised)+'</b>.':'Pelan anda sudah mencapai sasaran. Tiada tambahan diperlukan.')+'</p>':
-      paragraph('Tiada tempoh caruman berbaki.'));
+      paragraph('Tiada tempoh pelaburan berkala berbaki.'));
   const options=[['Konservatif',x.r-.02],['Asas',x.r],['Lebih tinggi',x.r+.02]].map(([name,r])=>{
     try{return pair(name+' · '+rate(r),cents(calculate({...x,r}).gross))}catch{return pair(name,'Di luar julat sah')}
   }).join('');
-  el('results').innerHTML=panel('Hasil Analisis Persaraan Anda',summary)+panel('Unjuran Pelaburan Tahunan',projection(y.rows))+
+  el('results').innerHTML=panel('Hasil Analisis Persaraan Anda',summary)+actionPanel(x,y)+panel('Unjuran Pelaburan Tahunan',projection(y.rows))+
     panel('Senario Pulangan',paragraph('Dana kasar bagi pelan semasa jika pulangan sebelum bersara berubah ±2 mata peratusan. Andaian lain kekal. Pulangan lebih tinggi tidak dijamin dan boleh melibatkan risiko lebih tinggi.')+options,'rp-scenarios');
   el('lower').innerHTML=panel('Analisis &amp; Rumusan Peribadi',story)+benchmarks(x,y)+panel('Strategi Pelaburan',strategy)+
     panel('Unjuran Kecukupan Dana','<div class="rp-two">'+ring(y.adequacy,'Pelan semasa')+ring(y.adjusted,y.n?'Pelan disemak':'Tiada tempoh','#087340')+'</div>'+pair('Unjuran dana kasar disemak',cents(y.revisedGross)))+
@@ -273,7 +280,13 @@ function render(x,y){
   el('cta').textContent=cents(y.living);
   el('cta-note').textContent='Dana kehidupan selepas hutang · Sasaran termasuk hutang '+cents(y.target);
 }
+const resetReport=bindReport(el,async name=>{
+  const x=read();
+  return retirementReport(x,calculate(x),name,el('mode').selectedIndex===1);
+});
 function update(submitted=false){
+  resetReport();
+  el('generate').disabled=true;
   dismiss();
   sync();
   form.querySelectorAll('[aria-invalid]').forEach(e=>e.removeAttribute('aria-invalid'));
@@ -281,6 +294,7 @@ function update(submitted=false){
     const x=read(),y=calculate(x);
     if(!Number.isFinite(data.ria.targets.Dipertingkatkan*Math.pow(1+x.i,y.n)))throw Error('Semak kadar inflasi dan tempoh.');
     render(x,y);
+    el('generate').disabled=false;
     el('error').textContent='';
     el('results').hidden=el('lower').hidden=el('cross').hidden=false;
     el('status').textContent=submitted?'Analisis dikemas kini. Sasaran keseluruhan '+cents(y.target):'';
@@ -318,7 +332,7 @@ el('adopt').onclick=()=>{
   el('E').dispatchEvent(new Event('input',{bubbles:true}));
 };
 form.onsubmit=e=>{e.preventDefault();start();track('calculator_calculate');update(true)};
-form.onreset=()=>setTimeout(()=>{started=false;selectedYears=null;update()},0);
+form.onreset=()=>setTimeout(()=>{el('person').value='';started=false;selectedYears=null;update()},0);
 document.querySelector('.rp-links').onclick=e=>{if(e.target.closest('a'))track('calculator_cross_navigation')};
 document.querySelector('.rp-reports').ontoggle=e=>{if(e.target.open)track('report_request')};
 function enter(){if(location.hash==='#persaraan'){track('calculator_view');update()}}

@@ -22,11 +22,17 @@ fs.mkdirSync('review',{recursive:true});
   const item={name,width,height};results.screens.push(item);
   try{
    await p.setViewportSize({width,height});await go('/');
+   assert.equal(await p.locator('.brand .word b').innerText(),'abdulmuiz.my');
+
    assert.equal(await p.locator('.brand img').getAttribute('src'),'/assets/v2/am.webp');
    assert(await p.locator('.skyline').isVisible());assert.equal(await overflow(),0);
-   await go('/kalkulator/');assert(await p.locator('.ch-hero').isVisible());assert(!await p.locator('#retirement').isVisible());
+   await go('/kalkulator/');
+   assert.equal(await p.locator('.brand .word b').innerText(),'abdulmuiz.my');
+   assert(await p.locator('.ch-hero').isVisible());assert(!await p.locator('#retirement').isVisible());
    assert.equal(await overflow(),0);await p.click('[data-select=persaraan]');
-   await p.waitForSelector('#rp-A');await p.click('#rp-form [type=submit]');
+   await p.waitForSelector('#rp-A');
+   assert.equal(await p.locator('.brand .word b').innerText(),'abdulmuiz.my');
+   await p.click('#rp-form [type=submit]');
    await shot(name);
    const portrait=await p.locator('.rp-owner').boundingBox();
    const hero=await p.locator('.rp-hero').boundingBox();
@@ -119,7 +125,17 @@ fs.mkdirSync('review',{recursive:true});
    await p.emulateMedia({colorScheme:'dark'});item.dark=await scan();assert.equal(await overflow(),0);
    if(width===390)await shot('dark');
    await p.emulateMedia({colorScheme:'light'});
-   assert(!await p.locator('.rp-reports input:enabled').count());
+   assert.match(await p.innerText('.rp-steps'),/353,016.56/);
+   await p.locator('.rp-reports summary').click();
+   await set('person','Contoh');
+   await loc('generate').click();
+   await loc('ready').waitFor({timeout:20000});
+   assert.match(await loc('save').getAttribute('download'),/^abdulmuiz\.my-Persaraan-\d{4}-\d{2}-\d{2}\.pdf$/);
+   assert.equal(await p.locator('#rp-pages img').count(),10);
+   assert.equal(await overflow(),0);
+   assert(await loc('save').evaluate(async a=>(await (await fetch(a.href)).blob()).type==='application/pdf'));
+   await set('C',5000);
+   assert(await loc('ready').isHidden());
    assert.equal(new URL(p.url()).search,'');
    const events=await p.evaluate(()=> (window.dataLayer||[]).filter(a=>a[0]==='event'&&a[1].startsWith('calculator_')).map(a=>Array.from(a)));
    for(const event of events){
@@ -130,6 +146,8 @@ fs.mkdirSync('review',{recursive:true});
    await p.click('.rp-links a[href="#pelaburan"]');await p.waitForSelector('#i_fv');
    await p.click('[data-t=kwsp]');await p.waitForSelector('#k_out');
    await p.click('[data-t=persaraan]');await p.waitForSelector('#rp-A');
+   assert.equal(await p.locator('.brand .word b').innerText(),'abdulmuiz.my');
+
    assert.equal(item.light.length+item.dark.length,0);
    item.pass=true;
   }catch(e){results.errors.push([name,e.stack.slice(0,480)])}
