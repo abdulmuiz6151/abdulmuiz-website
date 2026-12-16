@@ -175,3 +175,25 @@
 #rp-cta-note{display:block;font:600 14px/1.4 Inter,system-ui}
 #rp-cross>div{max-width:55%}
 @media(max-width:650px){#rp-cross>div{max-width:100%}#retirement .rp-help{min-width:28px;min-height:28px}}
+.rp-mode span label{display:inline;border:0}
+.rp-sunset{object-position:55% 10%}
+.rp-icons span{min-width:0;padding-inline:1.6%;font-size:clamp(12px,1.22vw,18px)}
+.rp-target{margin-bottom:9px;padding:13px 33% 13px 16px;overflow-wrap:anywhere}
+.rp-target:before{left:66%;background-position:center 30%;mask-image:linear-gradient(90deg,transparent,#000 25%);opacity:1}
+.rp-target small{display:block;font-family:inherit;font-size:14px;font-weight:600;font-style:normal;line-height:1.45}
+.rp-target strong{margin:3px 0}
+.rp-goal:before{background-image:url(/assets/retirement/goal.webp);background-position:center 12%}
+.rp-fund,.rp-met{background:linear-gradient(108deg,#b6f3cf,#ecfff1);color:#064728}
+.rp-fund:before{background-position:85% center}
+.rp-gap{background:linear-gradient(108deg,#ffd2c3,#fff1df);color:#851e14}
+.rp-gap:before{background-image:url(/assets/retirement/concern.webp)}
+.rp-met:before{background-image:url(/assets/retirement/relief.webp);background-position:34% 36%}
+@media(max-width:740px){
+ .rp-target{padding:12px;font-size:14px}
+ .rp-target:before{inset:6px 6px auto auto;width:24%;height:66px;border-radius:9px;mask-image:none}
+ .rp-target strong{font-size:clamp(17px,5.3vw,25px);max-width:76%;min-height:32px}
+ .rp-target small{font-size:13px}
+ .rp-target{padding-right:27%}
+ .rp-target small{margin-right:-34%;padding-top:5px}
+ .rp-target strong{max-width:none}
+}

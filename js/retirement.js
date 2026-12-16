@@ -86,6 +86,10 @@ const fields=[
  ['rates','r','Anggaran Pulangan Pelaburan Tahunan Sebelum Bersara',6],
  ['rates','i','Anggaran Inflasi Tahunan',3],['rates','q','Anggaran Pulangan Dana Selepas Bersara',0]
 ];
+const modeLabel=el('mode').parentElement;
+modeLabel.outerHTML='<div class="rp-pair rp-mode"><span><label for="rp-mode">Mod</label>'+
+  help('mod perancangan','Perancangan Baharu bermula dengan modal yang ingin dilaburkan hari ini. Untuk Semakan Tahunan, kemas kini umur, baki tempoh caruman dan nilai pasaran terkini. Nilai ini sudah termasuk pelaburan lama. Masukkan caruman akan datang sahaja.')+
+  '</span>'+el('mode').outerHTML+'</div>';
 const cash=group=>!['ages','rates'].includes(group);
 const definitions={
   r:'Semasa mengumpul dana, kadar ini digunakan pada modal dan pelaburan berkala sehingga umur bersara. Kadar yang lebih tinggi menaikkan unjuran, tetapi pulangan sebenar boleh berubah.',
@@ -199,7 +203,18 @@ function render(x,y){
     pair('Dana untuk kehidupan',cents(y.net),'Baki selepas hutang dibahagi dengan sasaran kos hidup menghasilkan peratus kecukupan. Wang ini sama dengan baki dalam carta dana bersih.')+
     pair('Jurang kos hidup',cents(y.livingGap),'Kekurangan untuk perbelanjaan hidup sahaja selepas hutang dibayar.')+
     pair('Jurang keseluruhan',cents(y.gap),'Jurang kos hidup ditambah hutang belum berbayar. Jika semua hutang selesai, kedua-dua jurang sama. Jangan campurkan kedua-duanya.');
-  const summary='<div class="rp-target">Sasaran Dana Persaraan Keseluruhan'+help('sasaran keseluruhan',totalNote)+'<strong>'+cents(y.target)+'</strong>Kos hidup '+cents(y.living)+' + hutang '+cents(x.D)+'</div>'+
+  const card=(style,title,note,value,body)=>'<div class="rp-target rp-'+style+'">'+title+help(title,note)+'<strong>'+cents(value)+'</strong><small>'+body+'</small></div>';
+  const invested=x.P+x.C*y.years;
+  const basis=(el('mode').selectedIndex?'Nilai semasa ':'Modal ')+cents(x.P)+(y.n?' + ('+cents(x.C)+' × '+y.years+' tahun) = '+cents(invested):'');
+  const growth=y.n?'Unjuran '+y.n+' tahun pada '+rate(x.r)+' setahun.':'Anda bersara sekarang.';
+  const sources=x.O?'<br>Pelaburan '+cents(y.investment)+' + dana lain '+cents(x.O):'';
+  const short=y.gap>=.005, over=y.surplus>=.005;
+  const summary=card('goal','Sasaran dana persaraan keseluruhan',totalNote,y.target,'Kos hidup '+cents(y.living)+' + hutang '+cents(x.D))+
+    card('fund', (x.O?'Unjuran dana terkumpul':'Unjuran nilai pelaburan')+' pada umur '+x.R,
+      'Modal berkembang sehingga bersara. Setiap caruman berkembang dari tarikh transaksi. Dana lain ditambah sekali sebelum hutang dibayar.',y.gross,basis+'<br>'+growth+sources)+
+    card(short?'gap':'met',short?'Jurang dana persaraan':over?'Sasaran tercapai · Lebihan dana':'Sasaran tercapai · Tiada jurang',
+      'Jumlah ini membandingkan dana terkumpul dengan sasaran termasuk hutang. Hutang tidak ditolak kali kedua.',short?y.gap:over?y.surplus:0,
+      over?'Dana '+cents(y.gross)+' − sasaran '+cents(y.target):'Sasaran '+cents(y.target)+' − dana '+cents(y.gross))+
     pair('Sasaran dana kehidupan sahaja',cents(y.living),livingNote)+
     '<details class="rp-math"><summary>Bagaimana sasaran kos hidup ini dikira?</summary>'+
     paragraph('Belanja hari ini '+cents(x.E)+' sebulan. Dengan inflasi '+rate(x.i)+' setahun selama '+y.n+' tahun, belanja bulan pertama persaraan dianggarkan '+cents(y.monthly)+'.')+
