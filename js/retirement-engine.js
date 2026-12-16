@@ -33,7 +33,7 @@ export function calculate(input){
   ensure([r,i,q].every(v=>Number.isFinite(v)&&v>-1),'Setiap kadar mesti melebihi −100%.');
   const n=R-A,m=L-R, growth=Math.exp(Math.log1p(r)*n),infl=Math.exp(Math.log1p(i)*n);
   const years=input.years??Math.min(n,40);
-  ensure(Number.isInteger(years)&&years>=(n?1:0)&&years<=Math.min(n,40),'Semak tempoh caruman sebelum bersara.');
+  ensure(Number.isInteger(years)&&years>=(n?1:0)&&years<=Math.min(n,40),'Semak tempoh pelaburan berkala sebelum bersara.');
   const f=factor(n,k,r,years), pv=months(m,i,q);
   ensure((n===0||f>0)&&growth>0&&infl>0&&Number.isFinite(infl),precision);
   const initial=safe(P*growth),topup=safe(C*f),investment=safe(initial+topup);
