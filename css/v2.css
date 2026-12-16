@@ -29,33 +29,41 @@ dialog::backdrop{background:#03132acc}
 dialog form button{float:right;border:none;background:var(--tint);color:inherit;font-size:25px;cursor:pointer;width:40px;height:40px}
 #searchBox input,#searchBox a{display:block;padding:14px;width:100%;margin-top:10px;border:1px solid var(--line);border-radius:8px}
 [hidden]{display:none!important}
-@media all{
- .menu-btn{display:none}
- nav#nav{display:flex;position:static;flex-direction:row;align-items:center;background:none;border:0;padding:0}
- .drop summary,.bar .book,.bar .word{white-space:nowrap}
- .drop:last-of-type>div{left:auto;right:0}
-}
-@media(max-width: 1210px){
- .bar{gap:4px}
- .bar .book{padding-inline:12px;font-size:14px}
- nav#nav>a,.drop summary{padding-inline:6px;font-size:13px}
-}
-@media(max-width: 1120px){
+/* Keep the Homepage V2.0 typography and wrap links instead of shrinking them. */
+.menu-btn{display:none}
+nav#nav{display:flex;position:static;flex-direction:row;align-items:center;background:none;border:0;padding:0}
+.drop summary,.bar .book,.bar .word{white-space:nowrap}
+.drop:last-of-type>div{left:auto;right:0}
+@media(max-width:1210px){
  .bar{flex-wrap:wrap;padding-block:5px;row-gap:0}
- nav#nav{order:5;flex-basis:100%;justify-content:space-between}
- html{scroll-padding-top:110px}
+ nav#nav{order:5;flex-basis:100%;justify-content:center;flex-wrap:wrap}
+ html{scroll-padding-top:120px}
 }
-@media(max-width:700px){
- .bar.wrap{padding-inline:8px;row-gap:0}
- nav#nav{position:relative;flex-wrap:wrap;justify-content:center;gap:0 2px}
- nav#nav>a,.drop summary{font-size:12px;padding:10px 3px}
+@media(max-width:800px){
+ .bar.wrap{padding-inline:10px}
+ nav#nav{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));justify-items:center;column-gap:0}
  .drop{position:static}
  .drop[open]>div{left:0;right:0;width:auto;max-height:55dvh;overflow:auto}
- nav#nav .drop a{white-space:normal;padding:12px}
- html{scroll-padding-top:150px}
+ nav#nav .drop a{white-space:normal}
+ html{scroll-padding-top:170px}
 }
-@media(max-width:410px){
- html{scroll-padding-top:185px}
+@media(min-width:540px) and (max-width:800px){
+ nav#nav>*{grid-column:span 3}
+ nav#nav>:nth-child(n+5){grid-column:span 4}
+}
+@media(min-width:390px) and (max-width:539px){
+ nav#nav>*{grid-column:span 6}
+ nav#nav>:first-child{grid-column:span 3}
+ nav#nav>:nth-child(2){grid-column:span 4}
+ nav#nav>:nth-child(3){grid-column:span 5}
+}
+@media(max-width:389px){
+ nav#nav>*{grid-column:span 6}
+ nav#nav>:last-child{grid-column:span 12}
+ html:root{scroll-padding-top:255px}
+}
+@media(max-width:539px){
+ html{scroll-padding-top:220px}
 }
 /* Skyline, owner portrait and gold trim */
 .skyline{position:relative;isolation:isolate;overflow:hidden;background:#031d3e;color:white}
