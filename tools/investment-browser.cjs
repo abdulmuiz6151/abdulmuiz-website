@@ -34,7 +34,12 @@ const {chromium}=require('playwright'), assert=require('node:assert/strict'), fs
    await p.keyboard.press('Escape');assert.equal(await p.isVisible('#investment [role=tooltip]'),false);
    const field=view.locator('[name='+key+']');
    assert.equal(await field.inputValue(),initial);
-   await field.locator('..').locator('[data-dir="1"]').click();
+   const up=field.locator('..').locator('[data-dir="1"]');
+   assert.ok(await up.isHidden());
+   await field.hover();assert.ok(await up.isVisible());
+   await p.mouse.move(0,0);assert.ok(await up.isHidden());
+   await field.focus();assert.ok(await up.isVisible());
+   await up.click();
    assert.equal(await field.inputValue(),after);
    await field.press('ArrowDown');assert.equal(Number(await field.inputValue()),Number(initial));
    if(i===2){

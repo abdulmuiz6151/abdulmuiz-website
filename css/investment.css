@@ -79,12 +79,22 @@
 #investment .iv-tip:before{content:"";position:absolute;inset:-4px}
 #investment [role=tooltip]{position:fixed;inset:auto;margin:0;padding:12px 14px;width:min(290px,calc(100vw - 16px));font:500 14px/1.45 system-ui;color:white;background:#06244a;border:1px solid #77bdf3;border-radius:10px;box-shadow:0 5px 18px #00153336}
 .iv-control{position:relative;min-width:0}
-#investment .iv-control :is(input,select){width:100%;height:48px;min-width:0}
-#investment .iv-control:has(.iv-arrows) input{padding-right:34px}
-.iv-arrows{position:absolute;right:1px;top:1px;bottom:1px;display:grid;width:30px}
-#investment .iv-arrows button{background:#e2efff;border:none;border-left:1px solid #aec5de;border-radius:0 6px 0 0;font:11px/1 system-ui;color:#053c73;min-height:0;padding:0}
-#investment .iv-arrows button+button{border-radius:0 0 6px 0;border-top:1px solid #aec5de}
-#investment .iv-arrows button:hover{background:#ffdc68}
+#investment .iv-control :is(input,select){width:100%;min-width:0}
+.iv-arrows{position:absolute;right:6px;top:50%;transform:translateY(-50%);display:grid;width:16px;visibility:hidden}
+.iv-control:focus-within .iv-arrows{visibility:visible}
+#investment .iv-arrows button{background:#eee;border:none;border-radius:0;font:8px/1 system-ui;color:#505050;min-height:0;height:12px;padding:0}
+#investment .iv-arrows button:hover{background:#d6dce3;color:#071932}
+#investment .iv-control:focus-within:has(.iv-arrows) input{padding-right:26px}
+@media(hover:hover){
+ .iv-control:hover .iv-arrows{visibility:visible}
+ #investment .iv-control:hover:has(.iv-arrows) input{padding-right:26px}
+}
+@media(pointer:coarse){
+ #investment .iv-control input{height:50px}
+ #investment .iv-arrows{right:2px;width:36px}
+ #investment .iv-arrows button{height:24px;font-size:11px}
+ #investment .iv-control:focus-within:has(.iv-arrows) input{padding-right:42px}
+}
 .iv-pair{flex-wrap:wrap}
 .iv-pair output{white-space:nowrap;font-variant-numeric:tabular-nums}
 #iv-view2 .iv-fields{align-items:start}
@@ -92,7 +102,5 @@
 @media(max-width:500px){
  .iv-field{grid-template-columns:100%;gap:5px}
  #investment .iv-control select{height:42px}
- #investment .iv-arrows{width:38px}
- #investment .iv-control:has(.iv-arrows) input{padding-right:42px}
 }
 @media(prefers-reduced-motion:no-preference){#iv-tabs button:after{animation-name:none}#investment:not([hidden]) #iv-tabs button:after{animation-name:iv-glint}}
