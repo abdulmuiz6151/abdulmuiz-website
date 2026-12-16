@@ -92,3 +92,7 @@
 .kw-take{background:linear-gradient(115deg,#fff8dd,#ffdc78);border:1px solid #dbac38;border-radius:12px;padding:14px;text-align:center}
 .kw-take strong{display:block;font-size:24px}
 @media(max-width:750px){.kw-summary{grid-template-columns:1fr}.kw-trend{top:29%;width:55%;height:39%}}
+
+.kw-take,.kw-rules>div{position:relative;padding-top:25px}
+.kw-take>.kw-help,.kw-rules>div>.kw-help{position:absolute;top:5px;right:7px}
+:is(.kw-stat,.kw-take,.kw-rules>div)>.kw-help::after{content:"";position:absolute;inset:-5px}

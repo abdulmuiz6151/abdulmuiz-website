@@ -47,6 +47,20 @@ const {chromium}=require('playwright'),fs=require('node:fs'),assert=require('nod
     console.log(width,theme,issues);
    }
    await p.evaluate(()=>document.documentElement.dataset.theme='light');
+   const cards=q('#kwsp-planner :is(.kw-stat,.kw-take,.kw-rules>div)');
+   assert.equal(await cards.count(),20);
+   assert.ok(await cards.evaluateAll(items=>items.every(card=>{
+    const info=card.querySelector(':scope > button.kw-help');
+    if(!info||info.dataset.help.length<20)return false;
+    const a=card.getBoundingClientRect(),b=info.getBoundingClientRect();
+    return Math.abs(a.right-b.right)<12&&Math.abs(a.top-b.top)<10&&b.width===b.height;
+   })));
+   const summaryInfo=q('.kw-take .kw-help');
+   await summaryInfo.scrollIntoViewIfNeeded();
+   if(width===390)await summaryInfo.tap();else await summaryInfo.hover();
+   await q('#kw-tip').waitFor();
+   assert.match(await q('#kw-tip').innerText(),/Caj terkumpul/);
+   await p.keyboard.press('Escape');
    const help=q('#kw-form .kw-help').first();
    if(width===390)await help.tap();else await help.hover();
    await q('#kw-tip').waitFor();await p.keyboard.press('Escape');
