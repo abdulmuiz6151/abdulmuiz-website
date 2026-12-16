@@ -46,8 +46,15 @@
             <div id="rp-capital"></div>
             <label>Kekerapan Pelaburan Tambahan<select id="rp-k"><option value="12">Bulanan</option><option value="4" selected>Suku Tahunan</option><option value="2">Setiap 6 Bulan</option><option value="1">Tahunan</option></select></label>
             <div class="rp-pair">Amaun Pelaburan Setiap Transaksi <output id="rp-per"></output></div>
+            <label>Dana persaraan lain<select id="rp-basis"><option value="now">Baki hari ini</option><option value="future">Nilai ketika bersara</option></select></label>
             <div id="rp-other"></div>
-            <small>Masukkan dana lain termasuk KWSP hanya jika belum diambil kira dalam modal atau caruman. Gunakan nilai ketika bersara, sekali sahaja.</small>
+            <div id="rp-return">
+              <div class="rp-pair"><label for="rp-otherRate">Anggaran pulangan tahunan dana lain</label><output id="rp-rateValue" for="rp-otherRate">5%</output></div>
+              <input id="rp-otherRate" type="range" min="1" max="15" step="0.1" value="5">
+              <div class="rp-axis"><span>1%</span><span>15%</span></div>
+            </div>
+            <p class="rp-note" id="rp-otherNote"></p>
+            <small>Masukkan hanya dana yang belum dikira dalam modal atau caruman. Jika anda sudah ada unjuran KWSP, pilih “Nilai ketika bersara” untuk mengelakkan pengiraan pulangan dua kali.</small>
           </fieldset>
           <fieldset><legend>C · Penyelesaian Hutang Ketika Bersara</legend>
             <small>Pilihan. Masukkan baki ketika bersara, bukan baki hari ini.</small>

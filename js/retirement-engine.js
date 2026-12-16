@@ -37,7 +37,10 @@ export function calculate(input){
   const f=factor(n,k,r,years), pv=months(m,i,q);
   ensure((n===0||f>0)&&growth>0&&infl>0&&Number.isFinite(infl),precision);
   const initial=safe(P*growth),topup=safe(C*f),investment=safe(initial+topup);
-  const gross=safe(investment+O),paid=Math.min(D,gross),net=Math.max(0,gross-D),unpaid=D-paid;
+  const otherRate=input.otherRate??null;
+  ensure(otherRate===null||(Number.isFinite(otherRate)&&otherRate>=.01&&otherRate<=.15),'Pulangan dana lain mesti antara 1% hingga 15%.');
+  const other=safe(O*(1+(otherRate??0))**n);
+  const gross=safe(investment+other),paid=Math.min(D,gross),net=Math.max(0,gross-D),unpaid=D-paid;
   const monthly=safe(E*infl),living=safe(monthly*pv),target=safe(living+D);
   ensure(!E||living>0,precision);
   const noInflation=safe(E*months(m,0,q)+D),affordable=safe(net/pv);
@@ -45,7 +48,7 @@ export function calculate(input){
   const ratio=v=>living===0?null:100*(v/living);
   const extra=n?safe(gap/f):gap?null:0;
   const revised=extra===null?null:safe(C+extra);
-  const revisedGross=revised===null?gross:safe(initial+revised*f+O);
+  const revisedGross=revised===null?gross:safe(initial+revised*f+other);
   const adjustedNet=Math.max(0,revisedGross-D);
   const tolerance=8*Number.EPSILON*Math.max(target,revisedGross);
   const adjusted=gap>0&&n&&Math.abs(revisedGross-target)<=tolerance&&living>0?100:ratio(adjustedNet);
@@ -56,7 +59,7 @@ export function calculate(input){
     const value=annual=>safe(P*Math.exp(t*Math.log1p(r))+annual*factor(t,k,r,paidYears));
     return {age:A+t,capital:safe(P+C*paidYears),value:value(C),adjustedCapital:safe(P+(revised??C)*paidYears),adjustedValue:value(revised??C)};
   });
-  return {years,n,m,initial,topup,investment,gross,paid,net,unpaid,monthly,living,target,noInflation,affordable,gap,livingGap,
+  return {other,years,n,m,initial,topup,investment,gross,paid,net,unpaid,monthly,living,target,noInflation,affordable,gap,livingGap,
     surplus:Math.max(0,gross-target),adequacy,adjusted,extra,revised,revisedGross,
     per:C/k,extraPer:extra===null?null:extra/k,revisedPer:revised===null?null:revised/k,rows};
 }
@@ -64,7 +67,7 @@ export function calculate(input){
 export function handoff(x,out,storage){
   const {P,C,O,k,r,i,q,D}=x;
   const data={version:1,livingTarget:out.living,totalIncludingDebt:out.target,debt:D,initial:P,annual:C,
-    revisedAnnual:out.revised,frequency:k,years:out.n,contributionYears:out.years,returnRate:r,inflation:i,postRate:q,otherAtRetirement:O,
-    investmentOnlyTarget:Math.max(0,out.target-O),basis:'totalIncludesDebt_otherDeductedOnce_useRevisedInsteadOfAnnual'};
+    revisedAnnual:out.revised,frequency:k,years:out.n,contributionYears:out.years,returnRate:r,inflation:i,postRate:q,otherAtRetirement:out.other,
+    investmentOnlyTarget:Math.max(0,out.target-out.other),basis:'totalIncludesDebt_otherDeductedOnce_useRevisedInsteadOfAnnual'};
   storage.setItem('am.retirement.v1',JSON.stringify(data));
 }

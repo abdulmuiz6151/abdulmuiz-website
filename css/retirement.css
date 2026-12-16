@@ -197,3 +197,8 @@
  .rp-target small{margin-right:-34%;padding-top:5px}
  .rp-target strong{max-width:none}
 }
+#rp-return[hidden]{display:none}
+#rp-return label{border:none;padding:0}
+#retirement .rp-legend .rp-help{position:relative;vertical-align:super;min-width:0;min-height:0;width:14px;height:14px;margin:0 0 0 3px;font:italic bold 10px/1 Georgia,serif}
+#retirement .rp-legend .rp-help:after{content:"";position:absolute;inset:-6px}
+.rp-legend span{white-space:nowrap}

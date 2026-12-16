@@ -74,6 +74,21 @@ fs.mkdirSync('review',{recursive:true});
    await p.locator('.rp-mode button').click();
    assert.match(await read('tip'),/Semakan Tahunan/);
    await p.keyboard.press('Escape');
+   await set('O',10000);
+   assert.match(await read('otherNote'),/26,532.98/);
+   await loc('otherRate').press('End');
+   assert.match(await read('results'),/163,665.37/);
+   await loc('basis').selectOption('future');
+   assert(await loc('otherRate').isHidden());
+   assert.match(await read('otherNote'),/10,000.00/);
+   await loc('basis').selectOption('now');await set('O',0);
+   const legends=p.locator('.rp-legend button');
+   assert.equal(await legends.count(),4);
+   for(const btn of await legends.all()){
+     await btn.click();assert(await loc('tip').isVisible());
+     await p.keyboard.press('Escape');
+   }
+   assert.equal(await overflow(),0);
    const term=loc('years');
    assert.equal(await term.inputValue(),'20');
    await term.press('Home');

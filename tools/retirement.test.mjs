@@ -64,3 +64,12 @@ test('limited contributions compound after payments stop',()=>{
  assert.equal(calc({A:18}).years,40);
  assert.equal(calc({A:60}).years,0);
 });
+test('other savings compound independently until retirement exactly once',()=>{
+ const base=calc({years:3}),y=calc({years:3,O:10000,otherRate:.05});
+ close(y.other,26532.98);close(y.gross,base.gross+y.other);close(y.revisedGross,y.target);
+ close(y.investment,base.investment);close(y.gap,base.gap-y.other);
+ close(calc({O:10000,otherRate:.15,r:.08}).other,163665.37);
+ close(calc({O:10000,otherRate:.01,A:60}).other,10000);
+ close(calc({O:10000,otherRate:null}).other,10000);
+ for(const otherRate of [0,.16,NaN])assert.throws(()=>calc({otherRate}));
+});
