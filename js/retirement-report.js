@@ -30,6 +30,62 @@ const pct=n=>Number((n*100).toPrecision(6))+'%';
 async function loadPhoto(src){
   const img=new Image();img.src=src;await img.decode();return img;
 }
+export function nextSteps(x,y){
+ const short=y.gap>=.005;
+ const lump=y.gap/Math.pow(1+x.r,y.n);
+ const percent=y.target?Number((100*y.gap/y.target).toFixed(1)):0;
+ const heading=short?'Anggaran kekurangan '+cash(y.gap)+' ('+(percent||'<0.1')+'% daripada sasaran)':'Sasaran dipenuhi. Anggaran lebihan '+cash(y.surplus);
+ const items=!short?['Kekalkan pelan semasa dan semak semula baki dana serta perbelanjaan setiap tahun.']:
+ !y.n?['Anda sudah mencapai umur persaraan. Semak dana tambahan yang tersedia sekarang.','Semak semula bajet perbelanjaan dan baki hutang sebelum membuat pengeluaran.']:
+ ['Tambah '+cash(y.extra)+' setahun selama '+y.years+' tahun. Jumlah baharu ialah '+cash(y.revised)+' setahun.',
+ Number.isSafeInteger(Math.round(lump*100))?'Atau tambah '+cash(lump)+' sekali gus hari ini dan kekalkan caruman asal '+cash(x.C)+' setahun.':'Amaun sekali gus melebihi julat pengiraan. Semak kadar pulangan.',
+ 'Pilihan lain ialah mengurangkan belanja sasaran, melanjutkan tempoh caruman atau menangguhkan persaraan.'];
+ const rows=y.rows.filter((r,i)=>i===y.n||i>0&&i%Math.max(1,Math.ceil(y.n/8))===0);
+ const target=Math.max(0,y.target-y.other);
+ const max=Math.max(1,target,...rows.map(r=>r.value));
+ return {heading,items,rows,target,max,short};
+}
+// Render a copy of the actual calculator DOM at desktop width, including live form properties.
+async function capturePlan(){
+ const source=document.querySelector('#retirement .rp-grid');
+ const copy=source.cloneNode(true);
+ const controls=source.querySelectorAll('input,select');
+ copy.querySelectorAll('input,select').forEach((node,i)=>{
+  const original=controls[i];
+  if(node.tagName==='INPUT')node.setAttribute('value',original.value);
+  else [...node.options].forEach((o,n)=>o.toggleAttribute('selected',n===original.selectedIndex));
+ });
+ copy.querySelectorAll('#rp-results > :nth-child(n+3)').forEach(n=>n.remove());
+ const styles=[...document.styleSheets].flatMap(s=>{
+   try{return [...s.cssRules]}catch{return []}
+ }).filter(r=>r.selectorText&&/rp-|#retirement/.test(r.selectorText)).map(r=>r.cssText).join('\n');
+ let css=styles;
+ for(const match of styles.matchAll(/url\("([^"]+)"\)/g)){
+   if(match[1].startsWith('data:'))continue;
+   const url=new URL(match[1],location.href);
+   if(url.origin!==location.origin)continue;
+   const response=await fetch(url);
+   if(!response.ok)throw Error('Asset');
+   const blob=await response.blob();
+   const data=await new Promise((resolve,reject)=>{
+    const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob);
+   });
+   css=css.replaceAll(match[0],'url("'+data+'")');
+ }
+ const wrap=document.createElement('div');wrap.id='retirement';
+ const style=document.createElement('style');
+ style.textContent='*{box-sizing:border-box} h2{margin:0} #retirement{font-family:Inter,Arial,sans-serif;padding:8px;width:1360px}'+css;
+ wrap.append(style,copy);
+ const xml=new XMLSerializer().serializeToString(wrap);
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="3200"><foreignObject width="1360" height="3200">'+xml+'</foreignObject></svg>';
+ const image=await loadPhoto('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg));
+ const canvas=document.createElement('canvas');canvas.width=2040;canvas.height=4800;
+ const ctx=canvas.getContext('2d');ctx.drawImage(image,0,0,2040,4800);
+ const pixels=ctx.getImageData(0,0,1,4800).data;
+ let height=4800;while(height&&!pixels[height*4-1])height--;
+ if(height<900)throw Error('Snapshot');
+ return {canvas,height:height/1.5};
+}
 export async function retirementReport(x,y,name,review){
  const [logo,hero,owner]=await Promise.all(['/assets/v2/am.webp','/assets/retirement/sunset.webp','/assets/photos/muiz-hero-cutout.webp'].map(loadPhoto));
  const pages=[],date=new Date().toLocaleDateString('en-GB',{timeZone:'Asia/Kuala_Lumpur'});
@@ -42,7 +98,7 @@ export async function retirementReport(x,y,name,review){
   t("ABDUL MU'IZ",99,34,17,white,true);t('YOUR FINANCIAL KNOWLEDGE HUB',99,48,8,gold,true);
   t('CAL-01    /    '+label,558,39,10,white,true,260,true);
   b(36,790,523,1,'#bdcedd');t('SULIT     /     '+date,36,812,9,muted,true);
-  t('abdulmuiz.my',270,812,9,blue,true);t('0'+num+'   /   04',558,812,10,navy,true,80,true);
+  t('abdulmuiz.my',270,812,9,blue,true);t('0'+num+'   /   06',558,812,10,navy,true,80,true);
   if(title)t(title,36,125,27,navy,true);
  }
  function head(y,label){b(36,y-12,4,15,'#dc9a0b');t(label,48,y,13,navy,true)}
@@ -74,7 +130,32 @@ export async function retirementReport(x,y,name,review){
  t(y.unpaid?'Hutang belum berbayar '+cash(y.unpaid)+'.':y.adequacy===null?'Tiada sasaran kos hidup dimasukkan.':'Baki ini meliputi '+Number(y.adequacy.toFixed(1))+'% daripada sasaran kos hidup.',36,721,12,muted);
  t('Semua nilai ialah anggaran berdasarkan andaian anda. Pulangan sebenar boleh berubah.',36,761,10,muted);
  pages.push(end());
- page(2,'ANALISIS','Pertumbuhan pelaburan');
+ page(2,'PAPARAN KALKULATOR');
+ const snapshot=await capturePlan();
+ const scale=Math.min(565/1360,694/snapshot.height);
+ c.drawImage(snapshot.canvas,0,0,2040,snapshot.height*1.5,(595-1360*scale)/2,84,1360*scale,snapshot.height*scale);
+ snapshot.canvas.width=1;
+ pages.push(end());
+ page(3,'PILIHAN',gap?'Cara mencapai sasaran':'Semakan pelan');
+ const steps=nextSteps(x,y);
+ t(steps.heading,36,161,16,gap?red:green,true);
+ t('Pada kadar andaian yang sama',36,192,12,muted,true);
+ steps.items.forEach((item,i)=>{
+   b(36,210+i*50,523,43,pale);
+   t(String(i+1),46,236+i*50,14,blue,true);
+   t(item,67,236+i*50,11,navy,false,480);
+ });
+ head(392,'Nilai pelaburan utama mengikut umur');
+ t('Biru menunjukkan baki modal dan emas menunjukkan keuntungan.',36,417,11,muted);
+ t('Garis merah menunjukkan sasaran selepas menolak dana lain ('+cash(steps.target)+').',36,435,11,muted);
+ steps.rows.forEach((row,i)=>{
+   const top=462+36*i,w=332/steps.max;
+   t('Umur '+row.age,36,top+11,10,muted,true);
+   b(96,top,332,13,pale);b(96,top,row.value*w,13,'#d6a536');b(96,top,Math.min(row.value,row.capital)*w,13,navy);
+   b(96+steps.target*w,top-2,1.5,17,red);t(cash(row.value),558,top+11,10,navy,true,119,true);
+ });
+ pages.push(end());
+ page(4,'ANALISIS','Pertumbuhan pelaburan');
  t('Pelaburan utama dari umur '+x.A+' hingga '+x.R+' tahun. Dana lain dan hutang dikira berasingan.',36,150,11,muted);
  const lines=[['capital','Modal asal','#975500'],['value','Nilai pelan asal',blue],['adjustedCapital','Modal disemak','#893980'],['adjustedValue','Nilai pelan disemak',green]];
  const max=Math.max(1,...y.rows.flatMap(row=>lines.map(([key])=>row[key])));
@@ -101,7 +182,7 @@ export async function retirementReport(x,y,name,review){
  [x.otherRate===null?'Dana lain pada umur '+x.R:'Dana lain hari ini / pulangan setahun',cash(x.O)+(x.otherRate===null?'':' / '+pct(x.otherRate))],
  ['Dana lain ketika bersara',cash(y.other)],['Anggaran hutang ketika bersara',cash(x.D)]]);
  pages.push(end());
- page(3,'STRATEGI','Pelan caruman anda');
+ page(5,'STRATEGI','Pelan caruman anda');
  t('Caruman setiap '+per+' selama '+years+' tahun. Tempoh sebelum bersara ialah '+y.n+' tahun.',36,150,11,muted);
  focus(175,!y.n?'KEKURANGAN SEGERA':'TAMBAHAN SETIAP '+per.toUpperCase(),cash(y.n?y.extraPer:y.gap),!y.n?'Tiada tempoh berbaki untuk membuat caruman berkala.':gap?'Tambahan kepada pelan asal untuk menutup jurang '+cash(y.gap)+'.':'Unjuran semasa sudah mencapai sasaran.',navy,white);
  head(313,'Pelan asal');
@@ -112,7 +193,7 @@ export async function retirementReport(x,y,name,review){
  t('Jumlah baharu sudah termasuk pelan asal. Amaun transaksi dibundarkan kepada sen terdekat.',36,734,10,muted);
  t('Unjuran menggunakan caruman akhir tempoh dan kadar pulangan tahunan yang anda masukkan.',36,752,10,muted);
  pages.push(end());
- page(4,'TINDAKAN','Langkah seterusnya');
+ page(6,'TINDAKAN','Langkah seterusnya');
  const tasks=[['Semak bajet bulanan','Bandingkan anggaran '+cash(y.monthly)+' pada bulan pertama persaraan dengan keperluan anda.'],
  [y.n?'Semak kemampuan mencarum':'Semak keperluan tunai',y.n?'Nilai sama ada '+cash(y.revisedPer)+' setiap '+per+' sesuai dengan aliran tunai anda.':'Semak hutang dan wang yang tersedia untuk perbelanjaan harian.'],
  ['Kemas kini setiap tahun','Gunakan nilai pasaran terkini dan baki tempoh caruman apabila menyemak pelan ini.']];
@@ -128,9 +209,15 @@ export async function retirementReport(x,y,name,review){
  t('Tempah sesi melalui WhatsApp',164,604,17,navy,true);
  t('Imbas kod QR atau tekan di sini untuk membuka perbualan.',164,629,11,navy);
  t('Laporan anda tidak dihantar secara automatik.',164,649,10,muted);
- t('UNTUK TUJUAN PENDIDIKAN',36,717,10,blue,true);
- t('Unjuran ini bukan nasihat kewangan atau jaminan prestasi. Nilai pelaburan boleh naik atau turun.',36,739,10,muted);
- t('Laporan mengandungi maklumat kewangan peribadi. Semak penerima sebelum berkongsi.',36,756,10,muted);
+ const notice=document.getElementById('rp-notice').textContent;
+ let line='',baseline=704;
+ c.font='10px Arial';
+ for(const word of notice.split(' ')){
+   if(c.measureText(line+word).width>516){t(line,36,baseline,10,muted);baseline+=14;line=''}
+   line+=word+' ';
+ }
+ t(line,36,baseline,10,muted);
+ t('Maklumat sulit. Semak penerima sebelum berkongsi laporan.',36,777,10,navy,true);
  pages.push(end('https://wa.me/601112118547'));
  return {pages,filename:'AbdulMuiz-Persaraan-'+date.split('/').reverse().join('-')+'.pdf'};
 }

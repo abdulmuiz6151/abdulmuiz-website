@@ -1,7 +1,7 @@
 import {calculate,money,factor} from './retirement-engine.js';
 
 import {bindReport} from './report.js';
-import {retirementReport} from './retirement-report.js';
+import {retirementReport,nextSteps} from './retirement-report.js';
 const el=id=>document.getElementById('rp-'+id);
 const data=JSON.parse(el('data').textContent);
 const form=el('form');
@@ -170,6 +170,11 @@ function compare(a,b){
   return [['Tanpa inflasi',a],['Dengan inflasi',b]].map(([label,v])=>
     '<div class="rp-bar">'+label+'<i><span style="width:'+100*(v/Math.max(a,b,1))+'%"></span></i><b>'+cents(v)+'</b></div>').join('');
 }
+function actionPanel(x,y){
+ const {heading,items,rows,target,max,short}=nextSteps(x,y);
+ const bars=rows.map(r=>'<div class="rp-stage"><span>Umur '+r.age+'</span><div><i style="width:'+100*Math.min(r.capital,r.value)/max+'%"></i><i style="width:'+100*Math.max(0,r.value-r.capital)/max+'%"></i><em style="left:'+100*target/max+'%"></em></div><b>'+rm(r.value)+'</b></div>').join('');
+ return panel(short?'Cara mencapai sasaran':'Semakan pelan','<strong>'+heading+'</strong><p>Pada kadar andaian yang sama</p><ul>'+items.map(v=>'<li>'+v+'</li>').join('')+'</ul>'+bars+'<small>Biru menunjukkan baki modal dan emas menunjukkan keuntungan. Garis merah ialah sasaran pelaburan utama selepas mengambil kira dana lain ('+cents(target)+').</small>','rp-steps');
+}
 function projection(rows){
   const lines=[['capital','Modal semasa','#955100'],['value','Unjuran semasa','#0754b5'],['adjustedCapital','Modal disemak','#8c3693'],['adjustedValue','Unjuran disemak','#087143']];
   const max=Math.max(1,...rows.flatMap(row=>lines.map(([key])=>row[key])));
@@ -267,7 +272,7 @@ function render(x,y){
   const options=[['Konservatif',x.r-.02],['Asas',x.r],['Lebih tinggi',x.r+.02]].map(([name,r])=>{
     try{return pair(name+' · '+rate(r),cents(calculate({...x,r}).gross))}catch{return pair(name,'Di luar julat sah')}
   }).join('');
-  el('results').innerHTML=panel('Hasil Analisis Persaraan Anda',summary)+panel('Unjuran Pelaburan Tahunan',projection(y.rows))+
+  el('results').innerHTML=panel('Hasil Analisis Persaraan Anda',summary)+actionPanel(x,y)+panel('Unjuran Pelaburan Tahunan',projection(y.rows))+
     panel('Senario Pulangan',paragraph('Dana kasar bagi pelan semasa jika pulangan sebelum bersara berubah ±2 mata peratusan. Andaian lain kekal. Pulangan lebih tinggi tidak dijamin dan boleh melibatkan risiko lebih tinggi.')+options,'rp-scenarios');
   el('lower').innerHTML=panel('Analisis &amp; Rumusan Peribadi',story)+benchmarks(x,y)+panel('Strategi Pelaburan',strategy)+
     panel('Unjuran Kecukupan Dana','<div class="rp-two">'+ring(y.adequacy,'Pelan semasa')+ring(y.adjusted,y.n?'Pelan disemak':'Tiada tempoh','#087340')+'</div>'+pair('Unjuran dana kasar disemak',cents(y.revisedGross)))+

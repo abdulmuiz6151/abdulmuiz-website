@@ -217,3 +217,12 @@
  #rp-paper img{display:block;width:209.9mm;height:296.8mm;break-after:page}
  #rp-paper img:last-child{break-after:auto}
 }
+.rp-steps ul{padding-left:20px}
+.rp-steps li{margin:7px 0}
+.rp-stage{display:grid;grid-template-columns:64px minmax(0,1fr) 115px;align-items:center;gap:6px;margin:9px 0;font-size:13px}
+.rp-stage>div{display:flex;position:relative;height:13px;background:#dce5ef;border-radius:4px}
+.rp-stage i{background:#092956}
+.rp-stage i+i{background:#dda924}
+.rp-stage em{position:absolute;top:-2px;height:17px;border-left:2px solid #c52b21}
+.rp-stage b{text-align:right;min-width:105px}
+#rp-notice{display:block;padding:14px;border-left:4px solid #dfa628;background:#eff4fb;color:#344967;margin-bottom:10px}
