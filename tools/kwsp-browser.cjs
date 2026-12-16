@@ -100,6 +100,12 @@ const {chromium}=require('playwright'),fs=require('node:fs'),assert=require('nod
   await field('frequency').selectOption('2');assert.match(await q('#kw-plan').innerText(),/110,000/);
   await field('returnRate').fill('-8');assert.match(await q('#kw-results').innerText(),/lebih rendah/);
   await q('#kw-form [type=reset]').click();
+  await field('age').fill('18');await field('retire').fill('75');
+  assert.equal(await q('#kw-results .kw-smalltable tbody tr').count(),228);
+  await q('#kw-form [type=reset]').click();
+  await p.waitForFunction(()=>document.getElementById('kw-horizon').textContent==='20 tahun');
+  assert.equal(await q('#kw-results .kw-smalltable tbody tr').count(),80);
+  assert.equal(await field('age').inputValue(),'40');
   await q('#kw-form [type=submit]').click();assert.match(await q('#kw-plan').innerText(),/115,000/);
   assert.deepEqual(errors,[]);assert.deepEqual(audit.filter(x=>x.issues.length),[]);
   console.log('PASS navigation, schedules, charts, tooltip, PDF, mock print/share/Tally, reset, invalid and negative inputs');

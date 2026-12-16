@@ -121,7 +121,12 @@ function update(){
 }
 form.addEventListener('submit',e=>{e.preventDefault();update();(current?root:$('error')).focus()});
 form.addEventListener('input',e=>{if(e.target===$('raise-slider'))form.elements.raise.value=e.target.value;update()});
-form.addEventListener('reset',()=>queueMicrotask(update));
+// Run only after the browser restores the native input defaults.
+form.addEventListener('reset',()=>{
+ resetReport();
+ $('generate').disabled=true;
+ setTimeout(update,0);
+});
 const tip=document.createElement('div');tip.id='kw-tip';tip.setAttribute('role','tooltip');tip.hidden=true;document.body.append(tip);
 let anchor;
 function showTip(b){if(anchor!==b)hideTip();anchor=b;tip.textContent=b.dataset.help;tip.hidden=false;b.setAttribute('aria-describedby',tip.id);const rect=b.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(rect.left,innerWidth-tip.offsetWidth-8))+'px';tip.style.top=Math.max(8,Math.min(rect.bottom+8,innerHeight-tip.offsetHeight-8))+'px'}
