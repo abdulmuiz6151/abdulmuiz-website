@@ -334,7 +334,7 @@ el('adopt').onclick=()=>{
 form.onsubmit=e=>{e.preventDefault();start();track('calculator_calculate');update(true)};
 form.onreset=()=>setTimeout(()=>{el('person').value='';started=false;selectedYears=null;update()},0);
 document.querySelector('.rp-links').onclick=e=>{if(e.target.closest('a'))track('calculator_cross_navigation')};
-document.querySelector('.rp-reports').ontoggle=e=>{if(e.target.open)track('report_request')};
+el('generate').addEventListener('click',()=>track('report_request'));
 function enter(){if(location.hash==='#persaraan'){track('calculator_view');update()}}
 window.addEventListener('hashchange',enter);
 enter();
