@@ -65,8 +65,18 @@ const {chromium}=require('playwright'), assert=require('node:assert/strict'), fs
      if(theme==='light'&&(width===1440||width===390)){
       await p.click('#iv-generate');await p.waitForSelector('#iv-pages img');
       await p.locator('#investment .rp-reports').screenshot({path:path+'-report.png'});
-      const bytes=Buffer.from(await p.evaluate(async()=>Array.from(new Uint8Array(await (await fetch(document.querySelector('#iv-save').href)).arrayBuffer()))));
+      const bytes=Buffer.from(await p.evaluate(async()=>{
+        const blob=await (await fetch(document.getElementById('iv-save').href)).blob();
+        const reader=new FileReader();
+        return new Promise((resolve,reject)=>{
+          reader.onload=()=>resolve(reader.result.split(',')[1]);
+          reader.onerror=()=>reject(reader.error);
+          reader.readAsDataURL(blob);
+        });
+      }),'base64');
       const raw=bytes.toString('latin1'),pages=await p.locator('#iv-pages img').count();
+      const summary=raw.indexOf('Ringkasan pelaburan');
+      assert.ok(summary>0 && (raw.slice(0,summary).match(/Paparan kalkulator/g)||[]).length>=2);
       assert.ok(raw.startsWith('%PDF')&&raw.includes('/Count '+pages+' ')&&pages>=4&&raw.includes('wa.me/601112118547')&&raw.includes('Penafian'));
       fs.writeFileSync(path+'.pdf',bytes);
       console.log(id,width,pages,bytes.length);

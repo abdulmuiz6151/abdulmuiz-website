@@ -91,7 +91,8 @@ export function bindReport(el,build){
     const id=version,paper=el('pages').cloneNode(true);paper.id='rp-paper';
     document.body.append(paper);
     try{
-      await Promise.all([...paper.children].map(i=>i.decode()));
+      // Decode long reports in sequence to avoid exhausting the browser image cache.
+      for(const image of paper.children)await image.decode();
       if(id!==version){paper.remove();return}
       document.body.classList.add('rp-printing');
       window.addEventListener('afterprint',()=>{paper.remove();document.body.classList.remove('rp-printing')},{once:true});

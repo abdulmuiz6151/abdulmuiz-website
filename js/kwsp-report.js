@@ -1,6 +1,8 @@
+import {snapshots,drawSnapshot} from './report-snapshots.js';
 import {sheet} from './report.js';
 const navy='#05254a',gold='#ffc540',ink='#173752',pale='#edf5ff';
 export async function report(m,name,notice){
+  const captures=snapshots(true);
   const date=new Date().toISOString().slice(0,10);
   const logo=new Image();logo.src='/assets/v2/am.webp';await logo.decode();
   const pages=[];
@@ -33,6 +35,10 @@ export async function report(m,name,notice){
       if(y>765)start('Sambungan analisis');
       page.text(v,35,y+10,11,ink,bold,521);y+=16;
     }
+  }
+  for(const capture of captures){
+    start('Paparan kalkulator / '+capture.title);
+    await drawSnapshot(capture,page);
   }
   start('Ringkasan pelaburan');
   for(const [a,b,c,d] of m.metrics){

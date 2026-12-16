@@ -63,10 +63,20 @@ const {chromium}=require('playwright'),fs=require('node:fs'),assert=require('nod
     await q('#kw-person').fill('Contoh');
     await q('#kw-generate').click();
     await q('#kw-pages img').first().waitFor();
-    await p.evaluate(()=>Promise.all([...document.querySelectorAll('#kw-pages img')].map(i=>i.decode())));
+    await p.evaluate(async()=>{for(const image of document.querySelectorAll('#kw-pages img'))await image.decode()});
     await q('#kwsp-planner .rp-reports').screenshot({path:'review/kwsp-report-'+width+'.png'});
-    const bytes=Buffer.from(await p.evaluate(async()=>Array.from(new Uint8Array(await (await fetch(document.getElementById('kw-save').href)).arrayBuffer()))));
+    const bytes=Buffer.from(await p.evaluate(async()=>{
+      const blob=await (await fetch(document.getElementById('kw-save').href)).blob();
+      const reader=new FileReader();
+      return new Promise((resolve,reject)=>{
+        reader.onload=()=>resolve(reader.result.split(',')[1]);
+        reader.onerror=()=>reject(reader.error);
+        reader.readAsDataURL(blob);
+      });
+    }),'base64');
     const raw=bytes.toString('latin1'),pages=await q('#kw-pages img').count();
+    const summary=raw.indexOf('Ringkasan pelaburan');
+    assert.ok(summary>0 && (raw.slice(0,summary).match(/Paparan kalkulator/g)||[]).length>=2);
     assert.ok(raw.startsWith('%PDF')&&raw.includes('/Count '+pages+' ')&&pages>=4);
     for(const s of ['wa.me/601112118547','Penafian','CAL-03','508,484','1,279,481','1,602,772','1,787,965','342.2%'])assert.ok(raw.includes(s),s);
     fs.writeFileSync('review/kwsp-'+width+'.pdf',bytes);
