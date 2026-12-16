@@ -4,7 +4,7 @@ let save;
 const host=dialog.querySelector('#am-host');
 const retry=dialog.querySelector('#am-retry');
 const done=dialog.querySelector('#am-done');
-const request=dialog.querySelector('#am-request');
+const request=dialog.querySelector('#am-lead-request');
 const title=dialog.querySelector('#am-title');
 const delay=dialog.querySelector('#am-delay');
 const origin='https://tally.so',formId='Eq1KYX';
@@ -16,9 +16,9 @@ function clearForm(){
   frame=null;
   retry.removeAttribute('href');
 }
-for(const button of document.querySelectorAll('#rp-save,#iv-save'))button.addEventListener('click',event=>{
+for(const button of document.querySelectorAll('#rp-save,#iv-save,#kw-save'))button.addEventListener('click',event=>{
   save=button;
-  const subject=save.id==='iv-save'?'pelaburan':'persaraan';
+  const subject=save.id==='kw-save'?'KWSP':save.id==='iv-save'?'pelaburan':'persaraan';
   dialog.querySelector('.am-tag').textContent='LAPORAN '+subject.toUpperCase()+' · PERCUMA';
   if(!save.hasAttribute('href')||completed===save.href)return;
   event.preventDefault();
@@ -45,7 +45,7 @@ window.addEventListener('message',event=>{
     clearTimeout(timer);delay.hidden=true;
     if(height>250&&height<3000)frame.style.height=Math.ceil(height)+'px';
   }
-  if((save.id==='iv-save'&&data.payload?.formId!==formId)||data.event!=='Tally.FormSubmitted'||report!==save.href||completed===report)return;
+  if(((save.id==='iv-save'||save.id==='kw-save')&&data.payload?.formId!==formId)||data.event!=='Tally.FormSubmitted'||report!==save.href||completed===report)return;
   completed=report;
   clearForm();
   retry.href=report;
@@ -58,4 +58,4 @@ window.addEventListener('message',event=>{
 });
 dialog.querySelector('.am-exit').onclick=()=>dialog.close();
 dialog.addEventListener('close',clearForm);
-for(const button of document.querySelectorAll("#rp-save,#iv-save"))new MutationObserver(()=>{if(dialog.open&&report!==save.href)dialog.close()}).observe(button,{attributes:true,attributeFilter:['href']});
+for(const button of document.querySelectorAll("#rp-save,#iv-save,#kw-save"))new MutationObserver(()=>{if(dialog.open&&report!==save.href)dialog.close()}).observe(button,{attributes:true,attributeFilter:['href']});

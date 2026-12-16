@@ -117,7 +117,7 @@ const {chromium}=require('playwright'), assert=require('node:assert/strict'), fs
   assert.equal(await p.evaluate(()=>window.shared),'application/pdf');
   await p.goto(url+'#persaraan');await p.click('#rp-transfer');await p.waitForSelector('#iv-view0 .iv-take');
   assert.match(await p.innerText('#iv-view0 .iv-take'),/CAL-01/);
-  await p.goto(url+'#kwsp');await p.waitForSelector('#k_out');assert.match(await p.innerText('#k_out'),/RM/);
+  await p.goto(url+'#kwsp');await p.waitForSelector('#kw-elig');assert.match(await p.innerText('#kw-elig'),/RM/);
   await p.goto(url);await p.waitForSelector('[data-select=pelaburan]');await p.goto(base);await p.waitForSelector('header');
   assert.deepEqual(errors,[]);console.log('PASS routes, forms, print, mock Tally, PDF, tabs');
  }finally{console.log(errors);await b.close()}

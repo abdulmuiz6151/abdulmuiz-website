@@ -1,0 +1,33 @@
+<link rel="stylesheet" href="/css/kwsp.css">
+<section id="kwsp-planner" hidden tabindex="-1" aria-label="Kalkulator Pelaburan KWSP">
+  <div class="rp-hero">
+    <img src="/assets/photos/muiz-hero-cutout.webp" alt="Abdul Muiz" class="rp-owner" width="719" height="1090">
+    <img src="/assets/v2/kl.webp" alt="" class="rp-sunset">
+    <svg class="kw-trend" viewBox="0 0 400 180" aria-hidden="true">
+      <path d="M10 164 Q115 160 202 118 T372 20 M347 22 L372 20 366 46" fill="none" stroke="#ffdb63" stroke-linecap="round" stroke-width="5"/>
+    </svg>
+    <div class="rp-message"><h1><span>Kalkulator</span> Pelaburan KWSP</h1><div>Optimumkan Potensi Simpanan Persaraan Anda</div></div>
+    <div class="rp-icons">{% assign highlights = 'Semak Kelayakan|Potensi Pelaburan|Investment Roadmap|Strategi Jangka Panjang' | split: '|' %}{% assign shapes = 'date,grow,chart,bank' | split: ',' %}{% for item in highlights %}{% assign icon = shapes[forloop.index0] %}<span>{% include cal-symbol.html name=icon %}{{ item }}</span>{% endfor %}</div>
+  </div>
+  <div class="rp-wrap">
+    <header class="rp-info"><h2>Simulasikan caruman KWSP, kelayakan pelaburan berkala dan pertumbuhan dana sehingga persaraan.</h2></header>
+    <form id="kw-form" autocomplete="off" novalidate>
+      <div id="kw-inputs"></div>
+      <div class="kw-buttons"><button type="submit" class="kw-gold">Kira &amp; Analisis</button><button type="reset">Reset</button></div>
+      <p id="kw-error" tabindex="-1" role="alert"></p>
+    </form>
+    <div id="kw-results" tabindex="-1"></div>
+    <details class="rp-box rp-reports" open>
+      <summary>Laporan pelaburan KWSP · PDF lengkap</summary>
+      <div class="rp-content">
+        <p>Ringkasan, graf, strategi pelaburan dan langkah seterusnya. Laporan dijana pada peranti anda.</p>
+        <label>Nama pada laporan (pilihan)<input id="kw-person" type="text" maxlength="56" placeholder="Nama anda"></label>
+        <button type="button" id="kw-generate" class="kw-gold">Jana laporan PDF</button>
+        <div id="kw-feedback" role="status"></div>
+        <div id="kw-ready" hidden><div id="kw-pages"></div><div class="rp-actions"><a id="kw-save">Muat turun PDF</a><button type="button" id="kw-print">Cetak</button><button type="button" id="kw-share">Kongsi PDF</button></div><small id="kw-guide"></small></div>
+      </div>
+    </details>
+    <p class="rp-disclaimer" id="kw-notice">Penafian: Kalkulator ini untuk tujuan pendidikan sahaja. Hasil ialah pengiraan matematik berdasarkan andaian yang anda masukkan, bukan jaminan pulangan, unjuran mana-mana produk atau nasihat kewangan. Pelaburan boleh naik dan turun, dan prestasi lalu tidak menjamin prestasi masa hadapan. Syarat kelayakan KWSP tertakluk kepada peraturan KWSP yang berkuat kuasa. Jadual 1 Januari 2027 digunakan sebagai andaian tetap dan kelayakan masa hadapan mungkin lebih rendah atau lebih tinggi. Sahkan kelayakan sebenar di i-Akaun.</p><p class="rp-disclaimer"><a href="https://www.kwsp.gov.my/ms/ahli/simpanan/i-invest">Syarat i-Invest</a> · <a href="https://www.kwsp.gov.my/ms/ahli/simpanan/caruman-wajib">Caruman wajib KWSP</a></p><p class="rp-disclaimer"><a href="/kalkulator/">Kembali ke semua kalkulator</a></p>
+  </div>
+</section>
+<script type="module" src="/js/kwsp.js"></script>
