@@ -95,7 +95,7 @@ export async function retirementReport(x,y,name,review){
   ({c,text:t,box:b,finish:end}=sheet());
   b(0,0,595,70,navy);b(0,70,595,3,gold);
   c.drawImage(logo,34,13,54,43);
-  t("ABDUL MU'IZ",99,34,17,white,true);t('YOUR FINANCIAL KNOWLEDGE HUB',99,48,8,gold,true);
+  t('abdulmuiz.my',99,34,17,white,true);t('YOUR FINANCIAL KNOWLEDGE HUB',99,48,8,gold,true);
   t('CAL-01    /    '+label,558,39,10,white,true,260,true);
   b(36,790,523,1,'#bdcedd');t('SULIT     /     '+date,36,812,9,muted,true);
   t('abdulmuiz.my',270,812,9,blue,true);t('0'+num+'   /   06',558,812,10,navy,true,80,true);
@@ -219,5 +219,5 @@ export async function retirementReport(x,y,name,review){
  t(line,36,baseline,10,muted);
  t('Maklumat sulit. Semak penerima sebelum berkongsi laporan.',36,777,10,navy,true);
  pages.push(end('https://wa.me/601112118547'));
- return {pages,filename:'AbdulMuiz-Persaraan-'+date.split('/').reverse().join('-')+'.pdf'};
+ return {pages,filename:'abdulmuiz.my-Persaraan-'+date.split('/').reverse().join('-')+'.pdf'};
 }
