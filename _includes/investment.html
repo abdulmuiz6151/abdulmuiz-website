@@ -1,0 +1,39 @@
+<link rel="stylesheet" href="/css/investment.css">
+<section id="investment" hidden tabindex="-1" aria-label="Kalkulator Pertumbuhan dan Strategi Pelaburan">
+  <div class="rp-hero">
+    <img src="/assets/photos/muiz-hero-cutout.webp" alt="Abdul Muiz" class="rp-owner" width="719" height="1090">
+    <img src="/assets/cal00/growth.webp" alt="Pertumbuhan nilai pelaburan" class="rp-sunset">
+    <div class="rp-message">
+      <h1>Kalkulator Pertumbuhan &amp; Strategi Pelaburan</h1>
+      <div lang="en">Invest Today. <em>Grow with Confidence.</em></div>
+    </div>
+    <div class="rp-icons">
+      {% assign highlights = 'Pertumbuhan Modal|Pelaburan Berkala|Perbandingan Strategi|Analisis Pulangan' | split: '|' %}
+      {% assign shapes = 'grow,date,bank,chart' | split: ',' %}
+      {% for item in highlights %}{% assign icon = shapes[forloop.index0] %}<span>{% include cal-symbol.html name=icon %}{{ item }}</span>{% endfor %}
+    </div>
+  </div>
+  <div class="rp-wrap">
+
+<header class="rp-info"><h2>Bagaimana Pelaburan Anda Boleh Berkembang?</h2>
+<p>Terokai kesan tempoh, pelaburan berkala dan caj terhadap nilai wang anda. Ubah andaian untuk melihat perbezaannya.</p></header>
+<div id="iv-tabs" role="tablist" aria-label="Simulator pelaburan"></div>
+<div id="iv-panels"></div>
+    <details class="rp-box rp-reports" open>
+      <summary>Laporan pelaburan · PDF lengkap</summary>
+      <div class="rp-content">
+        <p>Ringkasan, graf, strategi pelaburan dan langkah seterusnya. Laporan dijana pada peranti anda.</p>
+        <label>Nama pada laporan (pilihan)<input id="iv-person" type="text" autocomplete="off" maxlength="56" placeholder="Nama anda"></label>
+        <button type="button" id="iv-generate">Jana laporan PDF</button>
+        <div id="iv-feedback" role="status"></div>
+        <div id="iv-ready" hidden>
+          <div id="iv-pages"></div>
+          <div class="rp-actions"><a id="iv-save">Muat turun PDF</a><button type="button" id="iv-print">Cetak</button><button type="button" id="iv-share">Kongsi PDF</button></div>
+          <small id="iv-guide"></small>
+        </div>
+      </div>
+    </details>
+    <p class="rp-disclaimer"><span id="iv-notice">Penafian: Kalkulator ini untuk tujuan pendidikan sahaja. Hasil ialah pengiraan matematik berdasarkan andaian yang anda masukkan, bukan jaminan pulangan, unjuran mana-mana produk atau nasihat kewangan. Pelaburan boleh naik dan turun, dan prestasi lalu tidak menjamin prestasi masa hadapan. Syarat kelayakan KWSP tertakluk kepada peraturan KWSP yang berkuat kuasa.</span> <a href="/kalkulator/">Kembali ke semua kalkulator</a></p>
+  </div>
+</section>
+<script type="module" src="/js/investment.js"></script>
