@@ -71,6 +71,9 @@ titles.forEach((title,i)=>{
   for(const b of f.querySelectorAll('.iv-tip')){
     const toggle=open=>{b.nextElementSibling.hidden=!open;b.setAttribute('aria-expanded',String(open))};
     b.onclick=()=>toggle(b.nextElementSibling.hidden);
+    b.setAttribute('aria-label','Maklumat '+b.parentElement.querySelector('label span').textContent);
+    b.nextElementSibling.id='iv-info-'+i+'-'+b.parentElement.querySelector('input').name;
+    b.setAttribute('aria-controls',b.nextElementSibling.id);
     b.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
     b.onblur=()=>toggle(false);
   }
@@ -170,7 +173,7 @@ function render(m,root){
     m.ratio==null?'<p>Tiada keuntungan positif untuk dipecahkan. Semak nilai akhir berbanding modal.</p>':
     '<div class="iv-allocation"><div style="--portion:'+100*m.ratio+'%"><b>'+fmt(100*m.ratio,1)+'%</b></div>Modal '+fmt(100*m.ratio,1)+'% · Untung '+fmt(100*(1-m.ratio),1)+'%</div>';
   root.innerHTML=card('Hasil '+(current?'Perbandingan':'Simulasi & Analisis'),'<div class="iv-grid">'+metrics+'</div>')+
-    '<div class="iv-graphs">'+card(m.every?'Perubahan Harga Unit':'Unjuran Pelaburan Tahunan','<div class="iv-plot"></div>'+(m.every?'Titik biru menunjukkan belian DCA.':legend))+card(bars?'Nilai Akhir Pelaburan':'Pecahan Nilai Akhir',visual)+'</div>'+
+    '<div class="iv-graphs">'+card(m.every?'Perubahan Harga Unit':'Unjuran Pelaburan Tahunan','<div class="iv-plot" tabindex="0" role="region" aria-label="Graf interaktif, tatal untuk melihat keseluruhan tempoh"></div>'+(m.every?'Titik biru menunjukkan belian DCA.':legend))+card(bars?'Nilai Akhir Pelaburan':'Pecahan Nilai Akhir',visual)+'</div>'+
     '<div class="iv-grid">'+card('Analisis & Rumusan Peribadi',m.notes.map(n=>'<p>'+n+'</p>').join(''))+
     m.tables.map(([title,rows])=>card(title,rows.length>15?'<details><summary>Lihat jadual penuh</summary>'+table(rows)+'</details>':table(rows))).join('')+'</div>'+
     '<div class="iv-take"><strong>Rumusan Utama</strong> '+m.take+'</div>';

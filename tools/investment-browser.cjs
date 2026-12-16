@@ -18,6 +18,11 @@ const {chromium}=require('playwright'), assert=require('node:assert/strict'), fs
    return r.fulfill({status:200,body:''});
  });
  try{
+  await p.addInitScript(()=>{
+    const revoke=URL.revokeObjectURL.bind(URL);
+    window.revoked=[];
+    URL.revokeObjectURL=u=>{window.revoked.push(u);revoke(u)};
+  });
   await p.goto(url+'#pelaburan');
   await p.waitForSelector('#iv-tab0');
   const modules=['compound','dca','comparison'];
@@ -69,7 +74,7 @@ const {chromium}=require('playwright'), assert=require('node:assert/strict'), fs
   await p.click('#iv-generate');await p.waitForSelector('#iv-ready');
   const old=await p.getAttribute('#iv-save','href');
   await p.click('#iv-tab1');assert.equal(await p.getAttribute('#iv-save','href'),null);
-  assert.ok(old.startsWith('blob:'));
+  assert.ok(old.startsWith('blob:')&&await p.evaluate(u=>window.revoked.includes(u),old));
   await p.fill('[name=S]','0');assert.equal(await p.isDisabled('#iv-generate'),true);
   await p.click('#iv-view1 [type=reset]');await p.click('#iv-tab0');
   const P='#iv-view0 [name=P]';
@@ -80,6 +85,12 @@ const {chromium}=require('playwright'), assert=require('node:assert/strict'), fs
   assert.equal(await p.isDisabled('#iv-generate'),true);
   await p.selectOption('[name=count]','2');assert.equal(await p.isDisabled('#iv-generate'),false);
   await p.click('#iv-view2 [type=reset]');await p.click('#iv-tab0');assert.equal(await p.inputValue(P),'1000');
+  await p.evaluate(()=>{
+   Object.defineProperty(navigator,'canShare',{value:()=>true});
+   Object.defineProperty(navigator,'share',{value:async ({files})=>{window.shared=files[0].type}});
+  });
+  await p.click('#iv-generate');await p.click('#iv-share');
+  assert.equal(await p.evaluate(()=>window.shared),'application/pdf');
   await p.goto(url+'#persaraan');await p.click('#rp-transfer');await p.waitForSelector('#iv-view0 .iv-take');
   assert.match(await p.innerText('#iv-view0 .iv-take'),/CAL-01/);
   await p.goto(url+'#kwsp');await p.waitForSelector('#k_out');assert.match(await p.innerText('#k_out'),/RM/);
