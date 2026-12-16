@@ -45,3 +45,22 @@ test('versioned, explicit handoff excludes double counting',()=>{
  handoff(x,calculate(x),{setItem:(k,s)=>{assert.equal(k,'am.retirement.v1');data=JSON.parse(s)}});
  close(data.investmentOnlyTarget+data.otherAtRetirement,data.totalIncludingDebt);close(data.livingTarget+data.debt,data.totalIncludingDebt);
 });
+test('limited contributions compound after payments stop',()=>{
+ for(const k of [1,2,4,12])for(const years of [1,3,5,20])for(const r of [0,.08,-.02]){
+  const y=calc({k,years,r});
+  let balance=ref.P;
+  for(let t=1;t<=20*k;t++){
+   balance=balance*(1+r)**(1/k)+(t<=years*k?ref.C/k:0);
+   if(t%k===0){
+    close(y.rows[t/k].value,balance);
+    close(y.rows[t/k].capital,ref.P+ref.C*Math.min(years,t/k));
+   }
+  }
+  close(y.gross,balance);
+  close(y.revisedGross,y.target);
+  close(y.rows.at(-1).adjustedValue,y.target);
+ }
+ for(const years of [0,1.5,21])assert.throws(()=>calc({years}));
+ assert.equal(calc({A:18}).years,40);
+ assert.equal(calc({A:60}).years,0);
+});

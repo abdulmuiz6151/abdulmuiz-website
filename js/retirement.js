@@ -101,8 +101,27 @@ for(const [group,key,label,value] of fields){
   el(group).insertAdjacentHTML('beforeend','<div class="rp-field"><span>'+name+help(label,definitions[key])+'</span>'+input+'</div>'+slider);
 }
 el('rates').insertAdjacentHTML('beforeend','<p class="rp-note">Pasaran tidak berubah secara automatik apabila anda bersara. Kedua-dua kadar boleh sama. Gunakan kadar berbeza jika anda menjangka campuran pelaburan berubah selepas bersara.</p>');
+el('capital').insertAdjacentHTML('beforeend',
+  '<div class="rp-pair"><span><label for="rp-years">Tempoh pelaburan berkala</label>'+
+  help('tempoh pelaburan berkala','Pilih berapa tahun anda mahu mencarum bermula sekarang. Hadnya 40 tahun atau sehingga bersara, mana yang lebih awal. Pelan asal dan pelan disemak menggunakan tempoh yang sama.')+
+  '</span><b id="rp-duration"></b></div><input id="rp-years" type="range" min="1" max="40" step="1" value="20"><p class="rp-note" id="rp-schedule"></p>');
+let selectedYears=null;
+function syncYears(){
+  const n=el('R').valueAsNumber-el('A').valueAsNumber;
+  if(!Number.isInteger(n)||n<0)return;
+  const max=Math.min(40,n), years=Math.min(selectedYears??max,max);
+  const slider=el('years');
+  slider.disabled=!n;
+  slider.min=n?1:0;
+  slider.max=max;
+  slider.value=years;
+  el('duration').textContent=years+' tahun';
+  slider.setAttribute('aria-valuetext',years+' tahun');
+  el('schedule').textContent='';
+}
 const benchmark=()=>data.cities[el('city').value]?.[el('house').value]??null;
 function sync(){
+  syncYears();
   const review=el('mode').selectedIndex===1;
   el('name-P').textContent=review?'Nilai Pasaran Pelaburan Semasa (RM)':'Jumlah Pelaburan Permulaan (RM)';
   el('slide-P').setAttribute('aria-label',el('name-P').textContent+' (peluncur)');
@@ -113,7 +132,7 @@ function sync(){
   try{el('total').value=cents(['home','car','otherDebt'].reduce((s,key)=>s+money(el(key).value,true),0))}catch{el('total').value='—'}
 }
 function read(){
-  const x={k:Number(el('k').value)};
+  const x={years:Number(el('years').value),k:Number(el('k').value)};
   for(const [group,key] of fields){
     const input=el(key);
     try{
@@ -164,6 +183,10 @@ function benchmarks(x,y){
 }
 const rate=x=>Number((x*100).toPrecision(6))+'%';
 function render(x,y){
+  el('schedule').textContent=y.n?
+    cents(x.C)+' × '+y.years+' tahun = '+cents(x.C*y.years)+' caruman, tanpa modal awal atau pulangan. '+
+    (y.years<y.n?'Caruman tamat pada umur '+(x.A+y.years)+'. Baki terus dilaburkan selama '+(y.n-y.years)+' tahun lagi tanpa caruman baharu.':'Caruman diteruskan sehingga bersara.') :
+    'Anda bersara sekarang. Tiada caruman baharu.';
   const frequency=el('k').selectedOptions[0].textContent.toLowerCase();
   const alloc=y.gross?y.net/y.gross*100:null;
   const livingNote='Dana untuk '+(12*y.m)+' pengeluaran bulanan dari umur '+x.R+' hingga '+x.L+'. Pengeluaran pertama '+cents(y.monthly)+' pada akhir bulan. Belanja berubah mengikut inflasi '+rate(x.i)+' setahun. Baki dana diandaikan memberi pulangan '+rate(x.q)+' setahun.';
@@ -190,20 +213,21 @@ function render(x,y){
     '<small>Tanpa inflasi menggunakan nilai hari ini. Kadar pulangan selepas bersara kekal sama. Bahagian carta dihadkan pada 100%, angka sebenar dipaparkan.</small>';
   const action=!y.n?(y.gap?'Tiada tempoh untuk caruman baharu. Kekurangan segera ialah '+cents(y.gap)+'. Semak perbelanjaan, dana lain atau masa persaraan.':'Tempoh caruman telah tamat. Tiada tambahan diperlukan.'):
     !y.gap?'Unjuran semasa mencapai sasaran. Tiada tambahan diperlukan.':
-    'Pada kadar andaian ini, tambahan '+cents(y.extra)+' setahun ('+cents(y.extraPer)+' setiap transaksi) menjadikan jumlah baharu '+cents(y.revised)+' setahun atau '+cents(y.revisedPer)+' secara '+frequency+'.';
+    'Untuk '+y.years+' tahun pertama, tambahan '+cents(y.extra)+' setahun ('+cents(y.extraPer)+' setiap transaksi) menjadikan jumlah baharu '+cents(y.revised)+' setahun atau '+cents(y.revisedPer)+' secara '+frequency+'.';
   const story=paragraph((y.n?'Anda mempunyai '+y.n+' tahun sebelum bersara.':'Anda bersara sekarang.')+' Dana terkumpul diunjurkan '+cents(y.gross)+'. Selepas bayaran hutang '+cents(y.paid)+', baki untuk '+y.m+' tahun ialah '+cents(y.net)+'.')+
     paragraph((y.unpaid?'Hutang belum berbayar '+cents(y.unpaid)+'. ':'')+(y.living?'Kecukupan dana ialah '+pct(y.adequacy)+'. ':'Tiada sasaran perbelanjaan. Peratus kecukupan tidak terpakai. ')+(y.gap?'Kekurangan keseluruhan '+cents(y.gap):'Lebihan '+cents(y.surplus))+'.')+
     paragraph('Inflasi '+rate(x.i)+' mengubah sasaran sebanyak '+cents(y.target-y.noInflation)+'. Keperluan bulanan menjadi '+cents(y.monthly)+'. Dana bersih boleh menampung '+cents(y.affordable)+' pada bulan pertama.');
   const every={12:'sebulan',4:'setiap suku tahun',2:'setiap 6 bulan',1:'setahun'}[x.k];
   const strategy=pair('Tempoh dan pulangan',y.n+' tahun · '+rate(x.r),'Tempoh dari umur sekarang hingga umur bersara dan anggaran pulangan tahunan sepanjang tempoh itu.')+
+    pair('Tempoh caruman',y.years+' tahun','Caruman pelan asal dan disemak berhenti pada umur '+(x.A+y.years)+'. Baki kekal dilaburkan sehingga umur '+x.R+'.')+
     pair('Modal permulaan',cents(x.P),'Wang yang sudah dilaburkan pada permulaan pelan. Untuk semakan tahunan, gunakan nilai pasaran semasa.')+
     (y.n?pair('Pelan anda setahun',cents(x.C),'Jumlah tahunan yang anda tetapkan dalam bahagian B. Angka ini kekal walaupun terdapat jurang dana.')+
       (x.k===1?'':pair('Pelan anda '+every,cents(y.per),cents(x.C)+' dibahagi '+x.k+' transaksi setahun.'))+
-      pair('Tambahan diperlukan setahun',cents(y.extra),y.gap?'Untuk menutup jurang '+cents(y.gap)+', kalkulator mengambil kira pertumbuhan setiap tambahan pada akhir tempoh selama '+y.n+' tahun. Setiap RM1 tambahan setahun diunjurkan menjadi RM'+factor(y.n,x.k,x.r).toFixed(4)+' ketika bersara.':'Tiada tambahan diperlukan kerana unjuran sudah mencukupi.')+
+      pair('Tambahan diperlukan setahun',cents(y.extra),y.gap?'Untuk menutup jurang '+cents(y.gap)+', kalkulator mengambil kira pertumbuhan setiap tambahan pada akhir tempoh selama '+y.years+' tahun pertama. Setiap RM1 tambahan setahun diunjurkan menjadi RM'+factor(y.n,x.k,x.r,y.years).toFixed(4)+' ketika bersara.':'Tiada tambahan diperlukan kerana unjuran sudah mencukupi.')+
       (x.k===1?'':pair('Tambahan '+every,cents(y.extraPer),'Tambahan tahunan '+cents(y.extra)+' dibahagi '+x.k+'. Jumlah ini ditambah kepada pelaburan setiap transaksi yang dirancang.'))+
       pair('Jumlah disemak setahun',cents(y.revised),'Pelan asal '+cents(x.C)+' + tambahan '+cents(y.extra)+'. Jumlah ini sudah merangkumi pelan asal.')+
       (x.k===1?'':pair('Jumlah disemak '+every,cents(y.revisedPer),cents(y.revised)+' dibahagi '+x.k+' transaksi. Gunakan angka ini sebagai jumlah setiap transaksi jika anda memilih pelan disemak.'))+
-      '<p class="rp-note">'+(y.gap?'Untuk menutup jurang '+cents(y.gap)+' dalam '+y.n+' tahun, anggaran pelaburan setahun ialah <b>'+cents(x.C)+' + '+cents(y.extra)+' = '+cents(y.revised)+'</b>.':'Pelan anda sudah mencapai sasaran. Tiada tambahan diperlukan.')+'</p>':
+      '<p class="rp-note">'+(y.gap?'Untuk menutup jurang '+cents(y.gap)+', anggaran pelaburan setahun untuk '+y.years+' tahun pertama ialah <b>'+cents(x.C)+' + '+cents(y.extra)+' = '+cents(y.revised)+'</b>.':'Pelan anda sudah mencapai sasaran. Tiada tambahan diperlukan.')+'</p>':
       paragraph('Tiada tempoh caruman berbaki.'));
   const options=[['Konservatif',x.r-.02],['Asas',x.r],['Lebih tinggi',x.r+.02]].map(([name,r])=>{
     try{return pair(name+' · '+rate(r),cents(calculate({...x,r}).gross))}catch{return pair(name,'Di luar julat sah')}
@@ -248,6 +272,7 @@ let started=false;
 form.addEventListener('input',e=>{
   start();
   const key=e.target.id.slice(3);
+  if(key==='years')selectedYears=Number(e.target.value);
   if(key.startsWith('slide-'))el(key.slice(6)).value=e.target.value;
   else if(el('slide-'+key)){
     try{el('slide-'+key).value=Math.min(5000000,money(e.target.value,true))}catch{}
@@ -260,7 +285,7 @@ el('adopt').onclick=()=>{
   el('E').dispatchEvent(new Event('input',{bubbles:true}));
 };
 form.onsubmit=e=>{e.preventDefault();start();track('calculator_calculate');update(true)};
-form.onreset=()=>setTimeout(()=>{started=false;update()},0);
+form.onreset=()=>setTimeout(()=>{started=false;selectedYears=null;update()},0);
 document.querySelector('.rp-links').onclick=e=>{if(e.target.closest('a'))track('calculator_cross_navigation')};
 document.querySelector('.rp-reports').ontoggle=e=>{if(e.target.open)track('report_request')};
 function enter(){if(location.hash==='#persaraan'){track('calculator_view');update()}}

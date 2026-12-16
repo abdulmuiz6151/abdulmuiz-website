@@ -14,9 +14,9 @@ export function money(raw,optional=false){
   ensure(BigInt(whole+part.padEnd(2,'0'))===BigInt(x.toFixed(2).replace('.','')),precision);
   return x;
 }
-export function factor(n,k,r){
+export function factor(n,k,r,years=n){
   const log=Math.log1p(r);
-  return log===0?n:Math.expm1(log*n)/(k*Math.expm1(log/k));
+  return log===0?years:Math.expm1(log*years)/(k*Math.expm1(log/k))*Math.exp(log*(n-years));
 }
 // PV of RM1 withdrawn at month end, then increased by monthly inflation.
 function months(m,i,q){
@@ -32,7 +32,9 @@ export function calculate(input){
   ensure([P,C,E,D,O].every(v=>Number.isFinite(v)&&v>=0&&safe(v)===v),'Semak amaun.');
   ensure([r,i,q].every(v=>Number.isFinite(v)&&v>-1),'Setiap kadar mesti melebihi −100%.');
   const n=R-A,m=L-R, growth=Math.exp(Math.log1p(r)*n),infl=Math.exp(Math.log1p(i)*n);
-  const f=factor(n,k,r), pv=months(m,i,q);
+  const years=input.years??Math.min(n,40);
+  ensure(Number.isInteger(years)&&years>=(n?1:0)&&years<=Math.min(n,40),'Semak tempoh caruman sebelum bersara.');
+  const f=factor(n,k,r,years), pv=months(m,i,q);
   ensure((n===0||f>0)&&growth>0&&infl>0&&Number.isFinite(infl),precision);
   const initial=safe(P*growth),topup=safe(C*f),investment=safe(initial+topup);
   const gross=safe(investment+O),paid=Math.min(D,gross),net=Math.max(0,gross-D),unpaid=D-paid;
@@ -50,10 +52,11 @@ export function calculate(input){
   const adequacy=ratio(net);
   for(const x of [adequacy,adjusted])ensure(x===null||Number.isFinite(x),precision);
   const rows=Array.from({length:n+1},(_,t)=>{
-    const value=annual=>safe(P*Math.exp(t*Math.log1p(r))+annual*factor(t,k,r));
-    return {age:A+t,capital:safe(P+C*t),value:value(C),adjustedCapital:safe(P+(revised??C)*t),adjustedValue:value(revised??C)};
+    const paidYears=Math.min(t,years);
+    const value=annual=>safe(P*Math.exp(t*Math.log1p(r))+annual*factor(t,k,r,paidYears));
+    return {age:A+t,capital:safe(P+C*paidYears),value:value(C),adjustedCapital:safe(P+(revised??C)*paidYears),adjustedValue:value(revised??C)};
   });
-  return {n,m,initial,topup,investment,gross,paid,net,unpaid,monthly,living,target,noInflation,affordable,gap,livingGap,
+  return {years,n,m,initial,topup,investment,gross,paid,net,unpaid,monthly,living,target,noInflation,affordable,gap,livingGap,
     surplus:Math.max(0,gross-target),adequacy,adjusted,extra,revised,revisedGross,
     per:C/k,extraPer:extra===null?null:extra/k,revisedPer:revised===null?null:revised/k,rows};
 }
@@ -61,7 +64,7 @@ export function calculate(input){
 export function handoff(x,out,storage){
   const {P,C,O,k,r,i,q,D}=x;
   const data={version:1,livingTarget:out.living,totalIncludingDebt:out.target,debt:D,initial:P,annual:C,
-    revisedAnnual:out.revised,frequency:k,years:out.n,returnRate:r,inflation:i,postRate:q,otherAtRetirement:O,
+    revisedAnnual:out.revised,frequency:k,years:out.n,contributionYears:out.years,returnRate:r,inflation:i,postRate:q,otherAtRetirement:O,
     investmentOnlyTarget:Math.max(0,out.target-O),basis:'totalIncludesDebt_otherDeductedOnce_useRevisedInsteadOfAnnual'};
   storage.setItem('am.retirement.v1',JSON.stringify(data));
 }
