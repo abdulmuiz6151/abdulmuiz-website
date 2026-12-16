@@ -165,3 +165,13 @@
  .rp-icons span:nth-child(3){border:0}
  .rp-hero:after{bottom:92px}
 }
+.rp-field{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #d4dfe9}
+.rp-field label{display:inline;padding:0;border:0}
+#retirement .rp-help{display:inline-grid;place-items:center;vertical-align:middle;margin-left:4px;padding:0;min-width:24px;min-height:24px;color:white;background:#10478d;border:1px solid #8fc5ff;border-radius:50%;font:italic bold 16px Georgia,serif;cursor:help}
+#retirement .rp-help[aria-expanded=true]{color:#001b3d;background:#ffdb60;border-color:#744800}
+#rp-tip{position:fixed;z-index:9999;width:min(325px,calc(100vw - 20px));padding:12px 15px;color:white;background:#031d40;border:1px solid #ffdc77;border-radius:12px;box-shadow:0 6px 24px #00133145;font:500 14px/1.5 Inter,system-ui;overflow-wrap:anywhere}
+#retirement .rp-note,.rp-math{padding:10px 12px;border-left:4px solid #e6aa18;background:#fff5d8;color:#10284b;border-radius:6px;font-size:14px;line-height:1.45}
+.rp-math summary{padding:2px 0}
+#rp-cta-note{display:block;font:600 14px/1.4 Inter,system-ui}
+#rp-cross>div{max-width:55%}
+@media(max-width:650px){#rp-cross>div{max-width:100%}#retirement .rp-help{min-width:28px;min-height:28px}}

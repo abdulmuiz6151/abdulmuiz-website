@@ -1,4 +1,4 @@
-import {calculate,money} from './retirement-engine.js';
+import {calculate,money,factor} from './retirement-engine.js';
 
 const el=id=>document.getElementById('rp-'+id);
 const data=JSON.parse(el('data').textContent);
@@ -7,13 +7,78 @@ const track=event=>window.gtag?.('event',event);
 const rm=(v,d=0)=>v===null?'—':(v<0?'−':'')+'RM'+Math.abs(v).toLocaleString('en-MY',{minimumFractionDigits:d,maximumFractionDigits:d});
 const cents=v=>rm(v,2);
 const pct=v=>v===null?'Tidak terpakai':v<100&&v>=99.95?'<100%':Number(v.toFixed(1))+'%';
-const pair=(title,value)=>'<div class="rp-pair"><span>'+title+'</span><b>'+value+'</b></div>';
+const root=document.getElementById('retirement');
+const tip=document.createElement('div');
+tip.id='rp-tip';
+tip.setAttribute('role','tooltip');
+tip.hidden=true;
+document.body.append(tip);
+let active,pinned=false,closeTimer;
+function dismiss(){
+  clearTimeout(closeTimer);
+  active?.setAttribute('aria-expanded','false');
+  active?.removeAttribute('aria-describedby');
+  active=null;
+  pinned=false;
+  tip.hidden=true;
+}
+function reveal(button,pin=false){
+  if(active!==button)dismiss();
+  clearTimeout(closeTimer);
+  closeTimer=null;
+  active=button;
+  pinned=pinned||pin;
+  tip.textContent=button.dataset.tip;
+  tip.hidden=false;
+  button.setAttribute('aria-describedby',tip.id);
+  button.setAttribute('aria-expanded','true');
+  const r=button.getBoundingClientRect();
+  const left=Math.max(10,Math.min(innerWidth-tip.offsetWidth-10,r.left+r.width/2-tip.offsetWidth/2));
+  const top=r.bottom+6+tip.offsetHeight<innerHeight-8?r.bottom+6:r.top-tip.offsetHeight-6;
+  tip.style.left=left+'px';
+  tip.style.top=Math.max(8,top)+'px';
+}
+function later(){if(!pinned)closeTimer=setTimeout(dismiss,180)}
+root.addEventListener('pointerover',e=>{
+  const btn=e.target.closest('.rp-help');
+  if(btn&&e.pointerType==='mouse'&&!pinned)reveal(btn);
+});
+root.addEventListener('pointerout',e=>{if(e.target===active)later()});
+root.addEventListener('focusin',e=>{if(e.target.matches('.rp-help'))reveal(e.target)});
+root.addEventListener('focusout',e=>{if(e.target===active)dismiss()});
+tip.onpointerenter=()=>clearTimeout(closeTimer);
+tip.onpointerleave=later;
+document.addEventListener('click',e=>{
+  const btn=e.target.closest('.rp-help');
+  if(btn&&!(active===btn&&pinned))reveal(btn,true);
+  else if(!tip.contains(e.target))dismiss();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')dismiss()});
+window.addEventListener('resize',dismiss);
+window.addEventListener('scroll',()=>{
+  if(!active)return;
+  const r=active.getBoundingClientRect();
+  if(!active.isConnected||r.bottom<0||r.top>innerHeight)dismiss();
+  else if(!closeTimer||pinned||active.matches(':hover,:focus'))reveal(active);
+});
+function help(title,description){
+  if(!description)return '';
+  const btn=document.createElement('button');
+  btn.type='button';
+  btn.className='rp-help';
+  btn.textContent='i';
+  btn.setAttribute('aria-label','Penerangan '+title);
+  btn.setAttribute('aria-expanded','false');
+  btn.dataset.tip=description;
+  return btn.outerHTML;
+}
+const pair=(title,value,note)=>'<div class="rp-pair"><span>'+title+help(title,note)+'</span><b>'+value+'</b></div>';
 const panel=(title,body,cls='')=>'<section class="rp-box '+cls+'"><h2>'+title+'</h2><div class="rp-content">'+body+'</div></section>';
 const paragraph=s=>'<p>'+s+'</p>';
 const fields=[
  ['ages','A','Umur Sekarang',40],['ages','R','Umur Bersara',60],['ages','L','Sasaran Umur Dana Persaraan Bertahan',80],
  ['exp','E','Sasaran Perbelanjaan Bulanan pada Nilai Wang Hari Ini',2500],
- ['capital','P','Jumlah Pelaburan Permulaan',60000],['capital','C','Sasaran Pelaburan Tambahan Tahunan',12000],
+ ['capital','P','Jumlah Pelaburan Permulaan',60000],['capital','C','Pelaburan berkala yang anda rancang setahun',12000],
  ['other','O','Anggaran Dana Persaraan Lain Ketika Bersara (pilihan)',0],
  ['debt','home','Anggaran Baki Pinjaman Perumahan Ketika Bersara',300000],
  ['debt','car','Anggaran Baki Pinjaman Kenderaan Ketika Bersara',0],
@@ -22,12 +87,20 @@ const fields=[
  ['rates','i','Anggaran Inflasi Tahunan',3],['rates','q','Anggaran Pulangan Dana Selepas Bersara',0]
 ];
 const cash=group=>!['ages','rates'].includes(group);
+const definitions={
+  r:'Semasa mengumpul dana, kadar ini digunakan pada modal dan pelaburan berkala sehingga umur bersara. Kadar yang lebih tinggi menaikkan unjuran, tetapi pulangan sebenar boleh berubah.',
+  i:'Kenaikan kos sara hidup setahun. Kalkulator melaraskan belanja hari ini hingga bulan pertama persaraan, kemudian melaraskannya setiap bulan sepanjang persaraan.',
+  q:'Anggaran pulangan tahunan atas baki dana yang masih dilaburkan semasa anda membuat pengeluaran bulanan. Pada 0%, dana tidak menjana pulangan dalam model ini, tetapi kos hidup masih boleh meningkat.',
+  C:'Masukkan jumlah yang anda sudah rancang untuk dilaburkan setiap tahun, tanpa modal permulaan. Kalkulator akan mengira secara berasingan sama ada anda perlu menambah jumlah ini.'
+};
 for(const [group,key,label,value] of fields){
   const isMoney=cash(group);
   const input='<input id="rp-'+key+'" inputmode="'+(group==='ages'?'numeric':'decimal')+'" value="'+value+'" '+(isMoney?'type="text"':'type="number" step="'+(group==='ages'?'1':'any')+'"')+'>';
   const slider=isMoney?'<input type="range" id="rp-slide-'+key+'" aria-label="'+label+' (peluncur)" min="0" max="5000000" step="1" value="'+value+'">':'';
-  el(group).insertAdjacentHTML('beforeend','<label><span id="rp-name-'+key+'">'+label+(isMoney?' (RM)':group==='rates'?' (%)':'')+'</span>'+input+'</label>'+slider);
+  const name='<label id="rp-name-'+key+'" for="rp-'+key+'">'+label+(isMoney?' (RM)':group==='rates'?' (%)':'')+'</label>';
+  el(group).insertAdjacentHTML('beforeend','<div class="rp-field"><span>'+name+help(label,definitions[key])+'</span>'+input+'</div>'+slider);
 }
+el('rates').insertAdjacentHTML('beforeend','<p class="rp-note">Pasaran tidak berubah secara automatik apabila anda bersara. Kedua-dua kadar boleh sama. Gunakan kadar berbeza jika anda menjangka campuran pelaburan berubah selepas bersara.</p>');
 const benchmark=()=>data.cities[el('city').value]?.[el('house').value]??null;
 function sync(){
   const review=el('mode').selectedIndex===1;
@@ -93,12 +166,26 @@ const rate=x=>Number((x*100).toPrecision(6))+'%';
 function render(x,y){
   const frequency=el('k').selectedOptions[0].textContent.toLowerCase();
   const alloc=y.gross?y.net/y.gross*100:null;
-  const net=ring(alloc,'Dana bersih')+pair('Dana Bersih Selepas Hutang',cents(y.net))+pair('Hutang dibayar',cents(y.paid)+' · '+pct(y.gross?y.paid/y.gross*100:null))+pair('Hutang belum berbayar',cents(y.unpaid));
-  const enough=ring(y.adequacy,'Tahap Kecukupan Dana')+pair('Dana untuk kehidupan',cents(y.net))+pair('Jurang dana kehidupan',cents(y.livingGap))+pair('Jurang Dana Persaraan',cents(y.gap));
-  const summary='<div class="rp-target">Sasaran Dana Persaraan Keseluruhan<strong>'+cents(y.target)+'</strong>Termasuk penyelesaian hutang</div>'+
-    pair('Sasaran Dana Kehidupan Persaraan',cents(y.living))+
-    '<div class="rp-two">'+pair('Unjuran Nilai Pelaburan',cents(y.investment))+pair('Dana Persaraan Lain',cents(x.O))+pair('Jumlah Dana Terkumpul',cents(y.gross))+pair('Penyelesaian Hutang',cents(x.D))+
-    '<div>'+net+'</div><div>'+enough+'</div></div><h3>Perbandingan sasaran termasuk hutang</h3>'+compare(y.noInflation,y.target)+
+  const livingNote='Dana untuk '+(12*y.m)+' pengeluaran bulanan dari umur '+x.R+' hingga '+x.L+'. Pengeluaran pertama '+cents(y.monthly)+' pada akhir bulan. Belanja berubah mengikut inflasi '+rate(x.i)+' setahun. Baki dana diandaikan memberi pulangan '+rate(x.q)+' setahun.';
+  const totalNote='Dana untuk perbelanjaan hidup '+cents(y.living)+' ditambah hutang '+cents(x.D)+' yang perlu dijelaskan pada tarikh persaraan.';
+  const net=ring(alloc,'Dana bersih')+
+    pair('Baki selepas bayar hutang',cents(y.net),'Daripada '+cents(y.gross)+', sebanyak '+cents(y.paid)+' digunakan untuk hutang. Peratus carta ini membandingkan baki dengan dana terkumpul.')+
+    pair('Hutang dibayar',cents(y.paid)+' · '+pct(y.gross?y.paid/y.gross*100:null),'Bahagian dana terkumpul yang digunakan untuk melangsaikan hutang semasa bersara.')+
+    pair('Hutang belum berbayar',cents(y.unpaid),'Baki hutang jika semua dana terkumpul digunakan dan masih belum mencukupi.');
+  const enough=ring(y.adequacy,'Tahap Kecukupan Dana')+
+    pair('Dana untuk kehidupan',cents(y.net),'Baki selepas hutang dibahagi dengan sasaran kos hidup menghasilkan peratus kecukupan. Wang ini sama dengan baki dalam carta dana bersih.')+
+    pair('Jurang kos hidup',cents(y.livingGap),'Kekurangan untuk perbelanjaan hidup sahaja selepas hutang dibayar.')+
+    pair('Jurang keseluruhan',cents(y.gap),'Jurang kos hidup ditambah hutang belum berbayar. Jika semua hutang selesai, kedua-dua jurang sama. Jangan campurkan kedua-duanya.');
+  const summary='<div class="rp-target">Sasaran Dana Persaraan Keseluruhan'+help('sasaran keseluruhan',totalNote)+'<strong>'+cents(y.target)+'</strong>Kos hidup '+cents(y.living)+' + hutang '+cents(x.D)+'</div>'+
+    pair('Sasaran dana kehidupan sahaja',cents(y.living),livingNote)+
+    '<details class="rp-math"><summary>Bagaimana sasaran kos hidup ini dikira?</summary>'+
+    paragraph('Belanja hari ini '+cents(x.E)+' sebulan. Dengan inflasi '+rate(x.i)+' setahun selama '+y.n+' tahun, belanja bulan pertama persaraan dianggarkan '+cents(y.monthly)+'.')+
+    paragraph('Bagi '+y.m+' tahun berikutnya, kalkulator '+(x.q===0?'menjumlahkan':'mengira nilai pada tarikh bersara bagi')+' semua '+(12*y.m)+' pengeluaran akhir bulan, dengan pelarasan inflasi bulanan dan pulangan baki dana '+rate(x.q)+' setahun. Jumlah yang perlu tersedia untuk kos hidup ialah '+cents(y.living)+'. Hutang dikira berasingan.')+'</details>'+
+    '<div class="rp-two">'+pair('Unjuran nilai pelaburan',cents(y.investment),'Nilai modal selepas pertumbuhan '+cents(y.initial)+' ditambah nilai pelaburan berkala termasuk pulangan '+cents(y.topup)+'.')+
+    pair('Dana persaraan lain',cents(x.O),'Dana berasingan yang dijangka tersedia semasa bersara. Jangan masukkan semula wang yang sudah dikira dalam pelaburan.')+
+    pair('Unjuran terkumpul sebelum hutang',cents(y.gross),cents(y.investment)+' daripada pelaburan + '+cents(x.O)+' daripada dana lain. Ini jumlah yang dijangka ada jika pelan semasa diteruskan.')+
+    pair('Hutang ketika bersara',cents(x.D),'Jumlah baki pinjaman perumahan, kenderaan dan hutang lain yang anda anggarkan ketika bersara.')+
+    '<div>'+net+'</div><div>'+enough+'</div></div><p class="rp-note">'+(y.gap?'Sasaran keseluruhan '+cents(y.target)+' − unjuran terkumpul '+cents(y.gross)+' = kekurangan '+cents(y.gap)+'.':'Unjuran anda mencapai sasaran keseluruhan. Lebihan '+cents(y.surplus)+'.')+'</p><h3>Perbandingan sasaran termasuk hutang</h3>'+compare(y.noInflation,y.target)+
     '<h3>Anggaran perbelanjaan bulanan</h3>'+compare(x.E,y.monthly)+pair('Mampu ditampung oleh dana bersih anda pada bulan pertama',cents(y.affordable))+
     '<small>Tanpa inflasi menggunakan nilai hari ini. Kadar pulangan selepas bersara kekal sama. Bahagian carta dihadkan pada 100%, angka sebenar dipaparkan.</small>';
   const action=!y.n?(y.gap?'Tiada tempoh untuk caruman baharu. Kekurangan segera ialah '+cents(y.gap)+'. Semak perbelanjaan, dana lain atau masa persaraan.':'Tempoh caruman telah tamat. Tiada tambahan diperlukan.'):
@@ -107,8 +194,17 @@ function render(x,y){
   const story=paragraph((y.n?'Anda mempunyai '+y.n+' tahun sebelum bersara.':'Anda bersara sekarang.')+' Dana terkumpul diunjurkan '+cents(y.gross)+'. Selepas bayaran hutang '+cents(y.paid)+', baki untuk '+y.m+' tahun ialah '+cents(y.net)+'.')+
     paragraph((y.unpaid?'Hutang belum berbayar '+cents(y.unpaid)+'. ':'')+(y.living?'Kecukupan dana ialah '+pct(y.adequacy)+'. ':'Tiada sasaran perbelanjaan. Peratus kecukupan tidak terpakai. ')+(y.gap?'Kekurangan keseluruhan '+cents(y.gap):'Lebihan '+cents(y.surplus))+'.')+
     paragraph('Inflasi '+rate(x.i)+' mengubah sasaran sebanyak '+cents(y.target-y.noInflation)+'. Keperluan bulanan menjadi '+cents(y.monthly)+'. Dana bersih boleh menampung '+cents(y.affordable)+' pada bulan pertama.');
-  const strategy=pair('Tempoh · pulangan',y.n+' tahun · '+rate(x.r))+pair('Modal permulaan',cents(x.P))+pair('Semasa setahun',cents(x.C))+pair('Semasa · '+frequency,cents(y.per))+
-    (y.n?pair('Tambahan setahun',cents(y.extra))+pair('Tambahan · '+frequency,cents(y.extraPer))+pair('Jumlah baharu setahun',cents(y.revised))+pair('Jumlah baharu · '+frequency,cents(y.revisedPer)):paragraph('Tiada tempoh caruman berbaki.'));
+  const every={12:'sebulan',4:'setiap suku tahun',2:'setiap 6 bulan',1:'setahun'}[x.k];
+  const strategy=pair('Tempoh dan pulangan',y.n+' tahun · '+rate(x.r),'Tempoh dari umur sekarang hingga umur bersara dan anggaran pulangan tahunan sepanjang tempoh itu.')+
+    pair('Modal permulaan',cents(x.P),'Wang yang sudah dilaburkan pada permulaan pelan. Untuk semakan tahunan, gunakan nilai pasaran semasa.')+
+    (y.n?pair('Pelan anda setahun',cents(x.C),'Jumlah tahunan yang anda tetapkan dalam bahagian B. Angka ini kekal walaupun terdapat jurang dana.')+
+      (x.k===1?'':pair('Pelan anda '+every,cents(y.per),cents(x.C)+' dibahagi '+x.k+' transaksi setahun.'))+
+      pair('Tambahan diperlukan setahun',cents(y.extra),y.gap?'Untuk menutup jurang '+cents(y.gap)+', kalkulator mengambil kira pertumbuhan setiap tambahan pada akhir tempoh selama '+y.n+' tahun. Setiap RM1 tambahan setahun diunjurkan menjadi RM'+factor(y.n,x.k,x.r).toFixed(4)+' ketika bersara.':'Tiada tambahan diperlukan kerana unjuran sudah mencukupi.')+
+      (x.k===1?'':pair('Tambahan '+every,cents(y.extraPer),'Tambahan tahunan '+cents(y.extra)+' dibahagi '+x.k+'. Jumlah ini ditambah kepada pelaburan setiap transaksi yang dirancang.'))+
+      pair('Jumlah disemak setahun',cents(y.revised),'Pelan asal '+cents(x.C)+' + tambahan '+cents(y.extra)+'. Jumlah ini sudah merangkumi pelan asal.')+
+      (x.k===1?'':pair('Jumlah disemak '+every,cents(y.revisedPer),cents(y.revised)+' dibahagi '+x.k+' transaksi. Gunakan angka ini sebagai jumlah setiap transaksi jika anda memilih pelan disemak.'))+
+      '<p class="rp-note">'+(y.gap?'Untuk menutup jurang '+cents(y.gap)+' dalam '+y.n+' tahun, anggaran pelaburan setahun ialah <b>'+cents(x.C)+' + '+cents(y.extra)+' = '+cents(y.revised)+'</b>.':'Pelan anda sudah mencapai sasaran. Tiada tambahan diperlukan.')+'</p>':
+      paragraph('Tiada tempoh caruman berbaki.'));
   const options=[['Konservatif',x.r-.02],['Asas',x.r],['Lebih tinggi',x.r+.02]].map(([name,r])=>{
     try{return pair(name+' · '+rate(r),cents(calculate({...x,r}).gross))}catch{return pair(name,'Di luar julat sah')}
   }).join('');
@@ -116,10 +212,12 @@ function render(x,y){
     panel('Senario Pulangan',paragraph('Dana kasar bagi pelan semasa jika pulangan sebelum bersara berubah ±2 mata peratusan. Andaian lain kekal. Pulangan lebih tinggi tidak dijamin dan boleh melibatkan risiko lebih tinggi.')+options,'rp-scenarios');
   el('lower').innerHTML=panel('Analisis &amp; Rumusan Peribadi',story)+benchmarks(x,y)+panel('Strategi Pelaburan',strategy)+
     panel('Unjuran Kecukupan Dana','<div class="rp-two">'+ring(y.adequacy,'Pelan semasa')+ring(y.adjusted,y.n?'Pelan disemak':'Tiada tempoh','#087340')+'</div>'+pair('Unjuran dana kasar disemak',cents(y.revisedGross)))+
-    panel('Your Retirement Action Plan','<b>Current Plan → Financial Gap → Target Plan</b>'+pair('Dana semasa pada persaraan',cents(y.gross))+pair('Jurang',cents(y.gap))+pair('Sasaran',cents(y.target))+paragraph(action),'rp-action');
+    panel('Your Retirement Action Plan','<b>Current Plan → Financial Gap → Target Plan</b>'+pair('Unjuran sebelum hutang',cents(y.gross),'Jumlah dana yang dijangka tersedia dengan pelan asal.')+pair('Kekurangan keseluruhan',cents(y.gap),'Jumlah yang masih perlu dikumpulkan sebelum bersara, termasuk sebarang hutang yang belum mampu dibayar.')+pair('Sasaran termasuk hutang',cents(y.target),totalNote)+paragraph(action),'rp-action');
   el('cta').textContent=cents(y.living);
+  el('cta-note').textContent='Dana kehidupan selepas hutang · Sasaran termasuk hutang '+cents(y.target);
 }
 function update(submitted=false){
+  dismiss();
   sync();
   form.querySelectorAll('[aria-invalid]').forEach(e=>e.removeAttribute('aria-invalid'));
   try{
