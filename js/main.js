@@ -1,12 +1,11 @@
 /* ===== Jejak lead WhatsApp =====
    Setiap klik ke WhatsApp dihantar ke Google Analytics sebagai acara "whatsapp_klik".
-   Topik & sumber dibaca dari tag di depan mesej, cth "[Astute · Grow] ...". */
+   Topik & sumber dibaca dari tag selepas # dalam pautan (pelanggan tak nampak), cth "#Astute · Grow". */
 function amWaTrack(url) {
   try {
     var u = new URL(url, location.href);
     if (!/(^|\.)wa\.me$|whatsapp\.com$/.test(u.hostname) || u.pathname === '/') return; // bukan butang kongsi
-    var m = (u.searchParams.get('text') || '').match(/^\[([^\]]+)\]/);
-    var tag = m ? m[1] : 'Tiada tag';
+    var tag = decodeURIComponent(u.hash.slice(1)) || 'Tiada tag';
     var p = tag.split(' · ');
     if (window.gtag) gtag('event', 'whatsapp_klik', { topik: p[0], sumber: p[1] || '', tag_wa: tag, halaman: location.pathname, transport_type: 'beacon' });
   } catch (e) {}
@@ -123,9 +122,10 @@ document.addEventListener('click', function (e) {
           throw new Error();
         } catch (err) { msg.textContent = 'Maaf, borang gagal dihantar. Sila WhatsApp saya terus.'; return; }
       }
-      const t = `[Borang · ${String(d.get('topik')).split(' (')[0].split(' / ')[0]}] Assalamualaikum Mu'iz, saya ${d.get('nama')} (${d.get('telefon')}). Topik: ${d.get('topik')}.` + (d.get('mesej') ? ` ${d.get('mesej')}` : '');
+      const tag = 'Borang · ' + String(d.get('topik')).split(' (')[0].split(' / ')[0];
+      const t = `(abdulmuiz.my) Assalamualaikum Mu'iz, saya ${d.get('nama')} (${d.get('telefon')}). Topik: ${d.get('topik')}.` + (d.get('mesej') ? ` ${d.get('mesej')}` : '');
       const url = 'https://wa.me/' + f.dataset.wa + '?text=' + encodeURIComponent(t);
-      amWaTrack(url);
+      amWaTrack(url + '#' + encodeURIComponent(tag));
       window.open(url, '_blank', 'noopener');
       msg.textContent = 'WhatsApp dibuka. Tekan Hantar di WhatsApp untuk menghantar mesej anda.';
     });
@@ -207,12 +207,12 @@ document.addEventListener('click', function (e) {
       const b = $('calcWa'); if (!b) return;
       const t = (location.hash.slice(1) || 'persaraan');
       const tag = { pelaburan: 'Pelaburan', kwsp: 'KWSP', perlindungan: 'Perlindungan' }[t] || 'Persaraan';
-      let m = `[Kalkulator · ${tag}] Assalamualaikum Mu'iz, saya baru guna kalkulator di abdulmuiz.my. `;
+      let m = `(abdulmuiz.my) Assalamualaikum Mu'iz, saya baru guna kalkulator di abdulmuiz.my. `;
       if (t === 'pelaburan') m += `Kalkulator Pertumbuhan Pelaburan: ${$('i_story').textContent}`;
       else if (t === 'kwsp') m += `Kelayakan Pelaburan KWSP: umur ${$('k_a').textContent}, baki ${$('k_b').textContent}, anggaran layak dilabur ${$('k_out').textContent}.`;
       else if (t === 'perlindungan') m += 'Saya ingin bertanya tentang keperluan perlindungan kewangan.';
       else m += 'Saya ingin bertanya tentang persaraan.';
-      b.href = 'https://wa.me/' + b.dataset.wa + '?text=' + encodeURIComponent(m + ' Saya ingin berbincang.');
+      b.href = 'https://wa.me/' + b.dataset.wa + '?text=' + encodeURIComponent(m + ' Saya ingin berbincang.') + '#' + encodeURIComponent('Kalkulator · ' + tag);
     };
     window.addEventListener('hashchange', waSync);
     const forms = [...page.querySelectorAll('.cpanel .cform')];
@@ -298,9 +298,9 @@ document.querySelectorAll('.vid-facade').forEach(v => {
 document.querySelectorAll('.ask-form').forEach(function (f) {
   f.addEventListener('submit', function (e) {
     e.preventDefault();
-    var t = '[Soalan Artikel · Borang] Assalamualaikum Mu\'iz, saya ' + f.nama.value.trim() + '. Soalan/komen tentang artikel "' + f.dataset.title + '" di abdulmuiz.my:\n\n' + f.soalan.value.trim();
+    var t = '(abdulmuiz.my) Assalamualaikum Mu\'iz, saya ' + f.nama.value.trim() + '. Soalan/komen tentang artikel "' + f.dataset.title + '" di abdulmuiz.my:\n\n' + f.soalan.value.trim();
     var url = 'https://wa.me/' + f.dataset.wa + '?text=' + encodeURIComponent(t);
-    amWaTrack(url);
+    amWaTrack(url + '#' + encodeURIComponent('Soalan Artikel · Borang'));
     window.open(url, '_blank', 'noopener');
   });
 });

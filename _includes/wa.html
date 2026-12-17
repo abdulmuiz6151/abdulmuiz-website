@@ -1,7 +1,8 @@
 {%- comment -%}
-  Pautan WhatsApp dengan mesej siap ditulis + tag sumber di depan, cth "[Astute · Grow] Assalamualaikum Mu'iz, ...".
-  Tag ini muncul di senarai chat WhatsApp anda dan direkod di Google Analytics (acara whatsapp_klik).
+  Pautan WhatsApp dengan mesej siap ditulis, bermula "(abdulmuiz.my) Assalamualaikum Mu'iz, ...".
+  Tag (Topik · Sumber) TIDAK dilihat pelanggan: ia diletak selepas # dalam pautan dan hanya
+  dihantar ke Google Analytics (acara whatsapp_klik).
   Guna: href="{% include wa.html tag="Topik · Sumber" msg="ayat selepas salam" %}"
 {%- endcomment -%}
-{%- capture _wa_t -%}[{{ include.tag }}] Assalamualaikum Mu'iz, {{ include.msg }}{%- endcapture -%}
-https://wa.me/{{ site.contact.whatsapp }}?text={{ _wa_t | url_encode | replace: '+', '%20' }}
+{%- capture _wa_t -%}(abdulmuiz.my) Assalamualaikum Mu'iz, {{ include.msg }}{%- endcapture -%}
+https://wa.me/{{ site.contact.whatsapp }}?text={{ _wa_t | url_encode | replace: '+', '%20' }}#{{ include.tag | url_encode | replace: '+', '%20' }}
