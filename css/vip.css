@@ -1,0 +1,80 @@
+/* VIP Access landing page */
+.vip-hero{position:relative;overflow:hidden;color:#fff;border-bottom:4px solid var(--gold);background:radial-gradient(ellipse at 78% 30%,#f2cf6b40,transparent 46%),radial-gradient(ellipse at 10% 110%,#1f47b855,transparent 50%),linear-gradient(120deg,#020c1f,#051f45 55%,#020c1f)}
+.vip-hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 46px,#ffffff05 46px 47px);pointer-events:none}
+.vip-hero-in{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:30px;align-items:end;padding-top:26px}
+.vip-hero-text{padding-bottom:56px}
+.vip-kick{display:inline-flex;align-items:center;gap:8px;margin:18px 0 10px;padding:5px 14px;border:1px solid #f2cf6b88;border-radius:30px;color:#f7dc87;font:700 13px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.vip-kick svg{width:17px;height:17px}
+.vip-hero h1{margin:0;line-height:1}
+.vip-welcome{display:block;font:400 clamp(34px,4.6vw,58px)/1.1 "Great Vibes",cursive;color:#fff3c4}
+.vip-word{display:block;font:italic 900 clamp(46px,7.4vw,96px)/1 Montserrat,sans-serif;letter-spacing:.01em;text-transform:uppercase;background:linear-gradient(100deg,#9a6f10,#f7dc87 28%,#fffbe8 42%,#e6b84a 60%,#a87710);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 18px #f2cf6b33)}
+.vip-lead{max-width:600px;font-size:clamp(16px,1.5vw,19px);color:#dde6f5;margin:18px 0 24px}
+.vip-lead b{color:#fff}
+.vip-btns{display:flex;flex-wrap:wrap;gap:12px}
+.vip-gold{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 28px;border-radius:999px;text-decoration:none;background:linear-gradient(100deg,#b8860b,#f7dc87 35%,#fff3c4 50%,#d4a63a 70%,#a87710);background-size:200% 100%;color:#1a1204;font:italic 900 16px Montserrat,sans-serif;letter-spacing:.05em;text-transform:uppercase;box-shadow:0 0 0 1px #ffe9a8 inset,0 6px 20px #f2cf6b44;transition:background-position .4s}
+.vip-gold:hover{background-position:100% 0}
+.vip-badges{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;padding:0;margin:26px 0 0;color:#c9d4e8;font-size:14px}
+.vip-badges li:before{content:"◆";color:var(--gold);margin-right:7px;font-size:11px}
+.vip-hero-photo{position:relative;align-self:end;justify-self:center;max-width:420px;width:100%}
+.vip-hero-photo img{position:relative;width:100%;height:auto;max-height:540px;object-fit:contain;object-position:bottom}
+.vip-ring{position:absolute;left:8%;right:8%;top:12%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#f2cf6b55,transparent 64%);border:2px solid #f2cf6b44}
+.vip-name{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);margin:0;width:max-content;max-width:96%;padding:9px 18px;border-radius:14px;background:#020c1fd9;border:1px solid #f2cf6b66;text-align:center;line-height:1.3}
+.vip-name b{display:block;font:800 15px Montserrat,sans-serif;color:#fff}
+.vip-name span{font-size:12.5px;color:#f7dc87}
+@media(max-width:860px){.vip-hero-in{grid-template-columns:1fr}.vip-hero-text{padding-bottom:6px}.vip-hero-photo{max-width:300px}}
+
+.vip-eyebrow{margin:0 0 6px;font:800 13px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:light-dark(#9a6f10,#f2cf6b)}
+.vip-intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.vip-intro h2{font:800 clamp(24px,2.8vw,34px)/1.15 Montserrat,sans-serif;margin:0 0 14px}
+.vip-intro p{color:var(--soft)}.vip-intro p b{color:var(--ink)}
+@media(max-width:860px){.vip-intro{grid-template-columns:1fr}}
+.vip-mock{border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:0 18px 40px #0b1f4b26;padding:0 18px 14px;overflow:hidden}
+.vip-mock-head{display:flex;align-items:center;gap:6px;margin:0 -18px 14px;padding:10px 16px;background:linear-gradient(90deg,#020c1f,#0b2e63);color:#fff;font:italic 800 14px Montserrat,sans-serif}
+.vip-mock-head span{width:9px;height:9px;border-radius:50%;background:#ffffff40}.vip-mock-head b{margin-left:8px}
+.vip-mock-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.vip-mock-stats div{padding:9px;border-radius:10px;background:var(--tint)}
+.vip-mock-stats small{display:block;font-size:11px;color:var(--soft)}.vip-mock-stats b{font:800 15px Montserrat,sans-serif}
+.vip-mock-chart{width:100%;height:auto;margin-top:12px}
+.vip-mock-legend{margin:4px 0 0;font-size:12px;color:var(--soft);display:flex;align-items:center;gap:6px}
+.vip-mock-legend i{display:inline-block;width:14px;height:3px;border-radius:2px}.vip-mock-legend i.b{background:#1f6fd1}.vip-mock-legend i.g{background:#d4a63a;margin-left:10px}
+.vip-mock-note{margin:6px 0 0;font-size:11px;color:var(--soft);text-align:right;font-style:italic}
+
+.vip-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.vip-grid article{padding:22px;border-radius:16px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);box-shadow:0 6px 18px #0b1f4b12}
+.vip-grid h3{font:800 18px Montserrat,sans-serif;margin:10px 0 6px}
+.vip-grid p{margin:0;color:var(--soft);font-size:15px}
+.vip-ico{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#020c1f,#0b2e63);color:#f7dc87;font:italic 900 17px Montserrat,sans-serif}
+.vip-small{margin:18px 0 0;font-size:14px;color:var(--soft)}
+@media(max-width:900px){.vip-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.vip-grid{grid-template-columns:1fr}}
+
+.vip-login-sec{background:radial-gradient(ellipse at 50% 0%,#f2cf6b22,transparent 60%),var(--bg)}
+.vip-login{max-width:560px;margin:0 auto;padding:34px 30px 26px;text-align:center;border-radius:24px;background:linear-gradient(160deg,#020c1f,#06295a);color:#fff;border:1px solid #f2cf6b88;box-shadow:0 0 0 6px #f2cf6b1f,0 24px 60px #020c1f55}
+.vip-login-crown{display:grid;place-items:center;width:62px;height:62px;margin:-64px auto 12px;border-radius:50%;background:linear-gradient(135deg,#b8860b,#fff3c4 50%,#d4a63a);color:#1a1204;box-shadow:0 6px 20px #f2cf6b66}
+.vip-login-crown svg{width:32px;height:32px}
+.vip-login h2{font:italic 900 clamp(24px,3vw,30px) Montserrat,sans-serif;margin:0 0 10px;color:#fff3c4;text-transform:uppercase}
+.vip-login p{color:#d4def0;margin:0 0 18px}.vip-login p b{color:#fff}
+.vip-big{width:100%;min-height:56px;font-size:17px}
+.vip-steps{display:flex;justify-content:center;gap:6px 22px;flex-wrap:wrap;margin:16px 0 0;padding:0;list-style:none;counter-reset:s;font-size:13.5px;color:#c9d4e8}
+.vip-steps li{counter-increment:s}.vip-steps li:before{content:counter(s);display:inline-grid;place-items:center;width:20px;height:20px;margin-right:6px;border-radius:50%;background:#f2cf6b;color:#1a1204;font-weight:800;font-size:12px}
+.vip-login .vip-login-note{display:flex;align-items:flex-start;gap:8px;justify-content:center;margin:18px 0 0;padding-top:14px;border-top:1px solid #ffffff22;font-size:13px;text-align:left}
+.vip-login-note svg{width:18px;height:18px;flex:none;color:#f2cf6b}
+.vip-login-note a{color:#f7dc87}
+
+.vip-who{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+.vip-who div{padding:18px;border-radius:14px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold)}
+.vip-who b{display:block;font:800 17px Montserrat,sans-serif;margin-bottom:4px}.vip-who span{color:var(--soft);font-size:15px}
+@media(max-width:600px){.vip-who{grid-template-columns:1fr}}
+
+.vip-cta{color:#fff;background:linear-gradient(120deg,#020c1f,#06295a);border-top:3px solid var(--gold);border-bottom:3px solid var(--gold);padding:38px 0}
+.vip-cta-in{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.vip-cta h2{font:italic 900 clamp(22px,3vw,32px)/1.15 Montserrat,sans-serif;margin:0 0 6px;color:#fff3c4}
+.vip-cta p{margin:0;color:#d4def0}
+
+.vip-faq details{border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:10px}
+.vip-faq summary{padding:14px 18px;font-weight:700;cursor:pointer}
+.vip-faq p{margin:0;padding:0 18px 16px;color:var(--soft)}
+
+.vip-disclaimer{padding:30px 0 40px;background:var(--tint);border-top:1px solid var(--line)}
+.vip-disclaimer h2{font:800 16px Montserrat,sans-serif;margin:0 0 8px;color:var(--ink)}
+.vip-disclaimer p{margin:0;font-size:13.5px;line-height:1.65;color:var(--soft)}

@@ -11,6 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;0,800;1,800;1,900&family=Inter:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ '/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <link rel="stylesheet" href="{{ '/css/v2.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+{% if page.css %}<link rel="stylesheet" href="{{ '/css/' | append: page.css | append: '.css' | relative_url }}?v={{ site.time | date: '%s' }}">{% endif %}
 {% feed_meta %}
 {% if page.url == "/" %}
 <link rel="preload" as="image" href="{{ '/assets/photos/muiz-hero-cutout.webp' | relative_url }}" fetchpriority="high">

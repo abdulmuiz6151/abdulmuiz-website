@@ -246,3 +246,23 @@ body .btn-wa,body .svc-btns .btn-wa,body .wa-btn:hover{color:#001c15}
 #kalkulator.calculators .gold{white-space:normal;line-height:1.25;text-align:center}
 @media(max-width:1200px){#kalkulator.calculators{grid-template-columns:repeat(2,minmax(0,1fr))}#kalkulator.calculators>div{grid-column:1/-1;background-size:120px auto}}
 @media(max-width:600px){#kalkulator.calculators{grid-template-columns:1fr}#kalkulator.calculators>div{background-size:90px auto}#kalkulator.calculators>div p{max-width:75%}}
+
+/* VIP Access: gold button at the end of the top menu */
+nav#nav a.vip-btn{display:inline-flex;align-items:center;gap:6px;margin-left:6px;padding:8px 16px;border-radius:30px;background:linear-gradient(100deg,#9a6f10,#f7dc87 30%,#fff3c4 45%,#d4a63a 62%,#8a5f0a);background-size:220% 100%;color:#1a1204;font:italic 900 14px/1.1 Montserrat,Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;box-shadow:0 0 0 1px #ffe9a8 inset,0 3px 12px #f2cf6b55;animation:vipShine 5s ease-in-out infinite}
+nav#nav a.vip-btn svg{width:17px;height:17px;flex:none}
+nav#nav a.vip-btn:hover,nav#nav a.vip-btn.on{background-position:100% 0;color:#000;box-shadow:0 0 0 2px #fff6d6 inset,0 4px 18px #f2cf6b99}
+@keyframes vipShine{0%,60%{background-position:0 0}80%,100%{background-position:100% 0}}
+@media(prefers-reduced-motion:reduce){nav#nav a.vip-btn{animation:none}}
+@media(max-width:800px){nav#nav>a.vip-btn{grid-column:span 12;margin:6px 0 4px;padding:10px 26px}}
+@media(max-width:389px){nav#nav>:nth-child(7){grid-column:span 12}}
+@media(min-width:1211px) and (max-width:1320px){nav#nav a.vip-btn{padding-inline:12px;margin-left:2px}}
+@media(max-width:1360px){
+ .bar{flex-wrap:wrap;padding-block:5px;row-gap:0}
+ nav#nav{order:5;flex-basis:100%;justify-content:center;flex-wrap:wrap}
+ html{scroll-padding-top:120px}
+}
+@media(min-width:1361px) and (max-width:1500px){
+ .bar{gap:8px}
+ nav#nav a,.drop summary{padding-inline:8px}
+ .bar .book{padding-inline:18px}
+}
