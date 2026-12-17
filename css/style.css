@@ -516,3 +516,49 @@ nav#nav a.dd::after{content:"";display:inline-block;width:6px;height:6px;border:
 .lightbox button:hover{background:rgba(255,255,255,.3)}
 .lb-x{top:16px;right:16px}.lb-p{left:12px;top:50%;transform:translateY(-50%)}.lb-n{right:12px;top:50%;transform:translateY(-50%)}
 .gal-kat{color:#b8892b;font-weight:700}
+
+/* Butang kongsi artikel */
+.share{margin:28px 0;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--tint)}
+.share.compact{margin:14px 0 0;padding:0;border:0;background:none}
+.share-k{display:block;font-weight:700;margin-bottom:10px;color:var(--ink)}
+.share.compact .share-k{font-size:14px;color:var(--soft);font-weight:600;margin-bottom:6px}
+.share-btns{display:flex;flex-wrap:wrap;gap:8px}
+.sh{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:8px 14px;border-radius:999px;border:0;font:inherit;font-size:14px;font-weight:700;color:#fff;text-decoration:none;cursor:pointer;line-height:1}
+.sh svg{width:18px;height:18px;flex:none}
+.sh:hover{filter:brightness(1.1)}
+.sh:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.sh-wa{background:#25d366}.sh-fb{background:#1877f2}.sh-th,.sh-x{background:#111}
+.sh-ig{background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888)}.sh-tt{background:#111;box-shadow:inset 2px 0 0 #25f4ee,inset -2px 0 0 #fe2c55}
+.sh-copy{background:var(--navy)}
+.share.compact .sh{min-height:38px;padding:0;width:38px;justify-content:center}
+.share.compact .sh span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.share-tip{margin:10px 0 0;font-size:14px;color:var(--green);font-weight:600}
+
+/* Ruangan komen awam */
+.komen{background:var(--card);border-color:var(--line)}
+.komen-n{color:var(--soft);font-weight:600}
+.komen-item{padding:14px 0;border-top:1px solid var(--line)}
+.komen-item:first-child{border-top:0}
+.komen-h{display:flex;align-items:center;gap:10px}
+.komen-h div{display:flex;flex-direction:column}
+.komen-av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--navy2);color:#fff;font-weight:800;flex:none}
+.komen-av.am{background:linear-gradient(135deg,var(--gold),var(--gold-hi));color:var(--navy);font-size:13px}
+.komen-teks{margin:8px 0 0 46px;white-space:pre-wrap;line-height:1.6}
+.komen-balas{margin:12px 0 0 46px;padding:12px 14px;border-left:3px solid var(--gold);background:var(--tint);border-radius:0 10px 10px 0}
+.komen-balas .komen-teks{margin-left:46px}
+.komen-penulis{display:inline-block;width:max-content;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--gold)}
+.komen-form{display:grid;gap:.6rem;margin-top:1.2rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+.komen-form h3{margin:0;font-size:1.05rem}
+.komen-form input,.komen-form textarea{width:100%;padding:.7rem .8rem;border:1px solid var(--line);border-radius:10px;font:inherit;box-sizing:border-box;background:var(--bg);color:var(--ink)}
+.komen-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.komen-aksi{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.komen-btn{min-height:46px;padding:10px 24px;border:0;border-radius:999px;background:var(--navy);color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.komen-btn:hover{background:var(--navy2)}.komen-btn:disabled{opacity:.6;cursor:wait}
+.komen-wa{font-size:14px;font-weight:700;color:var(--green)}
+.komen-status{margin:0;font-weight:600}.komen-status.ok{color:var(--green)}.komen-status.err{color:var(--red)}
+@media (max-width:560px){.komen-teks,.komen-balas{margin-left:0}.komen-balas .komen-teks{margin-left:0}}
+.share a.sh,.share a.sh:visited,.share a.sh:hover{color:#fff;text-decoration:none}
+.post-hero .share.compact .share-k{color:rgba(255,255,255,.75)}
+.post-hero .sh-copy{background:rgba(255,255,255,.16)}
+.sh{position:relative}
+.post-hero .share-tip{color:var(--gold-hi)}

@@ -79,12 +79,12 @@ feed:
   path: /ilmu-kewangan/feed.xml
 
 markdown: kramdown
-exclude: [vendor, node_modules, review, README.md, CNAME, Gemfile, Gemfile.lock, tools, _site_preview]
+exclude: [vendor, node_modules, review, README.md, CNAME, Gemfile, Gemfile.lock, tools, _site_preview, cloudflare]
 
 # Google Analytics 4: isi Measurement ID (G-XXXXXXXXXX). Kosong = tiada analitik.
 google_analytics: "G-6XN1Z5RL3B"
 
-# Ruangan komen artikel: Hyvor Talk (website ID) atau Cusdis (App ID). Kedua-dua kosong = tiada ruangan komen.
+# Ruangan komen artikel (percuma, Cloudflare Worker dalam folder cloudflare/komen).
+# Isi alamat Worker, cth "https://komen.abdulmuiz.my". Kosong = kotak soalan WhatsApp sahaja.
 comments:
-  hyvor_website_id: ""
-  cusdis_app_id: ""
+  api: ""

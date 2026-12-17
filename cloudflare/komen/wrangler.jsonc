@@ -1,0 +1,19 @@
+// Ruangan komen abdulmuiz.my (Cloudflare Worker percuma).
+// Rahsia (diisi di papan pemuka Cloudflare, BUKAN di sini):
+//   ADMIN_KEY   = kata laluan panjang untuk halaman urus komen
+//   ADMIN_EMAIL = emel yang menerima notifikasi komen baru
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "abdulmuiz-komen",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "routes": [{ "pattern": "komen.abdulmuiz.my", "custom_domain": true }],
+  "d1_databases": [{ "binding": "DB", "database_name": "abdulmuiz-komen" }],
+  "send_email": [{ "name": "EMAIL" }],
+  "vars": {
+    "SITE": "https://abdulmuiz.my",
+    "FROM_EMAIL": "komen@abdulmuiz.my"
+  },
+  "observability": { "enabled": true }
+}
