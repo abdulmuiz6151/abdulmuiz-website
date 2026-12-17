@@ -56,7 +56,7 @@ export async function report(m,name,notice){
    line(r.gap ? (r===m.emergency?'Semak kemampuan menyimpan baki '+rm(r.gap)+' secara berperingkat.':'Semak manfaat dalam sijil sedia ada dan bincangkan jurang anggaran '+rm(r.gap)+' mengikut kemampuan keluarga.') : 'Tiada jurang berdasarkan input semasa. Semak semula apabila keperluan keluarga berubah.');
  }
  line(notice);line('Semak manfaat sedia ada dan syarat polisi atau sijil takaful; bincangkan keadaan keluarga dan kemampuan anda.');
- page.box(35,557,525,123,navy);page.c.drawImage(sig,428,612,128,46);page.text('Jom kita walkthrough hasil analisis ini bersama.',53,593,17,gold,true,486);
+ page.box(35,557,525,123,navy);page.c.drawImage(sig,428,626,128,46);page.text('Jom kita walkthrough hasil analisis ini bersama.',53,593,17,gold,true,486);
  page.text('Sesi 45 minit bersama Abdul Muiz / Mohon sesi melalui WhatsApp',53,621,12,white,false,488);
  page.text('011-1211 8547 | abdulmuiz.astute@gmail.com',53,651,13,white,true);
  pages.push(page.finish('https://wa.me/601112118547'));

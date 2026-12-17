@@ -89,7 +89,7 @@ export async function report(m,name,notice){
   start('Langkah seterusnya');
   line(m.take,true);line('Semak tempoh, kemampuan pelaburan dan risiko sebelum membuat keputusan.');
   line(notice);
-  page.box(35,557,525,123,navy);page.c.drawImage(sig,428,612,128,46);
+  page.box(35,557,525,123,navy);page.c.drawImage(sig,428,626,128,46);
   page.text('Jom kita walkthrough hasil analisis ini bersama.',53,593,17,gold,true,486);
   page.text('Sesi 45 minit bersama Abdul Muiz   /   Mohon sesi melalui WhatsApp',53,621,12,'#ffffff');
   page.text('011-1211 8547    |    abdulmuiz.astute@gmail.com',53,651,13,'#ffffff',true);
