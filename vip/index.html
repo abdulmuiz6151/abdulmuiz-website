@@ -5,8 +5,8 @@ description: "Ruang eksklusif untuk klien Abdul Mu'iz Abu Bakar. Semak prestasi 
 css: vip
 image: /assets/og-default.jpg
 ---
-{% capture wa_book %}https://wa.me/{{ site.contact.whatsapp }}?text={{ "Assalamualaikum Mu'iz, saya dapat maklumat dari halaman VIP Access abdulmuiz.my dan ingin membuat temujanji sesi Portfolio Review." | uri_escape }}{% endcapture %}
-{% capture wa_access %}https://wa.me/{{ site.contact.whatsapp }}?text={{ "Assalamualaikum Mu'iz, saya berminat dengan sesi Portfolio Review percuma. Bila masa yang sesuai untuk temu janji?" | uri_escape }}{% endcapture %}
+{% capture wa_book %}{% include wa.html tag="VIP · Temu Janji" msg="saya ingin set temu janji sesi Portfolio Review (dari halaman VIP Access)." %}{% endcapture %}
+{% capture wa_access %}{% include wa.html tag="VIP · Minta Akses" msg="saya berminat dengan sesi Portfolio Review percuma. Bila masa yang sesuai untuk temu janji?" %}{% endcapture %}
 <section class="vip-hero">
   <div class="wrap vip-hero-in">
     <div class="vip-hero-text">

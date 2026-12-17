@@ -19,7 +19,7 @@ Laman web ini ialah pusat ilmu kewangan saya, tetapi perkongsian harian banyak b
 | Facebook | Poster ilmu, info program dan sesi perkongsian | [facebook.com/MuizAstute](https://www.facebook.com/MuizAstute/) |
 | Instagram | Poster siri "Cakna Pelaburan" dan "i-Lindung Bersama Mu'iz" | [instagram.com/muiz.astutemr](https://www.instagram.com/muiz.astutemr/) |
 | TikTok | Video pendek penerangan kewangan | [tiktok.com/@muiz.astute_marketingrep](https://www.tiktok.com/@muiz.astute_marketingrep) |
-| WhatsApp | Soalan peribadi dan temu janji | [011-1211 8547](https://wa.me/{{ site.contact.whatsapp }}) |
+| WhatsApp | Soalan peribadi dan temu janji | [011-1211 8547]({% include wa.html tag="Temu Janji · Artikel Hubungi" msg="saya ingin set temu janji sesi perbincangan kewangan 45 minit dengan anda." %}) |
 
 ## Siapa saya
 

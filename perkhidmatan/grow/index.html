@@ -4,7 +4,7 @@ title: "GROW: Unit Amanah & Private Mandate bersama Astute Fund Management"
 description: "Kenali perkhidmatan unit amanah dan private mandate Astute Fund Management melalui wakil pemasaran Abdul Mu'iz Abu Bakar: senarai dana, harga NAB terkini, cara bermula dan perkara yang perlu difahami."
 ---
 {% assign d = site.data.astute_dana %}
-{% capture wa %}https://wa.me/{{ site.contact.whatsapp }}?text={{ site.contact.wa_message | append: 'unit amanah / private mandate Astute (dari halaman GROW)' | uri_escape }}{% endcapture %}
+{% capture wa %}{% include wa.html tag="Astute · Grow" msg="saya ingin tahu tentang unit amanah / private mandate Astute." %}{% endcapture %}
 <section class="svc-hero grow">
   <div class="wrap">
     <nav class="crumbs light" aria-label="Laluan"><a href="{{ '/' | relative_url }}">Utama</a> <span>/</span> <a href="{{ '/perkhidmatan/' | relative_url }}">Perkhidmatan</a> <span>/</span> <span>GROW</span></nav>

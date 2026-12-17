@@ -1,3 +1,21 @@
+/* ===== Jejak lead WhatsApp =====
+   Setiap klik ke WhatsApp dihantar ke Google Analytics sebagai acara "whatsapp_klik".
+   Topik & sumber dibaca dari tag di depan mesej, cth "[Astute · Grow] ...". */
+function amWaTrack(url) {
+  try {
+    var u = new URL(url, location.href);
+    if (!/(^|\.)wa\.me$|whatsapp\.com$/.test(u.hostname) || u.pathname === '/') return; // bukan butang kongsi
+    var m = (u.searchParams.get('text') || '').match(/^\[([^\]]+)\]/);
+    var tag = m ? m[1] : 'Tiada tag';
+    var p = tag.split(' · ');
+    if (window.gtag) gtag('event', 'whatsapp_klik', { topik: p[0], sumber: p[1] || '', tag_wa: tag, halaman: location.pathname, transport_type: 'beacon' });
+  } catch (e) {}
+}
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href*="wa.me/"], a[href*="api.whatsapp.com/"]');
+  if (a) amWaTrack(a.href);
+}, true);
+
 /* abdulmuiz.my — skrip laman. Tetapan hubungan & media sosial kini di _config.yml */
 {
   /* menu mudah alih */
@@ -105,8 +123,10 @@
           throw new Error();
         } catch (err) { msg.textContent = 'Maaf, borang gagal dihantar. Sila WhatsApp saya terus.'; return; }
       }
-      const t = `Assalamualaikum Mu'iz, saya ${d.get('nama')} (${d.get('telefon')}). Topik: ${d.get('topik')}.` + (d.get('mesej') ? ` ${d.get('mesej')}` : '');
-      window.open('https://wa.me/' + f.dataset.wa + '?text=' + encodeURIComponent(t), '_blank', 'noopener');
+      const t = `[Borang · ${String(d.get('topik')).split(' (')[0].split(' / ')[0]}] Assalamualaikum Mu'iz, saya ${d.get('nama')} (${d.get('telefon')}). Topik: ${d.get('topik')}.` + (d.get('mesej') ? ` ${d.get('mesej')}` : '');
+      const url = 'https://wa.me/' + f.dataset.wa + '?text=' + encodeURIComponent(t);
+      amWaTrack(url);
+      window.open(url, '_blank', 'noopener');
       msg.textContent = 'WhatsApp dibuka. Tekan Hantar di WhatsApp untuk menghantar mesej anda.';
     });
   }
@@ -186,9 +206,11 @@
     const waSync = () => {
       const b = $('calcWa'); if (!b) return;
       const t = (location.hash.slice(1) || 'persaraan');
-      let m = "Assalamualaikum Mu'iz, saya baru guna kalkulator di abdulmuiz.my. ";
+      const tag = { pelaburan: 'Pelaburan', kwsp: 'KWSP', perlindungan: 'Perlindungan' }[t] || 'Persaraan';
+      let m = `[Kalkulator · ${tag}] Assalamualaikum Mu'iz, saya baru guna kalkulator di abdulmuiz.my. `;
       if (t === 'pelaburan') m += `Kalkulator Pertumbuhan Pelaburan: ${$('i_story').textContent}`;
       else if (t === 'kwsp') m += `Kelayakan Pelaburan KWSP: umur ${$('k_a').textContent}, baki ${$('k_b').textContent}, anggaran layak dilabur ${$('k_out').textContent}.`;
+      else if (t === 'perlindungan') m += 'Saya ingin bertanya tentang keperluan perlindungan kewangan.';
       else m += 'Saya ingin bertanya tentang persaraan.';
       b.href = 'https://wa.me/' + b.dataset.wa + '?text=' + encodeURIComponent(m + ' Saya ingin berbincang.');
     };
@@ -276,8 +298,10 @@ document.querySelectorAll('.vid-facade').forEach(v => {
 document.querySelectorAll('.ask-form').forEach(function (f) {
   f.addEventListener('submit', function (e) {
     e.preventDefault();
-    var t = 'Assalamualaikum Mu\'iz, saya ' + f.nama.value.trim() + '. Soalan/komen tentang artikel "' + f.dataset.title + '" di abdulmuiz.my:\n\n' + f.soalan.value.trim();
-    window.open('https://wa.me/' + f.dataset.wa + '?text=' + encodeURIComponent(t), '_blank', 'noopener');
+    var t = '[Soalan Artikel · Borang] Assalamualaikum Mu\'iz, saya ' + f.nama.value.trim() + '. Soalan/komen tentang artikel "' + f.dataset.title + '" di abdulmuiz.my:\n\n' + f.soalan.value.trim();
+    var url = 'https://wa.me/' + f.dataset.wa + '?text=' + encodeURIComponent(t);
+    amWaTrack(url);
+    window.open(url, '_blank', 'noopener');
   });
 });
 

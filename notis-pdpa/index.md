@@ -53,7 +53,7 @@ Anda berhak untuk:
 Untuk sebarang permintaan berkaitan data peribadi, hubungi:
 
 **Abdul Mu'iz Abu Bakar**
-WhatsApp: [{{ site.contact.whatsapp_display }}](https://wa.me/{{ site.contact.whatsapp }})
+WhatsApp: [{{ site.contact.whatsapp_display }}]({% include wa.html tag="Umum · PDPA" msg="saya ada soalan." %})
 Emel: [{{ site.contact.email }}](mailto:{{ site.contact.email }})
 
 Notis ini mungkin dikemas kini dari semasa ke semasa. Versi terkini sentiasa dipaparkan di halaman ini.

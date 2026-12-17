@@ -3,7 +3,7 @@ layout: default
 title: "SECURE: i-Lindung KWSP, Perlindungan Hayat & Penyakit Kritikal"
 description: "Lindungi keluarga terus dari KWSP. Kenali pelan i-Lindung PruBSN: perlindungan hayat dan penyakit kritikal sehingga RM200,000, tanpa pemeriksaan perubatan dan tanpa bil bulanan. Cara daftar langkah demi langkah."
 ---
-{% capture wa %}https://wa.me/{{ site.contact.whatsapp }}?text={{ site.contact.wa_message | append: 'i-Lindung KWSP (dari halaman SECURE)' | uri_escape }}{% endcapture %}
+{% capture wa %}{% include wa.html tag="i-Lindung · Secure" msg="saya ingin tahu tentang i-Lindung KWSP." %}{% endcapture %}
 {% assign daftar = site.contact.ilindung_daftar %}
 <section class="svc-hero secure">
   <div class="wrap">

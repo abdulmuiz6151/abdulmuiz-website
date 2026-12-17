@@ -3,7 +3,7 @@ layout: default
 title: "Sertai Kami: Kerjaya Life Planner AIA PUBLIC Takaful"
 description: "Bina kerjaya sebagai Life Planner takaful bersama pasukan Abdul Mu'iz Abu Bakar di AIA PUBLIC Takaful. Latihan, bimbingan peperiksaan TBE dan lesen, masa fleksibel dan peluang membantu keluarga Malaysia."
 ---
-{% capture wa %}https://wa.me/{{ site.contact.whatsapp }}?text={{ site.contact.wa_message | append: 'kerjaya Life Planner AIA PUBLIC Takaful (menyertai pasukan)' | uri_escape }}{% endcapture %}
+{% capture wa %}{% include wa.html tag="Rekrut AIA · Life Planner" msg="saya berminat dengan kerjaya Life Planner AIA PUBLIC Takaful (menyertai pasukan)." %}{% endcapture %}
 <section class="svc-hero protect">
   <div class="wrap">
     <nav class="crumbs light" aria-label="Laluan"><a href="{{ '/' | relative_url }}">Utama</a> <span>/</span> <a href="{{ '/sertai/' | relative_url }}">Sertai Kami</a> <span>/</span> <span>Takaful</span></nav>

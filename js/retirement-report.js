@@ -273,6 +273,6 @@ export async function retirementReport(x,y,name,review){
  }
  t(line,36,baseline,10,muted);
  t('Maklumat sulit. Semak penerima sebelum berkongsi laporan.',36,777,10,navy,true);
- pages.push(end('https://wa.me/601112118547'));
+ pages.push(end('https://wa.me/601112118547?text=%5BLaporan%20PDF%20%C2%B7%20Persaraan%5D%20Assalamualaikum%20Mu%27iz%2C%20saya%20sudah%20baca%20laporan%20PDF%20dari%20kalkulator%20abdulmuiz.my%20dan%20ingin%20berbincang.'));
  return {pages,filename:'abdulmuiz.my-Persaraan-'+date.split('/').reverse().join('-')+'.pdf'};
 }

@@ -93,6 +93,6 @@ export async function report(m,name,notice){
   page.text('Jom kita walkthrough hasil analisis ini bersama.',53,593,17,gold,true,486);
   page.text('Sesi 45 minit bersama Abdul Muiz   /   Mohon sesi melalui WhatsApp',53,621,12,'#ffffff');
   page.text('011-1211 8547    |    abdulmuiz.astute@gmail.com',53,651,13,'#ffffff',true);
-  pages.push(page.finish('https://wa.me/601112118547'));
+  pages.push(page.finish('https://wa.me/601112118547?text=%5BLaporan%20PDF%20%C2%B7%20Pelaburan%5D%20Assalamualaikum%20Mu%27iz%2C%20saya%20sudah%20baca%20laporan%20PDF%20dari%20kalkulator%20abdulmuiz.my%20dan%20ingin%20berbincang.'));
   return {pages,filename:'abdulmuiz.my-'+m.id+'-'+date+'.pdf'};
 }

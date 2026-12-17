@@ -3,8 +3,8 @@ layout: default
 title: "PROTECT: Perlindungan Takaful bersama AIA PUBLIC Takaful"
 description: "Perlindungan takaful untuk diri dan keluarga bersama AIA PUBLIC Takaful: takaful hayat dan hibah, perubatan, penyakit kritikal dan legasi. Semakan perlindungan percuma bersama Abdul Mu'iz Abu Bakar."
 ---
-{% capture wa %}https://wa.me/{{ site.contact.whatsapp }}?text={{ site.contact.wa_message | append: 'perlindungan takaful AIA (dari halaman PROTECT)' | uri_escape }}{% endcapture %}
-{% capture wa_semak %}https://wa.me/{{ site.contact.whatsapp }}?text={{ site.contact.wa_message | append: 'semakan perlindungan percuma (takaful/insurans sedia ada)' | uri_escape }}{% endcapture %}
+{% capture wa %}{% include wa.html tag="AIA Takaful · Protect" msg="saya ingin tahu tentang perlindungan takaful AIA." %}{% endcapture %}
+{% capture wa_semak %}{% include wa.html tag="AIA Takaful · Semakan Percuma" msg="saya ingin buat semakan perlindungan percuma (takaful/insurans sedia ada)." %}{% endcapture %}
 <section class="svc-hero protect">
   <div class="wrap">
     <nav class="crumbs light" aria-label="Laluan"><a href="{{ '/' | relative_url }}">Utama</a> <span>/</span> <a href="{{ '/perkhidmatan/' | relative_url }}">Perkhidmatan</a> <span>/</span> <span>PROTECT</span></nav>

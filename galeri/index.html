@@ -26,7 +26,7 @@ description: "Galeri gambar sesi perkongsian ilmu kewangan, program dan aktiviti
     <aside class="gal-cta">
       <h2>Nak saya kongsi ilmu di tempat anda?</h2>
       <p>Saya boleh mengadakan sesi perkongsian tentang persaraan, KWSP, pelaburan dan perlindungan untuk pejabat, masjid, persatuan atau keluarga anda.</p>
-      <a class="btn-wa" href="https://wa.me/{{ site.contact.whatsapp }}?text={{ site.contact.wa_message | append: 'menganjurkan sesi perkongsian ilmu kewangan.' | uri_escape }}" target="_blank" rel="noopener">Jemput saya melalui WhatsApp</a>
+      <a class="btn-wa" href="{% include wa.html tag="Ceramah · Galeri" msg="saya ingin menganjurkan sesi perkongsian ilmu kewangan." %}" target="_blank" rel="noopener">Jemput saya melalui WhatsApp</a>
     </aside>
   </div>
 </section>
