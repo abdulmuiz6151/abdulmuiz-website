@@ -37,7 +37,7 @@ description: "Hab ilmu kewangan dalam Bahasa Melayu oleh Abdul Mu'iz Abu Bakar. 
     </div>
     <article><h3>{% include cal-symbol.html name="grow" %}Kalkulator Persaraan</h3><p>Anggarkan jumlah dana yang diperlukan semasa persaraan.</p>
       <strong id="summaryValue">RM720,000</strong><small id="example">Contoh RM3,000 × 12 × 20 tahun</small>
-      <button class="gold" id="quick" aria-controls="estimate">Kira Sekarang　→</button>
+      <a class="gold" href="/kalkulator/#persaraan">Kira Sekarang　→</a>
     </article>
     <article><h3>{% include cal-symbol.html name="chart" %}Pertumbuhan Pelaburan</h3><p>Unjuran nilai pelaburan mengikut tempoh dan kadar andaian.</p>
       <div class="spark" aria-hidden="true">{% for i in (1..10) %}<i style="height:{{ i | times:i }}%"></i>{% endfor %}</div>
@@ -52,7 +52,6 @@ description: "Hab ilmu kewangan dalam Bahasa Melayu oleh Abdul Mu'iz Abu Bakar. 
       <a class="gold" href="/kalkulator/#perlindungan">Semak Perlindungan　→</a>
     </article>
   </section>
-  <dialog id="estimate" aria-label="Anggaran persaraan"><form method="dialog"><button aria-label="Tutup">×</button></form>{% include quick-calc.html %}</dialog>
   <section class="intro" id="tentang">
     {% assign video = site.intro_video_url | strip %}
     {% assign protocol = video | slice: 0, 8 %}
