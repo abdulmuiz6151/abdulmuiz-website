@@ -45,4 +45,4 @@ Laman ini mungkin mengandungi pautan ke laman web pihak ketiga, termasuk media s
 
 Abdul Mu'iz Abu Bakar tidak bertanggungjawab ke atas sebarang kerugian atau kerosakan yang timbul daripada penggunaan maklumat di laman ini.
 
-Sebarang pertanyaan, sila hubungi saya melalui [WhatsApp](https://wa.me/{{ site.contact.whatsapp }}) atau emel [{{ site.contact.email }}](mailto:{{ site.contact.email }}).
+Sebarang pertanyaan, sila hubungi saya melalui [WhatsApp]({% include wa.html tag="Umum · Penafian" msg="saya ada soalan." %}) atau emel [{{ site.contact.email }}](mailto:{{ site.contact.email }}).

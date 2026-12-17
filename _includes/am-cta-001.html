@@ -17,9 +17,9 @@
     <div class="am-panel">
       <h2 lang="en">{% include cal-symbol.html name="date" %} Let’s Catch Up!</h2>
       <ul><li>Sesi Perkongsian Kewangan</li><li>Hanya 45 Minit</li><li>Online / Bersemuka</li></ul>
-      <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Salam%20Muiz%2C%20saya%20ingin%20memohon%20sesi%20perkongsian%20kewangan%2045%20minit." data-am="appointment_click" aria-describedby="am-request">Book an Appointment</a>
+      <a href="{% include wa.html tag="Temu Janji · Kalkulator" msg="saya ingin set temu janji sesi perbincangan kewangan 45 minit dengan anda." %}" data-am="appointment_click" aria-describedby="am-request">Book an Appointment</a>
       <small id="am-request">Permohonan melalui WhatsApp sementara menunggu sistem tempahan. Masa perlu disahkan bersama.</small>
-      <a href="{{ site.contact.direct }}" data-am="whatsapp_click">WhatsApp Me<br>{{ site.contact.whatsapp_display }}</a>
+      <a href="{% include wa.html tag="Kalkulator · WhatsApp" msg="saya baru guna kalkulator di abdulmuiz.my dan ingin bertanya." %}" data-am="whatsapp_click">WhatsApp Me<br>{{ site.contact.whatsapp_display }}</a>
     </div>
   </div>
   <address>

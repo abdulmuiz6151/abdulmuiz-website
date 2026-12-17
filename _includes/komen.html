@@ -10,7 +10,7 @@
     <p class="muted small">Nama dan komen anda akan dipaparkan secara awam selepas disemak. Jangan tulis No. KP, nombor telefon, butiran akaun atau maklumat peribadi lain. Lihat <a href="{{ '/notis-pdpa/' | relative_url }}">Notis PDPA</a>.</p>
     <div class="komen-aksi">
       <button type="submit" class="komen-btn">Hantar komen</button>
-      <a class="komen-wa" href="https://wa.me/{{ site.contact.whatsapp }}?text={{ site.contact.wa_message | append: ' (soalan peribadi tentang artikel: ' | append: page.title | append: ')' | url_encode }}" target="_blank" rel="noopener">Soalan peribadi? WhatsApp saya</a>
+      <a class="komen-wa" {% capture _m %}saya ada soalan peribadi tentang artikel "{{ page.title }}".{% endcapture %}href="{% include wa.html tag="Soalan Peribadi · Artikel" msg=_m %}" target="_blank" rel="noopener">Soalan peribadi? WhatsApp saya</a>
     </div>
     <p class="komen-status" role="status" hidden></p>
   </form>

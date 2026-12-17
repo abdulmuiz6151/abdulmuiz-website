@@ -4,7 +4,7 @@ title: "Sertai Affiliate Caliph Group: Wakil Pemasaran i-Lindung KWSP"
 description: "Jadi wakil pemasaran i-Lindung bersama Affiliate Caliph Group di bawah Abdul Mu'iz Abu Bakar. Terbuka kepada semua, masa fleksibel, latihan dan bimbingan, portal peribadi dan 5 peringkat kerjaya."
 ---
 {% assign join = site.contact.ilindung_sertai %}
-{% capture wa %}https://wa.me/{{ site.contact.whatsapp }}?text={{ site.contact.wa_message | append: 'menyertai pasukan Affiliate i-Lindung (Caliph Group)' | uri_escape }}{% endcapture %}
+{% capture wa %}{% include wa.html tag="Rekrut i-Lindung · Affiliate" msg="saya berminat menyertai pasukan Affiliate i-Lindung (Caliph Group)." %}{% endcapture %}
 <section class="svc-hero secure">
   <div class="wrap">
     <nav class="crumbs light" aria-label="Laluan"><a href="{{ '/' | relative_url }}">Utama</a> <span>/</span> <a href="{{ '/sertai/' | relative_url }}">Sertai Kami</a> <span>/</span> <span>i-Lindung</span></nav>
