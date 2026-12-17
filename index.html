@@ -30,28 +30,25 @@ description: "Hab ilmu kewangan dalam Bahasa Melayu oleh Abdul Mu'iz Abu Bakar. 
     </a>
     {% endfor %}
   </section>
-  <section id="kalkulator" class="calculators calc-v3" aria-label="Kalkulator kewangan">
-    <div class="calc-intro">
-      <p class="calc-eyebrow">Alat percuma · Tanpa daftar</p>
-      <h2>Kalkulator Kewangan Anda</h2>
+  <section id="kalkulator" class="calculators" aria-label="Kalkulator kewangan">
+    <div><h2>Kalkulator<br>Kewangan Anda</h2>
       <p>Buat anggaran, rancang strategi dan lihat unjuran kewangan anda.</p>
       <a class="gold" href="/kalkulator/">Terokai Semua Kalkulator →</a>
     </div>
-    <article><figure class="calc-pic"><img src="{{ '/assets/cal00/retirement.webp' | relative_url }}" alt="" width="623" height="623" loading="lazy"></figure>
-      <h3>{% include cal-symbol.html name="grow" %}Kalkulator Persaraan</h3><p>Anggarkan jumlah dana yang diperlukan semasa persaraan.</p>
+    <article><h3>{% include cal-symbol.html name="grow" %}Kalkulator Persaraan</h3><p>Anggarkan jumlah dana yang diperlukan semasa persaraan.</p>
       <strong id="summaryValue">RM720,000</strong><small id="example">Contoh RM3,000 × 12 × 20 tahun</small>
       <button class="gold" id="quick" aria-controls="estimate">Kira Sekarang　→</button>
     </article>
-    <article><figure class="calc-pic"><img src="{{ '/assets/cal00/growth.webp' | relative_url }}" alt="" width="623" height="623" loading="lazy"></figure>
-      <h3>{% include cal-symbol.html name="chart" %}Pertumbuhan Pelaburan</h3><p>Unjuran nilai pelaburan mengikut tempoh dan kadar andaian.</p>
+    <article><h3>{% include cal-symbol.html name="chart" %}Pertumbuhan Pelaburan</h3><p>Unjuran nilai pelaburan mengikut tempoh dan kadar andaian.</p>
+      <div class="spark" aria-hidden="true">{% for i in (1..10) %}<i style="height:{{ i | times:i }}%"></i>{% endfor %}</div>
       <a class="gold" href="/kalkulator/#pelaburan">Kira Pertumbuhan　→</a>
     </article>
-    <article><figure class="calc-pic"><img src="{{ '/assets/cal00/epf.webp' | relative_url }}" alt="" width="623" height="623" loading="lazy"></figure>
-      <h3>{% include cal-symbol.html name="bank" %}Kelayakan Pelaburan KWSP</h3><p>Semak anggaran kelayakan anda di bawah i-Invest.</p>
+    <article><h3>{% include cal-symbol.html name="bank" %}Kelayakan Pelaburan KWSP</h3><p>Semak anggaran kelayakan anda di bawah i-Invest.</p>
+      <strong class="epf">KWSP <small>i-Invest</small></strong>
       <a class="gold" href="/kalkulator/#kwsp">Semak Kelayakan　→</a>
     </article>
-    <article class="calc-protection"><figure class="calc-pic"><img src="{{ '/assets/cal00/family.webp' | relative_url }}" alt="" width="623" height="623" loading="lazy"></figure>
-      <h3>{% include cal-symbol.html name="secure" %}Keperluan Perlindungan Kewangan</h3><p>Semak jurang Hibah, Critical Illness dan dana kecemasan keluarga.</p>
+    <article class="calc-protection"><h3>{% include cal-symbol.html name="secure" %}Keperluan Perlindungan Kewangan</h3><p>Semak jurang Hibah, Critical Illness dan dana kecemasan keluarga.</p>
+      <div class="protection-mark" aria-hidden="true">{% include cal-symbol.html name="secure" %}</div>
       <a class="gold" href="/kalkulator/#perlindungan">Semak Perlindungan　→</a>
     </article>
   </section>
