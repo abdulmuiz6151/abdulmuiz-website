@@ -125,7 +125,7 @@ async function capturePlan(part){
  return {canvas,width,height:height/2};
 }
 export async function retirementReport(x,y,name,review){
- const [logo,hero,owner]=await Promise.all(['/assets/v2/am.webp','/assets/retirement/sunset.webp','/assets/photos/muiz-hero-cutout.webp'].map(loadPhoto));
+ const [logo,hero,owner,sig]=await Promise.all(['/assets/v2/am.webp','/assets/retirement/sunset.webp','/assets/photos/muiz-hero-cutout.webp','/assets/brand/tandatangan-putih.webp'].map(loadPhoto));
  const pages=[],date=new Date().toLocaleDateString('en-GB',{timeZone:'Asia/Kuala_Lumpur'});
  const gap=y.gap>=.005,years=y.years,per={1:'tahun',2:'6 bulan',4:'suku tahun',12:'bulan'}[x.k];
  let c,t,b,end;
@@ -257,7 +257,8 @@ export async function retirementReport(x,y,name,review){
  t('Bincang bersama Muiz',55,439,24,white,true);
  t('Bawa laporan ini untuk menyemak pilihan pelaburan berkala,',55,470,12,white);
  t('andaian pulangan dan keperluan keluarga anda.',55,489,12,white);
- t('Abdul Mu’iz    /    011-1211 8547',55,527,13,gold,true);
+ c.drawImage(sig,42,497,123,44);
+ t('/    011-1211 8547',172,527,13,gold,true);
  b(36,555,523,125,'#fff1c6');b(48,568,99,99,white);
  qr.forEach((row,i)=>[...row].forEach((v,j)=>{if(v==='1')b(60+j*3,580+i*3,3,3,navy)}));
  t('Tempah sesi melalui WhatsApp',164,604,17,navy,true);

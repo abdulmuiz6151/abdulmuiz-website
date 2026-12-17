@@ -282,6 +282,10 @@ nav#nav a.dd::after{content:"";display:inline-block;width:6px;height:6px;border:
 .author .au-r{font-size:14px;color:var(--soft);margin:2px 0 4px}.author .au-c{font-size:15px;margin:0}
 .author{display:flex;gap:18px;align-items:center;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
 .author img{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:none;border:3px solid var(--gold)}
+.author .au-sig{display:block;width:170px;height:auto;border:0;border-radius:0;object-fit:contain;margin:0 0 -2px -10px}
+.author .au-sig-d{display:none}
+:root[data-theme=dark] .author .au-sig-l{display:none}:root[data-theme=dark] .author .au-sig-d{display:block}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .author .au-sig-l{display:none}:root:not([data-theme=light]) .author .au-sig-d{display:block}}
 .author p{margin:4px 0 0;font-size:15px;line-height:1.55}
 @media(prefers-color-scheme:dark){.post-body a,.art:hover h3{color:#8fb0ff}}
 
