@@ -3,3 +3,6 @@ _site/
 .sass-cache/
 .jekyll-metadata
 _site_preview/
+__pycache__/
+.dev.vars
+node_modules/

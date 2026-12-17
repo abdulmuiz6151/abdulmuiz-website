@@ -26,6 +26,8 @@ async function skema(env) {
     )`),
     env.DB.prepare('CREATE INDEX IF NOT EXISTS komen_halaman ON komen (halaman, status)'),
     env.DB.prepare('CREATE INDEX IF NOT EXISTS komen_ip ON komen (ip, dibuat)'),
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS gagal_masuk (ip TEXT NOT NULL, masa INTEGER NOT NULL)'),
+    env.DB.prepare('CREATE INDEX IF NOT EXISTS gagal_masuk_ip ON gagal_masuk (ip, masa)'),
   ]);
   skemaSiap = true;
 }
@@ -39,8 +41,9 @@ export default {
       await skema(env);
       if (url.pathname === '/api/komen' && req.method === 'GET') return senarai(url, env, cors);
       if (url.pathname === '/api/komen' && req.method === 'POST') return hantar(req, env, ctx, cors);
-      if (url.pathname === '/urus' && req.method === 'GET') return halamanUrus(url, env);
-      if (url.pathname === '/urus/satu' && req.method === 'GET') return halamanSatu(url, env);
+      if (url.pathname === '/urus' && req.method === 'GET') return halamanUrus(req, env, null);
+      if (url.pathname === '/urus' && req.method === 'POST') return halamanUrus(req, env, (await req.formData()).get('k'));
+      if (url.pathname === '/urus/satu' && req.method === 'GET') return halamanSatu(url, req, env);
       if (url.pathname === '/urus/tindakan' && req.method === 'POST') return tindakan(req, env);
       if (url.pathname === '/urus/uji-emel' && req.method === 'POST') return ujiEmel(req, env);
       if (url.pathname === '/') return new Response('Ruangan komen abdulmuiz.my', { headers: { 'content-type': 'text/plain; charset=utf-8' } });
@@ -143,12 +146,12 @@ async function emelNotifikasi(env, req, k) {
 async function ujiEmel(req, env) {
   const f = await req.formData();
   const k = f.get('k');
-  if (!kunciSah(env, k)) return halamanHtml('Tidak dibenarkan', '<h1>Kunci tidak sah</h1>');
+  if (!(await semakKunci(req, env, k))) return halamanHtml('Tidak dibenarkan', '<h1>Kunci tidak sah</h1>');
   const hasil = await emelNotifikasi(env, req, { id: 0, halaman: '/ilmu-kewangan/', tajuk: 'Ujian notifikasi', nama: 'Ujian sistem', teks: 'Ini emel ujian daripada halaman urus komen. Jika anda terima emel ini, notifikasi berfungsi.' });
   const ok = hasil === 'OK';
   return halamanHtml('Uji emel', `<h1>${ok ? 'Emel ujian telah dihantar. Semak Gmail anda (termasuk Spam).' : 'Emel ujian GAGAL'}</h1>
   ${ok ? '' : `<p>Sebab: <code>${esc(hasil)}</code></p><p>Hantar screenshot halaman ini kepada Claude.</p>`}
-  <p><a href="/urus?k=${encodeURIComponent(k)}">← Kembali</a></p>`);
+  ${butangKembali(k)}`);
 }
 
 // ---------- Halaman urus (untuk pemilik laman sahaja) ----------
@@ -181,8 +184,33 @@ function kunciSah(env, k) {
   return a.length >= 8 && samaSelamat(String(k || '').trim(), a);
 }
 
-async function sahId(env, id, s, k) {
+// Had cubaan kunci salah: 10 kali sejam bagi setiap pelawat (IP disamarkan).
+const HAD_GAGAL = 10;
+async function ipSamar(req, env) {
+  return hash('masuk:' + (req.headers.get('cf-connecting-ip') || '') + (env.ADMIN_KEY || ''));
+}
+async function dikunci(req, env) {
+  const r = await env.DB.prepare('SELECT COUNT(*) AS n FROM gagal_masuk WHERE ip = ? AND masa > ?')
+    .bind(await ipSamar(req, env), Date.now() - 3600e3).first();
+  return r.n >= HAD_GAGAL;
+}
+async function semakKunci(req, env, k) {
+  if (!k) return false;
+  if (await dikunci(req, env)) return false;
   if (kunciSah(env, k)) return true;
+  const sekarang = Date.now();
+  await env.DB.batch([
+    env.DB.prepare('INSERT INTO gagal_masuk (ip, masa) VALUES (?, ?)').bind(await ipSamar(req, env), sekarang),
+    env.DB.prepare('DELETE FROM gagal_masuk WHERE masa < ?').bind(sekarang - 86400e3),
+  ]);
+  return false;
+}
+function butangKembali(k, teks = '← Kembali ke senarai komen') {
+  return `<form method="post" action="/urus" style="display:inline"><input type="hidden" name="k" value="${esc(k)}"><button class="ba">${teks}</button></form>`;
+}
+
+async function sahId(req, env, id, s, k) {
+  if (k && (await semakKunci(req, env, k))) return true;
   return env.ADMIN_KEY && samaSelamat(s, await tandatangan(env, id));
 }
 
@@ -220,24 +248,24 @@ function kad(env, k, auth) {
   <button class="pa" name="act" value="padam" onclick="return confirm('Padam komen ini?')">Padam</button></div></form></div>`;
 }
 
-async function halamanSatu(url, env) {
+async function halamanSatu(url, req, env) {
   const id = Number(url.searchParams.get('id'));
   const s = url.searchParams.get('s');
-  if (!id || !(await sahId(env, id, s))) return halamanHtml('Tidak dibenarkan', '<h1>Pautan tidak sah</h1>');
+  if (!id || !(await sahId(req, env, id, s))) return halamanHtml('Tidak dibenarkan', '<h1>Pautan tidak sah</h1>');
   const k = await env.DB.prepare('SELECT * FROM komen WHERE id = ?').bind(id).first();
   if (!k || k.status === 'padam') return halamanHtml('Tiada', '<h1>Komen ini telah dipadam.</h1>');
   return halamanHtml('Urus komen', `<h1>Urus komen</h1>${kad(env, k, `<input type="hidden" name="s" value="${esc(s)}">`)}`);
 }
 
-async function halamanUrus(url, env) {
-  const k = url.searchParams.get('k');
-  if (!kunciSah(env, k)) {
+async function halamanUrus(req, env, k) {
+  if (!(await semakKunci(req, env, k))) {
     const a = kunciAdmin(env);
     let mesej = '';
     if (!a) mesej = 'Rahsia ADMIN_KEY belum dibaca oleh sistem. Semak Settings &gt; Variables and Secrets, kemudian tunggu 1 minit.';
     else if (a.length < 8) mesej = 'ADMIN_KEY terlalu pendek (minimum 8 aksara). Tukar kepada kata laluan yang lebih panjang.';
+    else if (k && (await dikunci(req, env))) mesej = 'Terlalu banyak cubaan salah. Cuba lagi selepas 1 jam.';
     else if (k) mesej = 'Kunci salah. Pastikan huruf besar/kecil sama. Cuba salin-tampal dari Notes.';
-    return halamanHtml('Urus komen', `<h1>Urus komen</h1>${mesej ? `<p style="color:#c4161c;font-weight:bold">${mesej}</p>` : ''}<form method="get"><p>Masukkan kunci admin:</p><input name="k" type="password" style="padding:8px;width:100%;box-sizing:border-box"><div class="b"><button class="ba">Masuk</button></div></form>`);
+    return halamanHtml('Urus komen', `<h1>Urus komen</h1>${mesej ? `<p style="color:#c4161c;font-weight:bold">${mesej}</p>` : ''}<form method="post" action="/urus"><p>Masukkan kunci admin:</p><input name="k" type="password" style="padding:8px;width:100%;box-sizing:border-box"><div class="b"><button class="ba">Masuk</button></div></form>`);
   }
   const auth = `<input type="hidden" name="k" value="${esc(k)}">`;
   const t = await env.DB.prepare("SELECT * FROM komen WHERE status = 'tunggu' ORDER BY dibuat DESC LIMIT 100").all();
@@ -255,7 +283,7 @@ async function tindakan(req, env) {
   const f = await req.formData();
   const id = Number(f.get('id'));
   const k = f.get('k');
-  if (!id || !(await sahId(env, id, f.get('s'), k))) return halamanHtml('Tidak dibenarkan', '<h1>Pautan tidak sah</h1>');
+  if (!id || !(await sahId(req, env, id, f.get('s'), k))) return halamanHtml('Tidak dibenarkan', '<h1>Pautan tidak sah</h1>');
   const act = f.get('act');
   const balasan = String(f.get('balasan') || '').trim().slice(0, MAKS_TEKS) || null;
   if (act === 'padam') {
@@ -267,7 +295,7 @@ async function tindakan(req, env) {
     return halamanHtml('Ralat', '<h1>Tindakan tidak dikenali</h1>');
   }
   const kmn = await env.DB.prepare('SELECT halaman FROM komen WHERE id = ?').bind(id).first();
-  const balik = kunciSah(env, k) ? `<a href="/urus?k=${encodeURIComponent(k)}">← Kembali ke senarai komen</a> · ` : '';
+  const balik = k && kunciSah(env, k) ? butangKembali(k) : '';
   return halamanHtml('Siap', `<h1>${act === 'padam' ? 'Komen telah dipadam.' : 'Komen telah dipaparkan di laman.'}</h1>
-  <p>${balik}<a href="${esc(env.SITE + (kmn?.halaman || '/'))}#komen" target="_blank">Lihat artikel</a></p>`);
+  ${balik}<p><a href="${esc(env.SITE + (kmn?.halaman || '/'))}#komen" target="_blank">Lihat artikel</a></p>`);
 }
