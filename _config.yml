@@ -22,6 +22,9 @@ contact:
   wa_message: "Assalamualaikum Mu'iz, saya dapat maklumat dari abdulmuiz.my dan ingin bertanya tentang "
   ilindung_daftar: "https://caliph.biz/p/CG2742"   # pautan affiliate i-Lindung (pendaftaran dikira di bawah anda)
   ilindung_sertai: "https://caliph.biz/portal/?join=CG2742"   # pautan daftar Affiliate Caliph Group (rekrut)
+vip:
+  url: "https://vip.abdulmuiz.my/"   # alamat alat Portfolio Review (dilindungi Cloudflare Access)
+  live: false                        # true selepas Cloudflare siap; false = butang log masuk buka WhatsApp
 intro_video_url: ""  # Pautan HTTPS video pengenalan Kenali Muiz
 social_links:
   facebook: "https://www.facebook.com/MuizAstute/"
