@@ -24,7 +24,7 @@ contact:
   ilindung_sertai: "https://caliph.biz/portal/?join=CG2742"   # pautan daftar Affiliate Caliph Group (rekrut)
 vip:
   url: "https://vip.abdulmuiz.my/"   # alamat alat Portfolio Review (dilindungi Cloudflare Access)
-  live: false                        # true selepas Cloudflare siap; false = butang log masuk buka WhatsApp
+  live: true                        # true selepas Cloudflare siap; false = butang log masuk buka WhatsApp
 intro_video_url: ""  # Pautan HTTPS video pengenalan Kenali Muiz
 social_links:
   facebook: "https://www.facebook.com/MuizAstute/"
