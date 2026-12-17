@@ -6,7 +6,7 @@ css: vip
 image: /assets/og-default.jpg
 ---
 {% capture wa_book %}https://wa.me/{{ site.contact.whatsapp }}?text={{ "Assalamualaikum Mu'iz, saya dapat maklumat dari halaman VIP Access abdulmuiz.my dan ingin membuat temujanji sesi Portfolio Review." | uri_escape }}{% endcapture %}
-{% capture wa_access %}https://wa.me/{{ site.contact.whatsapp }}?text={{ "Assalamualaikum Mu'iz, saya klien anda dan ingin mendapatkan akses VIP Access (Portfolio Review). Emel saya: " | uri_escape }}{% endcapture %}
+{% capture wa_access %}https://wa.me/{{ site.contact.whatsapp }}?text={{ "Assalamualaikum Mu'iz, saya berminat dengan VIP Access dan ingin set temu janji pertama untuk sesi Portfolio Review. Bila masa yang sesuai?" | uri_escape }}{% endcapture %}
 <section class="vip-hero">
   <div class="wrap vip-hero-in">
     <div class="vip-hero-text">
@@ -27,6 +27,30 @@ image: /assets/og-default.jpg
       <img src="{{ '/assets/photos/muiz-hero-cutout.webp' | relative_url }}" alt="Abdul Mu'iz Abu Bakar" width="719" height="1090" fetchpriority="high">
       <p class="vip-name"><b>Abdul Mu'iz Abu Bakar</b><span>Wakil Pemasaran, Astute Fund Management</span></p>
     </div>
+  </div>
+</section>
+
+<section class="sec vip-show" aria-labelledby="vip-show-h">
+  <div class="wrap">
+    <div class="vip-show-head"><p class="vip-eyebrow">Sekilas pandang</p><h2 id="vip-show-h">Inilah yang anda dapat</h2><p>Analisis portfolio di skrin, dan laporan PDF untuk simpanan anda.</p></div>
+    <div class="vip-show-grid">
+      <figure class="vip-stack">
+        <div class="vip-shot s1"><span class="vip-shot-bar" aria-hidden="true"><i></i><i></i><i></i>Data &amp; transaksi</span><img src="{{ '/assets/vip/skrin-data.webp' | relative_url }}" alt="Skrin kemasukan dana dan transaksi" width="1200" height="806" loading="lazy"></div>
+        <div class="vip-shot s2"><span class="vip-shot-bar" aria-hidden="true"><i></i><i></i><i></i>Simulasi perbandingan</span><img src="{{ '/assets/vip/skrin-simulasi.webp' | relative_url }}" alt="Graf simulasi perbandingan dengan KLCI, KWSP, ASB dan Tabung Haji" width="1200" height="661" loading="lazy"></div>
+        <div class="vip-shot s3"><span class="vip-shot-bar" aria-hidden="true"><i></i><i></i><i></i>Prestasi mengikut dana</span><img src="{{ '/assets/vip/skrin-prestasi.webp' | relative_url }}" alt="Jadual prestasi setiap dana" width="1200" height="402" loading="lazy"></div>
+        <div class="vip-shot s4"><span class="vip-shot-bar" aria-hidden="true"><i></i><i></i><i></i>Analisis portfolio</span><img src="{{ '/assets/vip/skrin-analisis.webp' | relative_url }}" alt="Skrin rumusan dan graf perjalanan pelaburan" width="1200" height="1061" loading="lazy"></div>
+        <figcaption><b>Di skrin</b> Rumusan, graf sejak tarikh beli, prestasi setiap dana dan simulasi.</figcaption>
+      </figure>
+      <figure class="vip-papers">
+        <img class="p1" src="{{ '/assets/vip/laporan-simulasi.webp' | relative_url }}" alt="Halaman laporan PDF: simulasi sejarah" width="720" height="1019" loading="lazy">
+        <img class="p2" src="{{ '/assets/vip/laporan-analisis.webp' | relative_url }}" alt="Halaman laporan PDF: analisis portfolio" width="720" height="1019" loading="lazy">
+        <img class="p3" src="{{ '/assets/vip/laporan-ringkasan.webp' | relative_url }}" alt="Halaman laporan PDF: ringkasan portfolio" width="720" height="1019" loading="lazy">
+        <span class="vip-pdf-tag" aria-hidden="true">PDF</span>
+        <figcaption><b>Laporan PDF</b> Sekitar 10 halaman, siap untuk disimpan atau dicetak.</figcaption>
+      </figure>
+    </div>
+    <p class="vip-show-note">Contoh paparan menggunakan data ilustrasi, bukan data klien sebenar. Angka sebenar bergantung pada transaksi anda.</p>
+    <div class="vip-show-cta"><a class="vip-gold" href="#log-masuk">Log Masuk Klien</a><a class="btn-ghost dark" href="{{ wa_access }}" target="_blank" rel="noopener" data-track="vip-temujanji-show">Jom set temu janji</a></div>
   </div>
 </section>
 
@@ -75,18 +99,20 @@ image: /assets/og-default.jpg
       <div class="vip-login-crown" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 8.5 7.5 12 12 5l4.5 7L21 8.5 19 18H5zM5 19.5h14V21H5z"/></svg></div>
       <h2>Log Masuk Klien VIP</h2>
       {% if site.vip.live %}
-      <p>Masukkan emel yang telah didaftarkan dengan saya. Anda akan menerima <b>kod 6 digit</b> di emel tersebut. Tiada kata laluan untuk diingat.</p>
-      <a class="vip-gold vip-big" href="{{ site.vip.url }}" data-track="vip-log-masuk">Log Masuk ke VIP Access</a>
+      <p>Sudah ada akses? Log masuk dengan emel yang didaftarkan. Anda akan menerima <b>kod 6 digit</b> di emel tersebut. Tiada kata laluan untuk diingat.</p>
+      <a class="vip-gold vip-big" href="{{ site.vip.url }}" data-track="vip-log-masuk">Ya, saya klien VIP · Log masuk</a>
       <ol class="vip-steps">
         <li>Tekan butang di atas</li>
         <li>Taip emel berdaftar anda</li>
         <li>Masukkan kod 6 digit dari emel</li>
       </ol>
-      {% else %}
-      <p>Log masuk VIP sedang disediakan dan akan dibuka tidak lama lagi. Klien sedia ada boleh minta akses awal melalui WhatsApp.</p>
-      <a class="vip-gold vip-big" href="{{ wa_access }}" target="_blank" rel="noopener" data-track="vip-minta-akses">Minta Akses melalui WhatsApp</a>
       {% endif %}
-      <p class="vip-login-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5zm0 10.9h6c-.5 3.9-3 7.3-6 8.3z"/></svg> Akses hanya untuk emel yang didaftarkan oleh Mu'iz. Belum ada akses? <a href="{{ wa_access }}" target="_blank" rel="noopener">Minta akses</a></p>
+      <div class="vip-noaccess">
+        <h3>Belum ada akses?</h3>
+        <p>Akses VIP diberikan selepas <b>temu janji pertama</b> bersama saya. Jom set temu janji, dan saya akan daftarkan emel anda.</p>
+        <a class="vip-wa-btn" href="{{ wa_access }}" target="_blank" rel="noopener" data-track="vip-minta-akses"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>Jom Set Temu Janji</a>
+      </div>
+      <p class="vip-login-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5zm0 10.9h6c-.5 3.9-3 7.3-6 8.3z"/></svg> Akses hanya untuk emel yang didaftarkan oleh Mu'iz.{% if site.vip.live %} <a class="vip-admin-link" href="{{ site.vip.url }}admin/" rel="nofollow">Log masuk admin</a>{% endif %}</p>
     </div>
   </div>
 </section>
