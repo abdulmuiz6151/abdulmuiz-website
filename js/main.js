@@ -305,3 +305,48 @@ document.querySelectorAll('.ask-form').forEach(function (f) {
     lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); });
   }
 }
+
+/* Butang kongsi artikel (_includes/share.html) */
+document.querySelectorAll('.share').forEach(function (box) {
+  var url = box.dataset.url, title = box.dataset.title, tip = box.querySelector('.share-tip');
+  var e = encodeURIComponent;
+  function u(src) { return url + '?utm_source=' + src + '&utm_medium=share'; }
+  var links = {
+    whatsapp: 'https://wa.me/?text=' + e(title + '\n' + u('whatsapp')),
+    facebook: 'https://www.facebook.com/sharer/sharer.php?u=' + e(u('facebook')),
+    threads: 'https://www.threads.com/intent/post?text=' + e(title) + '&url=' + e(u('threads')),
+    x: 'https://x.com/intent/post?text=' + e(title) + '&url=' + e(u('x'))
+  };
+  function track(net) { if (window.gtag) gtag('event', 'share', { method: net, content_type: 'artikel', item_id: location.pathname }); }
+  function say(msg) { tip.textContent = msg; tip.hidden = false; clearTimeout(say.t); say.t = setTimeout(function () { tip.hidden = true; }, 6000); }
+  function copy(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).catch(function () { return fallback(text); });
+    return fallback(text);
+  }
+  function fallback(text) {
+    var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (err) {}
+    ta.remove(); return Promise.resolve();
+  }
+  box.querySelectorAll('.sh').forEach(function (b) {
+    var net = b.dataset.net;
+    if (links[net]) b.href = links[net];
+    b.addEventListener('click', function (ev) {
+      track(net);
+      if (links[net]) return; /* pautan biasa terbuka dalam tab baru */
+      ev.preventDefault();
+      var link = u(net === 'copy' ? 'salin' : net);
+      var app = net === 'instagram' ? 'Instagram' : net === 'tiktok' ? 'TikTok' : '';
+      /* Telefon: buka menu kongsi telefon (ada Instagram, TikTok, Telegram dll.) */
+      if (app && navigator.share && matchMedia('(pointer:coarse)').matches) {
+        navigator.share({ title: title, text: title, url: link }).catch(function () {});
+        return;
+      }
+      copy(title + '\n' + link).then(function () {
+        say(app ? 'Pautan disalin. Buka ' + app + ', kemudian tampal (paste) pautan dalam Story, bio atau mesej anda.'
+                : 'Pautan artikel telah disalin. Tampal (paste) di mana-mana untuk kongsi.');
+      });
+    });
+  });
+});

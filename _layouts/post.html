@@ -10,11 +10,13 @@ layout: default
       <h1>{{ page.title }}</h1>
       <p class="post-lead">{{ page.description }}</p>
       <p class="byline">Oleh <b>{{ site.author.name }}</b> · <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d/%-m/%Y" }}</time> · {% assign w = content | number_of_words %}{{ w | divided_by: 200 | at_least: 1 }} min bacaan</p>
+      {% include share.html compact=true %}
     </div>
   </header>
   <div class="wrap narrow post-body">
     {% if page.poster %}<figure class="post-poster"><img src="{{ page.poster | relative_url }}" alt="Poster: {{ page.title | escape }}" loading="eager"><figcaption>Poster asal oleh {{ site.author.name }}</figcaption></figure>{% elsif page.thumb %}<figure class="post-fig"><img src="{{ page.thumb | relative_url }}" alt="Ilustrasi: {{ page.title | escape }}" width="900" height="510"></figure>{% endif %}
     {{ content }}
+    {% include share.html %}
     {% assign k = page.cta | default: "persaraan" %}{% assign cta = site.data.cta[k] %}
     <aside class="post-cta {{ c }}">
       <h2>{{ cta.tajuk }}</h2>
@@ -27,18 +29,8 @@ layout: default
       <div><span class="au-k">Ditulis oleh</span><b>{{ site.author.name }}</b><p class="au-r">Wakil Pemasaran, Astute Fund Management · Rakan Affiliate i-Lindung KWSP · Life Planner, AIA Public Takaful</p><p class="au-c">WhatsApp: <a href="https://wa.me/{{ site.contact.whatsapp }}" target="_blank" rel="noopener">{{ site.contact.whatsapp_display }}</a></p></div>
     </aside>
     <aside class="post-note"><strong>Penafian:</strong> Artikel ini ditulis oleh {{ site.author.name }} untuk tujuan pendidikan dan maklumat umum sahaja. Segala pendapat dan pandangan di dalamnya ialah pandangan peribadi penulis, bukan maklumat atau pendirian rasmi mana-mana syarikat, dan bukan nasihat kewangan atau pelaburan. Untuk maklumat rasmi, sila rujuk laman web rasmi syarikat dan dokumen produk (seperti prospektus, Lembaran Penerangan Produk atau sijil takaful) sebelum membuat keputusan.</aside>
-    {% if site.comments.hyvor_website_id != "" and site.comments.hyvor_website_id or site.comments.cusdis_app_id != "" and site.comments.cusdis_app_id %}
-    <section class="post-comments" id="komen">
-      <h2>Komen &amp; Soalan</h2>
-      <p class="muted small">Komen akan dipaparkan selepas disemak. Jangan kongsi maklumat sulit seperti No. KP atau butiran akaun. Untuk soalan peribadi, sila <a href="https://wa.me/{{ site.contact.whatsapp }}">WhatsApp saya</a>.</p>
-      {% if site.comments.hyvor_website_id and site.comments.hyvor_website_id != "" %}
-      <script async src="https://talk.hyvor.com/embed/embed.js" type="module"></script>
-      <hyvor-talk-comments website-id="{{ site.comments.hyvor_website_id }}" page-id="{{ page.url }}"></hyvor-talk-comments>
-      {% else %}
-      <div id="cusdis_thread" data-host="https://cusdis.com" data-app-id="{{ site.comments.cusdis_app_id }}" data-page-id="{{ page.url }}" data-page-url="{{ page.url | absolute_url }}" data-page-title="{{ page.title | escape }}"></div>
-      <script async defer src="https://cusdis.com/js/cusdis.es.js"></script>
-      {% endif %}
-    </section>
+    {% if site.comments.api and site.comments.api != "" %}
+    {% include komen.html %}
     {% else %}
     <section class="post-comments" id="komen">
       <h2>Ada soalan atau pendapat?</h2>

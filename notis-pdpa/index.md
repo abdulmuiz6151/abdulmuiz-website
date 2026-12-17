@@ -3,7 +3,7 @@ layout: page
 title: "Notis Privasi (PDPA)"
 description: "Notis privasi abdulmuiz.my selaras dengan Akta Perlindungan Data Peribadi 2010: data yang dikumpul, tujuan, hak anda dan cara menghubungi."
 permalink: /notis-pdpa/
-updated: "14 Disember 2026"
+updated: "17 Disember 2026"
 ---
 
 Notis ini menerangkan cara Abdul Mu'iz Abu Bakar ("saya") mengumpul dan menggunakan data peribadi anda melalui laman web abdulmuiz.my, selaras dengan **Akta Perlindungan Data Peribadi 2010 (Akta 709)**.
@@ -13,6 +13,7 @@ Notis ini menerangkan cara Abdul Mu'iz Abu Bakar ("saya") mengumpul dan mengguna
 Saya hanya mengumpul data yang anda berikan sendiri, iaitu:
 
 - **Nama, nombor telefon, topik dan mesej** yang anda isi dalam borang "Hubungi Saya", yang dihantar kepada saya melalui WhatsApp;
+- **Nama dan komen** yang anda tulis di ruangan komen artikel. Nama dan komen ini akan dipaparkan secara awam selepas disemak. Alamat IP anda disimpan dalam bentuk yang disamarkan (tidak boleh dibaca semula) selama 30 hari untuk menyekat spam, kemudian dipadam. Data komen disimpan di pelayan Cloudflare;
 - Maklumat yang anda kongsi semasa berhubung dengan saya melalui WhatsApp, emel atau media sosial.
 
 Kalkulator di laman ini dikira dalam pelayar anda sendiri. **Angka yang anda masukkan tidak dihantar atau disimpan** oleh saya, kecuali jika anda memilih untuk menghantarnya melalui butang WhatsApp.
@@ -44,6 +45,7 @@ Anda berhak untuk:
 
 - Meminta akses kepada data peribadi anda;
 - Meminta pembetulan data yang tidak tepat;
+- Meminta komen anda dipadam daripada laman ini;
 - Menarik balik persetujuan atau meminta saya berhenti menghubungi anda pada bila-bila masa.
 
 ## 7. Hubungi saya
