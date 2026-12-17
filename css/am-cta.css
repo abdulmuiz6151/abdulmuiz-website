@@ -4,7 +4,7 @@
 .am-quote{position:relative;background:white;color:#061c43;padding:18px;border:3px solid #f4c536;border-radius:36px;margin-left:-10%;font-weight:600}
 .am-quote:before{content:"";position:absolute;left:-17px;bottom:22%;border:9px solid transparent;border-right-color:#f4c536}
 .am-invite h2,.am-line{font:italic 900 clamp(20px,2vw,29px)/1.16 Montserrat,sans-serif;letter-spacing:-.045em;margin-bottom:9px}
-.am-meet img.am-sign{position:static;display:block;width:clamp(220px,26vw,360px);height:auto;margin:4px 0 -6px -6%;object-fit:contain;-webkit-mask-image:none;mask-image:none;z-index:auto}
+.am-meet img.am-sign{--w:clamp(220px,26vw,360px);position:static;display:block;width:var(--w);height:auto;margin:10px 0 calc(var(--w)*-.15) -6%;object-fit:contain;-webkit-mask-image:none;mask-image:none;z-index:auto}
 .am-invite ul{text-align:left;padding:0;margin:10px 0;list-style:none}
 .am-invite li{display:flex;gap:.6em;margin:.42em 0}
 .am-invite li:before{content:"✓";background:#ffcf37;color:#041b3a;width:1.35em;height:1.35em;flex:none;text-align:center;border-radius:50%;font-weight:900}

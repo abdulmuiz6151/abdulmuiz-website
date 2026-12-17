@@ -257,7 +257,7 @@ export async function retirementReport(x,y,name,review){
  t('Bincang bersama Muiz',55,439,24,white,true);
  t('Bawa laporan ini untuk menyemak pilihan pelaburan berkala,',55,470,12,white);
  t('andaian pulangan dan keperluan keluarga anda.',55,489,12,white);
- c.drawImage(sig,42,497,123,44);
+ c.drawImage(sig,42,505,123,44);
  t('/    011-1211 8547',172,527,13,gold,true);
  b(36,555,523,125,'#fff1c6');b(48,568,99,99,white);
  qr.forEach((row,i)=>[...row].forEach((v,j)=>{if(v==='1')b(60+j*3,580+i*3,3,3,navy)}));

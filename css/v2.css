@@ -84,7 +84,7 @@ nav#nav{display:flex;position:static;flex-direction:row;align-items:center;backg
 .shortcuts a:hover{text-decoration:underline}
 .portrait{position:absolute;left:60%;top:3%;width:22%;height:110%;object-fit:cover;object-position:top;filter:drop-shadow(-5px 6px 12px #06173188)}
 .credentials{width:17%;position:relative;margin-top:2%;z-index:1}
-.credentials>.sig-img{display:block;width:150%;max-width:none;height:auto;margin:-14% 0 2% -38%}
+.credentials>.sig-img{display:block;width:150%;max-width:none;height:auto;margin:-4% 0 -21% -38%}
 .roles,.intro ul{padding:0;list-style:none}
 .roles li,.intro li{position:relative;padding-left:18px;margin:10px 0;line-height:1.32;font-size:clamp(14px,1.09vw,17px)}
 .roles li:before,.intro li:before{content:"▸";position:absolute;left:0;color:#ffc931}
@@ -177,7 +177,7 @@ body .btn-wa,body .svc-btns .btn-wa,body .wa-btn:hover{color:#001c15}
  .pitch{width:100%;position:relative}.pitch h1{font-size:9.75vw}.pitch p{max-width:100%;font-size:14px}.pitch .kicker{font-size:11px}
  .skyline:before{background:linear-gradient(#021934 22%,transparent 65%),linear-gradient(90deg,transparent 32%,#001738ed 58%),url(/assets/v2/kl.webp) 80% bottom/auto 78% no-repeat}
  .stage .portrait{left:0;bottom:-2%;width:51%;max-height:56%;object-fit:contain;object-position:bottom}
- .credentials{width:49%;margin:32px 0 0 auto}.credentials>.sig-img{width:112%;margin:-6% 0 4% -14%}.credentials li{padding-left:12px}
+ .credentials{width:49%;margin:32px 0 0 auto}.credentials>.sig-img{width:112%;margin:0 0 -15% -14%}.credentials li{padding-left:12px}
  .skyline:after{height:11%}.bar{min-height:60px;gap:6px}.menu-btn{padding:6px}.word b{font-size:17px}.word small{font-size:8px}.brand .badge{width:42px}.brand{gap:7px}
  .strip-in{font-size:12px}.strip .socials svg{width:21px;height:21px}.strip .socials{gap:5px}
  .pillars,.calculators,.intro,.landing .articles,.biography{grid-template-columns:1fr}
