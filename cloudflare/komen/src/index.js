@@ -42,6 +42,7 @@ export default {
       if (url.pathname === '/urus' && req.method === 'GET') return halamanUrus(url, env);
       if (url.pathname === '/urus/satu' && req.method === 'GET') return halamanSatu(url, env);
       if (url.pathname === '/urus/tindakan' && req.method === 'POST') return tindakan(req, env);
+      if (url.pathname === '/urus/uji-emel' && req.method === 'POST') return ujiEmel(req, env);
       if (url.pathname === '/') return new Response('Ruangan komen abdulmuiz.my', { headers: { 'content-type': 'text/plain; charset=utf-8' } });
       return new Response('Tiada', { status: 404 });
     } catch (e) {
@@ -107,7 +108,10 @@ async function hantar(req, env, ctx, cors) {
 }
 
 async function emelNotifikasi(env, req, k) {
-  if (!env.EMAIL || !env.ADMIN_EMAIL) return;
+  if (!env.EMAIL || !env.ADMIN_EMAIL) {
+    console.error('Emel tidak dihantar: ' + (!env.EMAIL ? 'binding EMAIL tiada' : 'rahsia ADMIN_EMAIL belum diisi'));
+    return 'TIADA_TETAPAN';
+  }
   const base = new URL(req.url).origin;
   const s = await tandatangan(env, k.id);
   const pautan = `${base}/urus/satu?id=${k.id}&s=${s}`;
@@ -127,9 +131,24 @@ async function emelNotifikasi(env, req, k) {
       subject: `Komen baru: ${k.nama} di "${k.tajuk}"`.slice(0, 180),
       text, html,
     });
+    console.log('Emel notifikasi dihantar untuk komen #' + k.id);
+    return 'OK';
   } catch (e) {
     console.error('Emel gagal', e.code || '', e.message);
+    return (e.code || 'RALAT') + ': ' + e.message;
   }
+}
+
+// Butang "Uji emel" di halaman urus: hantar emel ujian dan tunjuk keputusan terus di skrin.
+async function ujiEmel(req, env) {
+  const f = await req.formData();
+  const k = f.get('k');
+  if (!kunciSah(env, k)) return halamanHtml('Tidak dibenarkan', '<h1>Kunci tidak sah</h1>');
+  const hasil = await emelNotifikasi(env, req, { id: 0, halaman: '/ilmu-kewangan/', tajuk: 'Ujian notifikasi', nama: 'Ujian sistem', teks: 'Ini emel ujian daripada halaman urus komen. Jika anda terima emel ini, notifikasi berfungsi.' });
+  const ok = hasil === 'OK';
+  return halamanHtml('Uji emel', `<h1>${ok ? 'Emel ujian telah dihantar. Semak Gmail anda (termasuk Spam).' : 'Emel ujian GAGAL'}</h1>
+  ${ok ? '' : `<p>Sebab: <code>${esc(hasil)}</code></p><p>Hantar screenshot halaman ini kepada Claude.</p>`}
+  <p><a href="/urus?k=${encodeURIComponent(k)}">← Kembali</a></p>`);
 }
 
 // ---------- Halaman urus (untuk pemilik laman sahaja) ----------
@@ -216,6 +235,7 @@ async function halamanUrus(url, env) {
   const kira = await env.DB.prepare("SELECT status, COUNT(*) AS n FROM komen GROUP BY status").all();
   const n = Object.fromEntries(kira.results.map((r) => [r.status, r.n]));
   return halamanHtml('Urus komen', `<h1>Urus komen abdulmuiz.my</h1>
+  <form method="post" action="/urus/uji-emel">${auth}<div class="b"><button class="ba">Uji emel notifikasi</button></div></form>
   <p>Dipaparkan: <b>${n.lulus || 0}</b> · Menunggu: <b>${n.tunggu || 0}</b> · Dipadam: ${n.padam || 0}</p>
   <h2>Menunggu kelulusan</h2>${t.results.map((x) => kad(env, x, auth)).join('') || '<p>Tiada komen baru.</p>'}
   <h2>Terkini dipaparkan</h2>${l.results.map((x) => kad(env, x, auth)).join('') || '<p>Belum ada.</p>'}`);
