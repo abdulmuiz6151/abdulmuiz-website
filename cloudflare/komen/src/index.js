@@ -172,8 +172,13 @@ function samaSelamat(a, b) {
   return r === 0;
 }
 
+function kunciAdmin(env) {
+  return String(env.ADMIN_KEY || '').trim();
+}
+
 function kunciSah(env, k) {
-  return env.ADMIN_KEY && env.ADMIN_KEY.length >= 16 && samaSelamat(k, env.ADMIN_KEY);
+  const a = kunciAdmin(env);
+  return a.length >= 8 && samaSelamat(String(k || '').trim(), a);
 }
 
 async function sahId(env, id, s, k) {
@@ -227,7 +232,12 @@ async function halamanSatu(url, env) {
 async function halamanUrus(url, env) {
   const k = url.searchParams.get('k');
   if (!kunciSah(env, k)) {
-    return halamanHtml('Urus komen', `<h1>Urus komen</h1><form method="get"><p>Masukkan kunci admin:</p><input name="k" type="password" style="padding:8px;width:100%;box-sizing:border-box"><div class="b"><button class="ba">Masuk</button></div></form>`);
+    const a = kunciAdmin(env);
+    let mesej = '';
+    if (!a) mesej = 'Rahsia ADMIN_KEY belum dibaca oleh sistem. Semak Settings &gt; Variables and Secrets, kemudian tunggu 1 minit.';
+    else if (a.length < 8) mesej = 'ADMIN_KEY terlalu pendek (minimum 8 aksara). Tukar kepada kata laluan yang lebih panjang.';
+    else if (k) mesej = 'Kunci salah. Pastikan huruf besar/kecil sama. Cuba salin-tampal dari Notes.';
+    return halamanHtml('Urus komen', `<h1>Urus komen</h1>${mesej ? `<p style="color:#c4161c;font-weight:bold">${mesej}</p>` : ''}<form method="get"><p>Masukkan kunci admin:</p><input name="k" type="password" style="padding:8px;width:100%;box-sizing:border-box"><div class="b"><button class="ba">Masuk</button></div></form>`);
   }
   const auth = `<input type="hidden" name="k" value="${esc(k)}">`;
   const t = await env.DB.prepare("SELECT * FROM komen WHERE status = 'tunggu' ORDER BY dibuat DESC LIMIT 100").all();

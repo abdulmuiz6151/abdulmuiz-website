@@ -22,7 +22,7 @@ maksimum 2 pautan setiap komen, dan semua komen disemak sebelum dipaparkan.
    - Deploy command: `npx wrangler deploy`
    - (Pilihan) Build watch paths: `cloudflare/komen/*` supaya ia tidak dibina semula setiap kali artikel ditambah.
 3. **Rahsia**: dalam Worker `abdulmuiz-komen` > Settings > Variables and Secrets, tambah
-   - `ADMIN_KEY` (jenis Secret): kata laluan panjang (sekurang-kurangnya 16 aksara) yang anda cipta sendiri.
+   - `ADMIN_KEY` (jenis Secret): kata laluan panjang (sekurang-kurangnya 8 aksara) yang anda cipta sendiri.
    - `ADMIN_EMAIL` (jenis Secret): Gmail yang menerima notifikasi.
 4. Buka `https://komen.abdulmuiz.my` dan pastikan tertulis "Ruangan komen abdulmuiz.my".
 5. Isi `comments.api: "https://komen.abdulmuiz.my"` dalam `_config.yml` laman web.
