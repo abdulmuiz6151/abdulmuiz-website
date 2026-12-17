@@ -5,14 +5,17 @@
   function show() {
     const investing = location.hash === '#pelaburan';
     const kwsp = location.hash === '#kwsp';
-    const planning = investing || kwsp || location.hash === '#persaraan';
+    const protection = location.hash === '#perlindungan';
+    const planning = investing || kwsp || protection || location.hash === '#persaraan';
+    const protectionPanel = document.getElementById('protection');
+    protectionPanel.hidden = !protection;
     document.getElementById('kwsp-planner').hidden = !kwsp;
     document.getElementById('investment').hidden = !investing;
     const planner = document.getElementById('retirement');
-    planner.hidden = investing || kwsp || !planning;
+    planner.hidden = investing || kwsp || protection || !planning;
     document.querySelectorAll('.calhub').forEach(el => el.hidden = planning);
     if (planning) {
-      (kwsp ? document.getElementById("kwsp-planner") : investing ? document.getElementById("investment") : planner).focus({preventScroll:true});
+      (protection ? protectionPanel : kwsp ? document.getElementById("kwsp-planner") : investing ? document.getElementById("investment") : planner).focus({preventScroll:true});
       window.scrollTo({top:0,behavior:'instant'});
     }
     tools.hidden = planning || !cards.some(a => a.hash === location.hash);

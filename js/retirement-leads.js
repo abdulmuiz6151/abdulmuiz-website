@@ -16,9 +16,9 @@ function clearForm(){
   frame=null;
   retry.removeAttribute('href');
 }
-for(const button of document.querySelectorAll('#rp-save,#iv-save,#kw-save'))button.addEventListener('click',event=>{
+for(const button of document.querySelectorAll('#rp-save,#iv-save,#kw-save,#pc-save'))button.addEventListener('click',event=>{
   save=button;
-  const subject=save.id==='kw-save'?'KWSP':save.id==='iv-save'?'pelaburan':'persaraan';
+  const subject=save.id==='pc-save'?'perlindungan':save.id==='kw-save'?'KWSP':save.id==='iv-save'?'pelaburan':'persaraan';
   dialog.querySelector('.am-tag').textContent='LAPORAN '+subject.toUpperCase()+' · PERCUMA';
   if(!save.hasAttribute('href')||completed===save.href)return;
   event.preventDefault();
@@ -45,8 +45,9 @@ window.addEventListener('message',event=>{
     clearTimeout(timer);delay.hidden=true;
     if(height>250&&height<3000)frame.style.height=Math.ceil(height)+'px';
   }
-  if(((save.id==='iv-save'||save.id==='kw-save')&&data.payload?.formId!==formId)||data.event!=='Tally.FormSubmitted'||report!==save.href||completed===report)return;
+  if(((save.id==='iv-save'||save.id==='kw-save'||save.id==='pc-save')&&data.payload?.formId!==formId)||data.event!=='Tally.FormSubmitted'||report!==save.href||completed===report)return;
   completed=report;
+  if(save.id==='pc-save')save.dispatchEvent(new CustomEvent('pc-lead-complete',{detail:{href:report}}));
   clearForm();
   retry.href=report;
   retry.download=save.download;
@@ -58,4 +59,4 @@ window.addEventListener('message',event=>{
 });
 dialog.querySelector('.am-exit').onclick=()=>dialog.close();
 dialog.addEventListener('close',clearForm);
-for(const button of document.querySelectorAll("#rp-save,#iv-save,#kw-save"))new MutationObserver(()=>{if(dialog.open&&report!==save.href)dialog.close()}).observe(button,{attributes:true,attributeFilter:['href']});
+for(const button of document.querySelectorAll("#rp-save,#iv-save,#kw-save,#pc-save"))new MutationObserver(()=>{if(dialog.open&&report!==save.href)dialog.close()}).observe(button,{attributes:true,attributeFilter:['href']});
