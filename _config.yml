@@ -87,4 +87,4 @@ google_analytics: "G-6XN1Z5RL3B"
 # Ruangan komen artikel (percuma, Cloudflare Worker dalam folder cloudflare/komen).
 # Isi alamat Worker, cth "https://komen.abdulmuiz.my". Kosong = kotak soalan WhatsApp sahaja.
 comments:
-  api: ""
+  api: "https://komen.abdulmuiz.my"
