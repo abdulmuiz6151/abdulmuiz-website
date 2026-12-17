@@ -1,0 +1,35 @@
+<link rel="stylesheet" href="/css/protection.css">
+<section id="protection" hidden tabindex="-1" aria-label="Kalkulator Keperluan Perlindungan Kewangan">
+  <div class="rp-hero pc-hero">
+    <img src="/assets/photos/muiz-hero-cutout.webp" alt="Abdul Muiz" class="rp-owner" width="719" height="1090">
+    <img src="/assets/cal00/family.webp" alt="" class="rp-sunset">
+    <div class="rp-message"><h1><span>Kalkulator</span> Keperluan Perlindungan Kewangan</h1><div lang="en">Protect Your Income. Protect Your Family. Protect Your Future.</div></div>
+    <div class="rp-icons">
+      <span>{% include cal-symbol.html name="secure" %}Hibah Takaful</span>
+      <span>{% include cal-symbol.html name="heart" %}Critical Illness</span>
+      <span>{% include cal-symbol.html name="cash" %}Dana Kecemasan</span>
+    </div>
+  </div>
+  <div class="rp-wrap">
+    <header class="rp-info"><h2>Kenal pasti keperluan perlindungan keluarga, persediaan penyakit kritikal dan dana kecemasan anda dalam satu kalkulator.</h2></header>
+    <form id="pc-form" autocomplete="off" novalidate>
+      <div id="pc-inputs"></div>
+      <div class="pc-buttons"><button type="submit" class="gold">Kira &amp; Analisis</button><button type="reset">Reset</button></div>
+      <p id="pc-error" role="alert" tabindex="-1"></p>
+    </form>
+    <div id="pc-results" tabindex="-1"></div>
+    <details class="rp-box rp-reports" open>
+      <summary>06. Laporan perlindungan · PDF lengkap</summary>
+      <div class="rp-content">
+        <p>Ringkasan, graf dan langkah seterusnya. Laporan dijana pada peranti anda.</p>
+        <label>Nama pada laporan (pilihan)<input id="pc-person" type="text" maxlength="56" placeholder="Nama anda"></label>
+        <button type="button" id="pc-generate" class="gold">Jana laporan PDF</button>
+        <div id="pc-feedback" role="status"></div>
+        <div id="pc-ready" hidden><div id="pc-pages"></div><div class="rp-actions"><a id="pc-save">Muat turun PDF</a><button type="button" id="pc-print" disabled>Cetak</button><button type="button" id="pc-share" disabled>Kongsi PDF</button></div><small id="pc-guide"></small><small id="pc-unlock">Lengkapkan borang semasa muat turun untuk mengaktifkan cetakan dan perkongsian.</small></div>
+      </div>
+    </details>
+    <p class="rp-disclaimer" id="pc-notice">Penafian: Kalkulator ini untuk tujuan pendidikan sahaja. Hasil adalah anggaran matematik berdasarkan maklumat yang anda masukkan, bukan sebut harga takaful atau nasihat kewangan. Keperluan sebenar bergantung pada keadaan individu, manfaat sedia ada serta terma dan syarat produk. Dana kecemasan ialah simpanan tunai, bukan manfaat takaful. Anggaran tidak mengambil kira inflasi, pulangan simpanan, kos rawatan tambahan atau perubahan pendapatan masa hadapan.</p>
+    <p class="rp-disclaimer"><a href="/kalkulator/">Kembali ke semua kalkulator</a></p>
+  </div>
+</section>
+<script type="module" src="/js/protection.js"></script>

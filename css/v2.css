@@ -235,3 +235,14 @@ body .btn-wa,body .svc-btns .btn-wa,body .wa-btn:hover{color:#001c15}
 .intro-video span{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);width:max-content;max-width:95%;padding:10px 16px;border-radius:25px;background:#031935;color:white;text-align:center;font:600 14px/1.4 Inter,system-ui}
 .intro-video b{color:#ffdb73;margin-right:5px}
 .intro-video:hover span,.intro-video:focus-visible span{background:#0b3970}
+
+/* CAL-04: keep four calculator cards within the existing navy homepage block. */
+#kalkulator.calculators{grid-template-columns:minmax(200px,1.28fr) repeat(4,minmax(0,1fr))}
+#kalkulator.calculators article{min-width:0;padding:14px;gap:5px}
+#kalkulator.calculators h3:before{content:none}
+#kalkulator.calculators h3 svg{display:inline-block;vertical-align:-.17em;width:1.3em;height:1.3em;margin-right:5px;color:#a86300}
+#kalkulator .protection-mark{color:#a7192b;margin:auto;display:grid;place-items:center;width:76px;height:76px;background:#f8e5e9;border-radius:50%}
+#kalkulator .protection-mark svg{width:51px;height:51px}
+#kalkulator.calculators .gold{white-space:normal;line-height:1.25;text-align:center}
+@media(max-width:1200px){#kalkulator.calculators{grid-template-columns:repeat(2,minmax(0,1fr))}#kalkulator.calculators>div{grid-column:1/-1;background-size:120px auto}}
+@media(max-width:600px){#kalkulator.calculators{grid-template-columns:1fr}#kalkulator.calculators>div{background-size:90px auto}#kalkulator.calculators>div p{max-width:75%}}

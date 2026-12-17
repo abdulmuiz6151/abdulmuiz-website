@@ -22,7 +22,7 @@ const {chromium,expect}=require('playwright/test');
  await expect(q('.ch-hero img')).toHaveAttribute('src','/assets/photos/muiz-hero-cutout.webp');
  await expect(q('.am-meet img')).toHaveAttribute('src','/assets/cal00/coffee.webp');
  await expect(q('.ch-grid article')).toHaveCount(4);
- await expect(q('.ch-soon')).toContainText('Akan datang');
+ await expect(q('.ch-soon')).toHaveCount(0);
  await expect(q('.ch-benefits small')).toContainText('KWSP');
  await expect(q('.am-panel a').first()).toHaveAttribute('href',/^https:\/\/wa.me\/601112118547\?text=/);
  await expect(q('.am-panel a').last()).toHaveAttribute('href','https://wa.me/message/ZNBNDO2GFSTMP1');
@@ -31,10 +31,10 @@ const {chromium,expect}=require('playwright/test');
  if(await q('#menuBtn').isVisible()){
  await q('#menuBtn').click();await expect(q('#nav')).toBeVisible();await q('#menuBtn').click();
  }
- for(const id of ['persaraan','pelaburan','kwsp']){
+ for(const id of ['persaraan','pelaburan','kwsp','perlindungan']){
  await q('[data-select='+id+']').click();
- await expect(q('#'+({persaraan:'retirement',pelaburan:'investment',kwsp:'kwsp-planner'})[id])).toBeVisible();
- await expect(q('#retirement:visible,#investment:visible,#kwsp-planner:visible')).toHaveCount(1);
+ await expect(q('#'+({persaraan:'retirement',pelaburan:'investment',kwsp:'kwsp-planner',perlindungan:'protection'})[id])).toBeVisible();
+ await expect(q('#retirement:visible,#investment:visible,#kwsp-planner:visible,#protection:visible')).toHaveCount(1);
  await p.goBack();await expect(q('.ch-hero')).toBeVisible();
  }
  await p.evaluate(()=>document.querySelectorAll('[data-am]').forEach(a=>{
