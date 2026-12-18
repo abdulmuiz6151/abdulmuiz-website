@@ -20,9 +20,13 @@ jobs:
         run: python tools/harga_sejarah.py
         env:
           TZ: Asia/Kuala_Lumpur
+      - name: Indeks FBM KLCI untuk perbandingan carta
+        run: python tools/klci.py
+        env:
+          TZ: Asia/Kuala_Lumpur
       - name: Simpan jika ada perubahan harga
         run: |
-          git add _data/astute_dana.yml assets/data/harga-sejarah-astute.json 2>/dev/null || git add _data/astute_dana.yml
+          git add _data/astute_dana.yml assets/data/harga-sejarah-astute.json assets/data/klci.json 2>/dev/null || git add _data/astute_dana.yml
           if git diff --cached --quiet; then echo "Tiada perubahan"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
