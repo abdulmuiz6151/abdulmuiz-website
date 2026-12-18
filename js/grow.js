@@ -41,6 +41,7 @@
   var DAY = 864e5;
   var COL = { AMGT: '#1146b5', AQF: '#7b3fbf', ADA: '#138a3d', 'ADAS-I': '#0f8f8a', 'ADAF-I': '#5b8f1c', ADF: '#c4161c', 'ADAK-A': '#b9861b', 'ADAK-B': '#d4a63a', AAEJF: '#d9631e', ADMF: '#0b1f4b', KLCI: '#6b7280' };
   var JENIS = { AMGT: 'Ekuiti · Konvensional', AQF: 'Ekuiti · Konvensional', ADF: 'Ekuiti · Konvensional', AAEJF: 'Ekuiti serantau · Konvensional', ADMF: 'Dana borong · Konvensional', ADA: 'Patuh Syariah', 'ADAS-I': 'Ekuiti · Patuh Syariah', 'ADAF-I': 'Ekuiti · Patuh Syariah', 'ADAK-A': 'Pasaran wang · Patuh Syariah', 'ADAK-B': 'Pasaran wang · Patuh Syariah' };
+  var SYARIAH = { ADA: 1, 'ADAS-I': 1, 'ADAF-I': 1, 'ADAK-A': 1, 'ADAK-B': 1 };
   var BULAN = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogo', 'Sep', 'Okt', 'Nov', 'Dis'];
   var PER = { '1B': 31, '6B': 183, '1T': 366, '3T': 1096, '5T': 1827, 'Semua': 1e9 };
   var data = {}, pilih = [root.dataset.mula || 'AMGT'], klci = true, per = '1T';
@@ -59,7 +60,10 @@
   function butang(k, nama) {
     var b = document.createElement('button');
     b.type = 'button'; b.dataset.k = k; b.title = nama;
-    b.innerHTML = '<span class="cb" aria-hidden="true"></span><span class="k" style="background:' + COL[k] + '"></span>' + k;
+    var pendek = k === 'KLCI' ? 'Pasaran saham Malaysia' : nama.replace(/^Astute\s+/, '').replace(/\s*\(Kelas ([AB])\)/, ' $1');
+    if (SYARIAH[k]) b.classList.add('syariah');
+    b.innerHTML = '<span class="cb" aria-hidden="true"></span><span class="k" style="background:' + COL[k] + '"></span><span class="nm"><b>' + k + '</b><small>' + pendek + '</small></span>';
+    b.setAttribute('aria-label', k + ', ' + nama + (SYARIAH[k] ? ', patuh Syariah' : ''));
     b.addEventListener('click', function () {
       if (k === 'KLCI') klci = !klci;
       else {
