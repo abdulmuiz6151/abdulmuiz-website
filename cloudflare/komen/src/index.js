@@ -28,6 +28,21 @@ async function skema(env) {
     env.DB.prepare('CREATE INDEX IF NOT EXISTS komen_ip ON komen (ip, dibuat)'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS gagal_masuk (ip TEXT NOT NULL, masa INTEGER NOT NULL)'),
     env.DB.prepare('CREATE INDEX IF NOT EXISTS gagal_masuk_ip ON gagal_masuk (ip, masa)'),
+    env.DB.prepare(`CREATE TABLE IF NOT EXISTS leads (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      nama TEXT NOT NULL,
+      telefon TEXT NOT NULL,
+      emel TEXT,
+      sumber TEXT NOT NULL,
+      halaman TEXT,
+      setuju INTEGER NOT NULL,
+      status TEXT NOT NULL DEFAULT 'baru',
+      catatan TEXT,
+      dibuat INTEGER NOT NULL,
+      ip TEXT
+    )`),
+    env.DB.prepare('CREATE INDEX IF NOT EXISTS leads_dibuat ON leads (dibuat)'),
+    env.DB.prepare('CREATE INDEX IF NOT EXISTS leads_ip ON leads (ip, dibuat)'),
   ]);
   skemaSiap = true;
 }
@@ -46,6 +61,10 @@ export default {
       if (url.pathname === '/urus/satu' && req.method === 'GET') return halamanSatu(url, req, env);
       if (url.pathname === '/urus/tindakan' && req.method === 'POST') return tindakan(req, env);
       if (url.pathname === '/urus/uji-emel' && req.method === 'POST') return ujiEmel(req, env);
+      if (url.pathname === '/api/lead' && req.method === 'POST') return leadBaru(req, env, ctx, cors);
+      if (url.pathname === '/urus/leads' && req.method === 'POST') return halamanLeads(req, env);
+      if (url.pathname === '/urus/leads.csv' && req.method === 'POST') return leadsCsv(req, env);
+      if (url.pathname === '/urus/lead' && req.method === 'POST') return kemasLead(req, env);
       if (url.pathname === '/') return new Response('Ruangan komen abdulmuiz.my', { headers: { 'content-type': 'text/plain; charset=utf-8' } });
       return new Response('Tiada', { status: 404 });
     } catch (e) {
@@ -272,8 +291,10 @@ async function halamanUrus(req, env, k) {
   const l = await env.DB.prepare("SELECT * FROM komen WHERE status = 'lulus' ORDER BY dibuat DESC LIMIT 30").all();
   const kira = await env.DB.prepare("SELECT status, COUNT(*) AS n FROM komen GROUP BY status").all();
   const n = Object.fromEntries(kira.results.map((r) => [r.status, r.n]));
+  const nl = await env.DB.prepare("SELECT COUNT(*) AS n FROM leads WHERE status = 'baru'").first();
   return halamanHtml('Urus komen', `<h1>Urus komen abdulmuiz.my</h1>
-  <form method="post" action="/urus/uji-emel">${auth}<div class="b"><button class="ba">Uji emel notifikasi</button></div></form>
+  <div class="b"><form method="post" action="/urus/leads">${auth}<button class="lu">Senarai Leads (${nl.n} baru)</button></form>
+  <form method="post" action="/urus/uji-emel">${auth}<button class="ba">Uji emel notifikasi</button></form></div>
   <p>Dipaparkan: <b>${n.lulus || 0}</b> · Menunggu: <b>${n.tunggu || 0}</b> · Dipadam: ${n.padam || 0}</p>
   <h2>Menunggu kelulusan</h2>${t.results.map((x) => kad(env, x, auth)).join('') || '<p>Tiada komen baru.</p>'}
   <h2>Terkini dipaparkan</h2>${l.results.map((x) => kad(env, x, auth)).join('') || '<p>Belum ada.</p>'}`);
@@ -298,4 +319,120 @@ async function tindakan(req, env) {
   const balik = k && kunciSah(env, k) ? butangKembali(k) : '';
   return halamanHtml('Siap', `<h1>${act === 'padam' ? 'Komen telah dipadam.' : 'Komen telah dipaparkan di laman.'}</h1>
   ${balik}<p><a href="${esc(env.SITE + (kmn?.halaman || '/'))}#komen" target="_blank">Lihat artikel</a></p>`);
+}
+
+// ---------- Leads (borang sebelum muat turun PDF kalkulator) ----------
+// Disimpan kekal dalam D1 sehingga pemilik laman memadamnya. IP (disamarkan) dibuang selepas 30 hari.
+
+const STATUS_LEAD = { baru: 'Baru', dihubungi: 'Sudah dihubungi', klien: 'Jadi klien', tidak: 'Tidak berminat' };
+
+function telefonSah(t) {
+  let d = String(t || '').replace(/[^0-9]/g, '');
+  if (d.startsWith('0')) d = '6' + d;
+  if (!d.startsWith('60')) return null;
+  return d.length >= 11 && d.length <= 13 ? d : null;
+}
+
+async function leadBaru(req, env, ctx, cors) {
+  let d;
+  try { d = await req.json(); } catch { return json({ ok: false, ralat: 'Data tidak sah' }, 400, cors); }
+  if (d.laman_web || (Number(d.masa) && Number(d.masa) < 2000)) return json({ ok: true }, 200, cors);
+  const nama = String(d.nama || '').trim().replace(/\s+/g, ' ');
+  const telefon = telefonSah(d.telefon);
+  const emel = String(d.emel || '').trim().slice(0, 120) || null;
+  const sumber = String(d.sumber || '').trim().slice(0, 80);
+  const halaman = String(d.halaman || '').slice(0, 200);
+  if (nama.length < 2 || nama.length > MAKS_NAMA) return json({ ok: false, ralat: 'Sila tulis nama anda.' }, 400, cors);
+  if (!telefon) return json({ ok: false, ralat: 'Nombor WhatsApp tidak sah. Contoh: 012-345 6789' }, 400, cors);
+  if (emel && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emel)) return json({ ok: false, ralat: 'Alamat emel tidak sah.' }, 400, cors);
+  if (d.setuju !== true) return json({ ok: false, ralat: 'Sila tandakan persetujuan Notis Privasi.' }, 400, cors);
+  if (!sumber || !halaman.startsWith('/')) return json({ ok: false, ralat: 'Data tidak sah' }, 400, cors);
+
+  const sekarang = Date.now();
+  const ip = await hash('lead:' + (req.headers.get('cf-connecting-ip') || '') + (env.ADMIN_KEY || ''));
+  const sejam = await env.DB.prepare('SELECT COUNT(*) AS n FROM leads WHERE ip = ? AND dibuat > ?').bind(ip, sekarang - 3600e3).first();
+  if (sejam.n >= 10) return json({ ok: true }, 200, cors);
+  const sehari = await env.DB.prepare('SELECT COUNT(*) AS n FROM leads WHERE dibuat > ?').bind(sekarang - 86400e3).first();
+  if (sehari.n >= 500) return json({ ok: true }, 200, cors);
+  // Orang yang sama jana PDF yang sama berulang kali dalam sehari: simpan sekali sahaja.
+  const ada = await env.DB.prepare('SELECT id FROM leads WHERE telefon = ? AND sumber = ? AND dibuat > ?').bind(telefon, sumber, sekarang - 86400e3).first();
+  if (ada) return json({ ok: true }, 200, cors);
+
+  const r = await env.DB.prepare('INSERT INTO leads (nama, telefon, emel, sumber, halaman, setuju, dibuat, ip) VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING id')
+    .bind(nama, telefon, emel, sumber, halaman, sekarang, sekarang, ip).first();
+  ctx.waitUntil(env.DB.prepare('UPDATE leads SET ip = NULL WHERE ip IS NOT NULL AND dibuat < ?').bind(sekarang - 30 * 86400e3).run());
+  ctx.waitUntil(emelLead(env, req, { id: r.id, nama, telefon, emel, sumber }));
+  return json({ ok: true }, 200, cors);
+}
+
+async function emelLead(env, req, l) {
+  if (!env.EMAIL || !env.ADMIN_EMAIL) return;
+  const base = new URL(req.url).origin;
+  const wa = `https://wa.me/${l.telefon}`;
+  const text = `Lead baru di abdulmuiz.my\n\nNama: ${l.nama}\nWhatsApp: +${l.telefon} (${wa})\nEmel: ${l.emel || '-'}\nApa yang diminta: ${l.sumber}\n\nSemua leads: ${base}/urus`;
+  const html = `<div style="font-family:Arial,sans-serif;max-width:560px">
+    <p style="color:#0b1f4b;font-size:18px;font-weight:bold">Lead baru di abdulmuiz.my</p>
+    <p><b>${esc(l.nama)}</b><br>WhatsApp: +${esc(l.telefon)}<br>Emel: ${esc(l.emel || '-')}<br>Minta: <b>${esc(l.sumber)}</b></p>
+    <p style="margin:22px 0"><a href="${esc(wa)}" style="background:#138a3d;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:bold">WhatsApp ${esc(l.nama)}</a></p>
+    <p style="color:#888;font-size:12px">Senarai penuh: <a href="${esc(base)}/urus">${esc(base)}/urus</a> &rarr; Senarai Leads.</p></div>`;
+  try {
+    await env.EMAIL.send({ from: { email: env.FROM_EMAIL, name: 'Leads abdulmuiz.my' }, to: env.ADMIN_EMAIL,
+      subject: `Lead baru: ${l.nama} (${l.sumber})`.slice(0, 180), text, html });
+  } catch (e) { console.error('Emel lead gagal', e.code || '', e.message); }
+}
+
+async function halamanLeads(req, env, f) {
+  f = f || (await req.formData());
+  const k = f.get('k');
+  if (!(await semakKunci(req, env, k))) return halamanUrus(req, env, null);
+  const auth = `<input type="hidden" name="k" value="${esc(k)}">`;
+  const tapis = STATUS_LEAD[f.get('tapis')] ? f.get('tapis') : '';
+  const q = tapis
+    ? env.DB.prepare('SELECT * FROM leads WHERE status = ? ORDER BY dibuat DESC LIMIT 500').bind(tapis)
+    : env.DB.prepare('SELECT * FROM leads ORDER BY dibuat DESC LIMIT 500');
+  const { results } = await q.all();
+  const kira = await env.DB.prepare('SELECT status, COUNT(*) AS n FROM leads GROUP BY status').all();
+  const n = Object.fromEntries(kira.results.map((r) => [r.status, r.n]));
+  const jum = Object.values(n).reduce((a, b) => a + b, 0);
+  const ikut = await env.DB.prepare('SELECT sumber, COUNT(*) AS n FROM leads GROUP BY sumber ORDER BY n DESC').all();
+  const butangTapis = (v, label) => `<form method="post" action="/urus/leads" style="display:inline">${auth}<input type="hidden" name="tapis" value="${v}"><button class="${tapis === v ? 'lu' : 'ba'}" style="padding:6px 12px;font-size:13px">${label}</button></form>`;
+  const kad = (l) => `<div class="k ${l.status === 'baru' ? '' : 'lulus'}"><span class="tag">${esc(STATUS_LEAD[l.status] || l.status)}</span>
+    <p style="margin:8px 0 4px;font-size:17px"><b>${esc(l.nama)}</b></p>
+    <p class="m">${tarikh(l.dibuat)} · Minta: <b>${esc(l.sumber)}</b></p>
+    <p><a href="https://wa.me/${esc(l.telefon)}" target="_blank">WhatsApp +${esc(l.telefon)}</a>${l.emel ? ` · <a href="mailto:${esc(l.emel)}">${esc(l.emel)}</a>` : ''}</p>
+    <form method="post" action="/urus/lead">${auth}<input type="hidden" name="id" value="${l.id}"><input type="hidden" name="tapis" value="${esc(tapis)}">
+    <label>Catatan:<textarea name="catatan" style="min-height:44px">${esc(l.catatan || '')}</textarea></label>
+    <div class="b"><select name="status" style="font:inherit;padding:8px;border-radius:10px">${Object.entries(STATUS_LEAD).map(([v, t]) => `<option value="${v}"${v === l.status ? ' selected' : ''}>${t}</option>`).join('')}</select>
+    <button class="ba">Simpan</button>
+    <button class="pa" name="padam" value="1" onclick="return confirm('Padam lead ini terus? Tidak boleh dikembalikan.')">Padam</button></div></form></div>`;
+  return halamanHtml('Senarai Leads', `<h1>Senarai Leads abdulmuiz.my</h1>
+  <p>Jumlah: <b>${jum}</b> · Baru: <b>${n.baru || 0}</b> · Sudah dihubungi: ${n.dihubungi || 0} · Jadi klien: ${n.klien || 0} · Tidak berminat: ${n.tidak || 0}</p>
+  <p class="m">Ikut sumber: ${ikut.results.map((r) => `${esc(r.sumber)} (${r.n})`).join(' · ') || '-'}</p>
+  <div class="b">${butangTapis('', 'Semua')}${Object.entries(STATUS_LEAD).map(([v, t]) => butangTapis(v, t)).join('')}</div>
+  <div class="b"><form method="post" action="/urus/leads.csv">${auth}<button class="lu">Muat turun Excel (CSV)</button></form>${butangKembali(k, '← Komen')}</div>
+  ${results.map(kad).join('') || '<p>Belum ada lead.</p>'}`);
+}
+
+async function kemasLead(req, env) {
+  const f = await req.formData();
+  const k = f.get('k');
+  if (!(await semakKunci(req, env, k))) return halamanUrus(req, env, null);
+  const id = Number(f.get('id'));
+  if (id && f.get('padam')) await env.DB.prepare('DELETE FROM leads WHERE id = ?').bind(id).run();
+  else if (id && STATUS_LEAD[f.get('status')]) {
+    await env.DB.prepare('UPDATE leads SET status = ?, catatan = ? WHERE id = ?')
+      .bind(f.get('status'), String(f.get('catatan') || '').trim().slice(0, 1000) || null, id).run();
+  }
+  return halamanLeads(req, env, f);
+}
+
+async function leadsCsv(req, env) {
+  const f = await req.formData();
+  if (!(await semakKunci(req, env, f.get('k')))) return halamanUrus(req, env, null);
+  const { results } = await env.DB.prepare('SELECT * FROM leads ORDER BY dibuat DESC').all();
+  const sel = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const baris = [['Tarikh', 'Nama', 'WhatsApp', 'Emel', 'Minta', 'Status', 'Catatan', 'Halaman'].map(sel).join(',')]
+    .concat(results.map((l) => [tarikh(l.dibuat), l.nama, '+' + l.telefon, l.emel, l.sumber, STATUS_LEAD[l.status] || l.status, l.catatan, l.halaman].map(sel).join(',')));
+  const nama = 'leads-abdulmuiz-' + new Date().toISOString().slice(0, 10) + '.csv';
+  return new Response('\ufeff' + baris.join('\r\n'), { headers: { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': `attachment; filename="${nama}"`, 'cache-control': 'no-store' } });
 }
