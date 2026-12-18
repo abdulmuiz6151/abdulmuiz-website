@@ -15,6 +15,12 @@ document.addEventListener('click', function (e) {
   if (a) amWaTrack(a.href);
 }, true);
 
+/* ===== Jejak penggunaan kalkulator: acara "kalkulator_kira" ===== */
+document.addEventListener('submit', function (e) {
+  if (location.pathname.indexOf('/kalkulator') !== 0 || !e.target.closest('form')) return;
+  if (window.gtag) gtag('event', 'kalkulator_kira', { kalkulator: location.hash.slice(1) || 'persaraan' });
+}, true);
+
 /* abdulmuiz.my — skrip laman. Tetapan hubungan & media sosial kini di _config.yml */
 {
   /* menu mudah alih */
