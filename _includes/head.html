@@ -6,6 +6,11 @@
 <link rel="icon" href="{{ '/assets/v2/icon.png' | relative_url }}" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="{{ '/assets/apple-touch-icon.png' | relative_url }}">
 <meta name="theme-color" content="#0b1f4b">
+<link rel="manifest" href="{{ '/manifest.webmanifest' | relative_url }}">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Abdul Mu'iz">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 {% if site.comments.api and site.comments.api != "" %}<meta name="am-lead-api" content="{{ site.comments.api }}/api/lead">{% endif %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
