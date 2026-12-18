@@ -192,3 +192,27 @@ details.gw-now[open]{padding-bottom:18px}
   .gw-per{width:100%;justify-content:space-between}
 }
 @media(max-width:560px){.gw-stats b{font-size:18px}.gw-stats .ic{width:34px;height:34px}.gw-stats .ic svg{width:18px;height:18px}.gw-stats li{padding:14px}}
+
+/* jalur KWSP + butang belon */
+.gw-kwsp-wrap{padding:44px 0 6px}
+.gw-kwsp{position:relative;overflow:hidden;display:grid;grid-template-columns:140px minmax(0,1fr) auto;gap:26px;align-items:center;padding:26px 30px;border-radius:24px;color:#fff;background:radial-gradient(ellipse at 100% 0%,rgba(242,207,107,.45),transparent 50%),linear-gradient(120deg,#0b1f4b 0%,#12407a 45%,#0f7a43 100%);border:2px solid var(--gold);box-shadow:0 22px 46px rgba(11,31,75,.28)}
+.gw-kwsp-img{position:relative;z-index:1;width:140px;height:140px;border-radius:50%;object-fit:cover;border:4px solid var(--gold-hi);box-shadow:0 0 0 8px rgba(242,207,107,.18)}
+.gw-kwsp-txt{position:relative;z-index:1}
+.gw-kwsp .tag{position:static;display:inline-block;margin:0 0 6px;padding:3px 12px;border-radius:999px;background:var(--gold-hi);color:var(--navy);font:800 12px Montserrat,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.gw-kwsp h2{margin:0 0 8px;font:800 clamp(21px,2.4vw,28px)/1.2 Montserrat,sans-serif;color:#fff}
+.gw-kwsp-txt p:last-child{margin:0;color:#dbe6f5;font-size:15.5px;line-height:1.6;max-width:62ch}
+.gw-balloon{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:178px;height:178px;border-radius:50%;text-decoration:none;color:#fff;background:radial-gradient(circle at 32% 28%,#6af59a,#25d366 45%,#128c4a);box-shadow:inset -10px -14px 24px rgba(0,0,0,.18),0 16px 30px rgba(0,0,0,.3);animation:gwBob 3.2s ease-in-out infinite}
+.gw-balloon::after{content:"";position:absolute;left:50%;bottom:-16px;width:2px;height:22px;background:rgba(255,255,255,.7);transform:translateX(-50%)}
+.gw-balloon::before{content:"";position:absolute;left:24%;top:16%;width:30px;height:16px;border-radius:50%;background:rgba(255,255,255,.55);transform:rotate(-30deg)}
+.gw-balloon small{font-size:13px;opacity:.95}.gw-balloon b{font:900 19px/1.15 Montserrat,sans-serif}.gw-balloon em{margin-top:4px;font-style:normal;font-size:12.5px;font-weight:700;background:rgba(0,0,0,.18);padding:3px 10px;border-radius:999px}
+.gw-balloon .pop{position:absolute;inset:-8px;border-radius:50%;border:3px solid rgba(37,211,102,.6);animation:gwRing 2.2s ease-out infinite}
+.gw-balloon:hover{animation-play-state:paused;transform:scale(1.05)}
+@keyframes gwBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+@keyframes gwRing{from{transform:scale(.95);opacity:1}to{transform:scale(1.25);opacity:0}}
+.gw-kwsp .bl{position:absolute;bottom:-60px;border-radius:50% 50% 48% 48%;opacity:.55;animation:gwUp 11s linear infinite}
+.gw-kwsp .bl::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:26px;background:rgba(255,255,255,.4)}
+.bl.l1{left:20%;width:26px;height:32px;background:#f2cf6b}.bl.l2{left:38%;width:18px;height:22px;background:#25d366;animation-delay:-3s;animation-duration:9s}.bl.l3{left:55%;width:22px;height:27px;background:#e0574f;animation-delay:-6s}.bl.l4{left:70%;width:16px;height:20px;background:#f2cf6b;animation-delay:-1.5s;animation-duration:8s}.bl.l5{left:8%;width:14px;height:18px;background:#7fb2ff;animation-delay:-8s}.bl.l6{left:88%;width:20px;height:25px;background:#25d366;animation-delay:-4.5s;animation-duration:10s}
+@keyframes gwUp{0%{transform:translateY(0) translateX(0);opacity:0}10%{opacity:.6}50%{transform:translateY(-160px) translateX(12px)}100%{transform:translateY(-340px) translateX(-8px);opacity:0}}
+.gw-kwsp-note{margin:12px 4px 0;font-size:13px;color:var(--soft)}
+@media(max-width:860px){.gw-kwsp{grid-template-columns:1fr;text-align:center;justify-items:center;padding:26px 20px 34px}.gw-kwsp-img{width:110px;height:110px}.gw-kwsp-txt p:last-child{margin:0 auto}}
+@media(prefers-reduced-motion:reduce){.gw-balloon,.gw-balloon .pop,.gw-kwsp .bl{animation:none}}
