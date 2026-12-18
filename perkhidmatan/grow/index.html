@@ -9,6 +9,7 @@ css: grow
 {% capture wa_pm %}{% include wa.html tag="Astute · Grow PM" msg="saya ingin tahu tentang private mandate Astute." %}{% endcapture %}
 {% capture wa_ut %}{% include wa.html tag="Astute · Grow UT" msg="saya ingin tahu tentang unit amanah Astute." %}{% endcapture %}
 {% capture wa_kwsp %}{% include wa.html tag="Astute · Grow KWSP" msg="saya ingin tahu cara melabur simpanan Akaun Persaraan KWSP dalam dana Astute. Boleh terangkan?" %}{% endcapture %}
+{% capture wa_korp %}{% include wa.html tag="Astute · Grow Korporat" msg="saya mewakili sebuah syarikat / organisasi dan berminat untuk sesi pembentangan pelaburan korporat bersama Astute. Boleh kita berbincang?" %}{% endcapture %}
 {% capture wa_ffs %}{% include wa.html tag="Astute · Grow FFS" msg="boleh kongsi Fund Fact Sheet terkini dana Astute?" %}{% endcapture %}
 
 <section class="gw-hero">
@@ -230,6 +231,26 @@ css: grow
           <li><b>Portfolio diurus &amp; dilaporkan</b><span>Kemas kini bulanan; semakan bersama apabila perlu.</span></li>
         </ol>
         <div class="gw-docs"><h3>Sebelum bermula</h3><ul><li>Jumlah minimum ditetapkan oleh Astute</li><li>Baca dan fahami IMA, termasuk yuran dan risiko</li><li>Private mandate melibatkan risiko pasaran; nilai portfolio boleh naik dan turun</li></ul><p class="src"><a href="{{ wa_pm }}" target="_blank" rel="noopener">Tanya saya tentang private mandate →</a></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gw-korp-wrap" aria-label="Pelaburan korporat">
+  <div class="wrap">
+    <div class="gw-korp rv">
+      <div class="gw-korp-bg" style="background-image:url('{{ '/assets/grow/korporat-bg.webp' | relative_url }}')" aria-hidden="true"></div>
+      <img class="gw-korp-me" src="{{ '/assets/grow/muiz-korporat.webp' | relative_url }}" width="380" height="640" alt="Abdul Mu'iz memegang tablet" loading="lazy">
+      <div class="gw-korp-txt">
+        <p class="gw-korp-kick">Pelaburan Korporat</p>
+        <h2>Dana lebihan organisasi anda, diurus dengan lebih terancang</h2>
+        <p class="gw-korp-q">Anda wakil korporat yang ingin memaksimumkan penggunaan dana syarikat?</p>
+        <p>Jom terokai pilihan pelaburan untuk dana lebihan organisasi anda bersama saya di Astute Fund Management. Saya sedia hadir untuk sesi pembentangan korporat kepada pihak pengurusan atau lembaga pengarah anda.</p>
+        <ul class="gw-korp-who" aria-label="Terbuka kepada">
+          <li>Syarikat</li><li>Yayasan</li><li>Koperasi</li><li>Badan NGO</li><li>Persatuan</li>
+        </ul>
+        <a class="gw-korp-cta" href="{{ wa_korp }}" target="_blank" rel="noopener"><span><b>Jom hubungi saya</b><small>Ketahui lanjut tentang pelaburan korporat</small></span><i aria-hidden="true">→</i></a>
+        <p class="gw-korp-note">Sesi pembentangan bersifat maklumat. Pelaburan melibatkan risiko dan tertakluk kepada terma Astute.</p>
       </div>
     </div>
   </div>

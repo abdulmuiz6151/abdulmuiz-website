@@ -216,3 +216,26 @@ details.gw-now[open]{padding-bottom:18px}
 .gw-kwsp-note{margin:12px 4px 0;font-size:13px;color:var(--soft)}
 @media(max-width:860px){.gw-kwsp{grid-template-columns:1fr;text-align:center;justify-items:center;padding:26px 20px 34px}.gw-kwsp-img{width:110px;height:110px}.gw-kwsp-txt p:last-child{margin:0 auto}}
 @media(prefers-reduced-motion:reduce){.gw-balloon,.gw-balloon .pop,.gw-kwsp .bl{animation:none}}
+
+/* Banner pelaburan korporat */
+.gw-korp-wrap{padding:26px 0 40px}
+.gw-korp{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(260px,36%) minmax(0,1fr);align-items:end;min-height:440px;border-radius:26px;color:#fff;background:#0b1f4b;border:2px solid var(--gold);box-shadow:0 26px 52px rgba(11,31,75,.32)}
+.gw-korp-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.55;transform:scale(1.04)}
+.gw-korp::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(11,31,75,.15) 0%,rgba(11,31,75,.55) 32%,rgba(11,31,75,.92) 62%,rgba(11,31,75,.96) 100%),radial-gradient(ellipse at 18% 100%,rgba(242,207,107,.35),transparent 55%)}
+.gw-korp::after{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;z-index:1;border:2px solid rgba(242,207,107,.35);box-shadow:0 0 0 30px rgba(242,207,107,.06)}
+.gw-korp-me{position:relative;z-index:2;display:block;width:100%;max-width:380px;height:auto;align-self:end;margin:30px 0 0 0;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))}
+.gw-korp-txt{position:relative;z-index:2;padding:40px 46px 36px 10px;align-self:center}
+.gw-korp-kick{display:inline-flex;align-items:center;gap:10px;margin:0 0 12px;font:800 12.5px Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-hi)}
+.gw-korp-kick::before{content:"";width:34px;height:2px;background:var(--gold-hi)}
+.gw-korp h2{margin:0 0 12px;font:900 clamp(24px,3vw,36px)/1.15 Montserrat,sans-serif;color:#fff;letter-spacing:-.01em}
+.gw-korp-q{margin:0 0 8px;font-weight:700;color:var(--gold-hi);font-size:16.5px}
+.gw-korp-txt>p:not([class]){margin:0 0 16px;color:#dbe6f5;font-size:15.5px;line-height:1.65;max-width:58ch}
+.gw-korp-who{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.gw-korp-who li{padding:6px 14px;border-radius:999px;font-size:13.5px;font-weight:700;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(242,207,107,.45);backdrop-filter:blur(4px)}
+.gw-korp-cta{display:inline-flex;align-items:center;gap:16px;padding:13px 16px 13px 24px;border-radius:999px;text-decoration:none;color:var(--navy);background:linear-gradient(135deg,#f7dc8a,#d4a63a);box-shadow:0 12px 26px rgba(212,166,58,.4);transition:transform .2s,box-shadow .2s}
+.gw-korp-cta span{display:flex;flex-direction:column;line-height:1.2}
+.gw-korp-cta b{font:900 17px Montserrat,sans-serif}.gw-korp-cta small{font-size:13px;font-weight:600}
+.gw-korp-cta i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--navy);color:var(--gold-hi);font-style:normal;font-weight:900;font-size:18px}
+.gw-korp-cta:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(212,166,58,.55)}
+.gw-korp-note{margin:14px 0 0;font-size:12.5px;color:#9fb2d0}
+@media(max-width:860px){.gw-korp{grid-template-columns:1fr;min-height:0}.gw-korp::before{background:linear-gradient(180deg,rgba(11,31,75,.25) 0%,rgba(11,31,75,.7) 40%,rgba(11,31,75,.96) 62%)}.gw-korp-me{max-width:300px;margin:24px auto 0;grid-row:1}.gw-korp-txt{padding:4px 22px 30px;text-align:center}.gw-korp-kick{justify-content:center}.gw-korp-who{justify-content:center}.gw-korp-txt>p:not([class]){margin-left:auto;margin-right:auto}}
