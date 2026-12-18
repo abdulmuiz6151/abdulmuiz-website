@@ -36,7 +36,7 @@
 .sb-gelombang{grid-column:1/-1;display:block;width:calc(100% + 22px);height:46px;margin:-4px 0 0}
 @media (max-width:640px){
   .sb-lapis{padding:10px;place-items:start center}
-  .sb-kotak{grid-template-columns:42% 1fr;grid-template-areas:"kepala kepala" "foto isi" "pautan pautan" "tiga tiga" "kaki kaki";width:100%;column-gap:12px;padding:0 14px 0 0;margin:auto 0}
+  .sb-kotak{grid-template-columns:42% 1fr;grid-template-areas:"kepala kepala" "foto isi" "foto pautan" "tiga tiga" "kaki kaki";grid-template-rows:auto auto 1fr auto auto;width:100%;column-gap:12px;padding:0 14px 0 0;margin:auto 0}
   .sb-kepala{padding:16px 0 4px 14px}
   .sb-reben{font-size:20px;padding:8px 30px 9px}
   .sb-tagline{width:min(290px,92%)}
@@ -45,9 +45,11 @@
   .sb-pautan{grid-template-columns:1fr}
   .sb-isi p{font-size:13.5px;line-height:1.5}
   .sb-isi .sb-salam{font-size:15px}
-  .sb-pautan,.sb-tiga{margin-left:14px}
-  .sb-pautan{margin-top:12px;margin-bottom:12px}
-  .sb-pautan a{font-size:14px}
+  .sb-tiga{margin-left:14px}
+  .sb-pautan{margin:0;gap:7px;align-content:start}
+  .sb-pautan a{font-size:12.5px;padding:7px 8px;gap:6px;border-radius:10px;height:auto}
+  .sb-pautan span{width:22px;height:22px;font-size:11px}
+  .sb-pautan b{font-size:16px}
   .sb-tiga{gap:6px;padding:12px 0 0}
   .sb-tiga a{border-radius:10px}
   .sb-kaki{padding:10px 0 0 14px}
