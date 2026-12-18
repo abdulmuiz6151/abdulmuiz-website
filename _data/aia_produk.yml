@@ -1,0 +1,192 @@
+# Produk AIA PUBLIC Takaful yang dipaparkan di /perkhidmatan/protect/
+# - Penerangan (desc) diterjemah daripada "Product Introduction" iPoS / laman rasmi AIA.
+# - Brosur & PDS ialah pautan TERUS ke fail rasmi di aia.com.my (sentiasa versi terkini AIA).
+#   Jika AIA tukar nama fail, kemas kini pautan di sini.
+# - latihan: true  = produk yang Mu'iz belum layak jual (iPoS: "Training required").
+#   Tukar papar: false untuk sembunyikan kad dari halaman.
+# - JANGAN guna logo AIA dalam reka bentuk (peraturan AIA, disahkan 17 Dis 2026).
+
+kategori:
+  - id: hayat
+    nama: "Hayat & Hibah"
+    ikon: hibah
+    warna: "#c9352c"
+    intro: "Wang tunai kepada penama apabila berlaku kematian atau hilang upaya kekal."
+  - id: perubatan
+    nama: "Kad Perubatan"
+    ikon: medical
+    warna: "#2f6fd0"
+    intro: "Bil hospital dan pembedahan dibayar, tertakluk kepada had pelan."
+  - id: kritikal
+    nama: "Penyakit Kritikal"
+    ikon: kritikal
+    warna: "#8e44ad"
+    intro: "Bayaran sekali gus apabila didiagnos penyakit kritikal yang dilindungi."
+  - id: simpanan
+    nama: "Simpanan & Pelaburan"
+    ikon: simpanan
+    warna: "#0f9b8e"
+    intro: "Simpanan jangka panjang bersama perlindungan. Pulangan pelaburan tidak dijamin."
+  - id: lain
+    nama: "Wanita, Kemalangan & HNW"
+    ikon: lain
+    warna: "#c8961f"
+    intro: "Pelan khas: wanita, kemalangan dan individu bernilai tinggi (High Net Worth)."
+
+produk:
+  # ---------- HAYAT & HIBAH ----------
+  - nama: "A-Life Idaman"
+    kat: hayat
+    desc: "Penyelesaian takaful lengkap dalam satu produk. Tambah pelbagai rider untuk meluaskan perlindungan anda."
+    poin:
+      - "Pelan asas utama: kematian &amp; hilang upaya kekal (TPD)"
+      - "Manfaat kematian boleh dibayar secara hibah kepada penama"
+      - "Rider kad perubatan (A-Plus Health360-i) dan penyakit kritikal boleh ditambah"
+    brosur: "https://www.aia.com.my/content/dam/my-wise/document/health-protection-conventional/A_Life_Idaman_Brochure_v3_Updated.pdf"
+    laman: "https://www.aia.com.my/en/our-products/health-protection/life-protection/a-life-idaman.html"
+  - nama: "A-Life Kasih Famili"
+    kat: hayat
+    desc: "Pelan takaful keluarga supaya keluarga anda terus menikmati hidup sepenuhnya, walaupun berlaku perkara yang tidak dijangka."
+    poin:
+      - "Perlindungan bertempoh yang ringkas"
+      - "Kematian &amp; TPD untuk melindungi pendapatan keluarga"
+      - "Sesuai sebagai perlindungan hayat asas yang mampu milik"
+    brosur: "https://www.aia.com.my/content/dam/my-wise/document/health-protection-takaful/A_Life_Kasih_Famili_Brochure_v3.pdf"
+  - nama: "A-Life Sejuta Makna"
+    kat: hayat
+    desc: "Pelan takaful keluarga yang memberi perlindungan bermakna untuk setiap detik berharga."
+    poin:
+      - "Jumlah perlindungan yang tinggi untuk keluarga"
+      - "Manfaat pengurusan harta pusaka (Estate Management)"
+      - "Sesuai untuk perancangan hibah dan legasi"
+    brosur: "https://www.aia.com.my/content/dam/my-wise/document/wealth-protection-conventional/A-Life_Sejuta_Makna_Brochure_May25.pdf"
+    laman: "https://www.aia.com.my/en/our-products/wealth-protection/wealth-legacy-planning/a-life-sejuta-makna.html"
+  - nama: "A-Life Sejahtera"
+    kat: hayat
+    desc: "Melindungi masa depan kewangan dan orang tersayang, sambil membantu orang lain sebagai amalan kebajikan yang berkekalan."
+    poin:
+      - "Kematian, TPD dan penyakit kritikal dalam satu pelan"
+      - "Bonus pemulihan bagi strok, kanser dan serangan jantung"
+      - "Sesuai sebagai perlindungan asas keluarga"
+    brosur: "https://www.aia.com.my/content/dam/my-wise/document/health-protection-conventional/A-Life_Sejahtera_Brochure.pdf"
+    laman: "https://www.aia.com.my/en/our-products/health-protection/critical-illness-protection/a-life-sejahtera.html"
+  - nama: "A-Life Legasi Beyond"
+    kat: hayat
+    desc: "Legasi yang berkekalan bermula dengan pelan perlindungan yang menyeluruh."
+    poin:
+      - "Pelan takaful berkaitan pelaburan untuk perancangan legasi"
+      - "Perlindungan tambahan sehingga 6 kali ganda bagi kejadian tertentu"
+      - "Untuk jumlah perlindungan yang besar"
+    brosur: "https://www.aia.com.my/content/dam/my-wise/document/wealth-protection-conventional/A_Life_Legasi_Beyond_Brochure_v3_Update.pdf"
+    pds: "https://www.aia.com.my/content/dam/my-wise/document/wealth-protection-takaful/A-Life_Legasi_Beyond_PDS_ENG.pdf"
+    laman: "https://www.aia.com.my/en/our-products/wealth-protection/wealth-legacy-planning/a-life-legasi-beyond.html"
+    nota: "Nilai pelaburan tidak dijamin."
+
+  # ---------- KAD PERUBATAN ----------
+  - nama: "A-Life MediFlex-i"
+    kat: perubatan
+    desc: "Perlindungan perubatan yang fleksibel untuk memulakan perjalanan kesihatan anda."
+    poin:
+      - "Kad perubatan berdiri sendiri, diperbaharui setiap tahun sehingga umur 100"
+      - "Tiada had seumur hidup"
+      - "Pilihan pelan mengikut bajet dan kadar bilik"
+    brosur: "https://www.aia.com.my/content/dam/my-wise/document/health-protection-takaful/A-Life_MediFlex-i_Brochure_1st.pdf"
+    laman: "https://www.aia.com.my/en/our-products/health-protection/medical-protection/a-life-mediflex-i.html"
+
+  # ---------- PENYAKIT KRITIKAL ----------
+  - nama: "A-Life Cancer360-i"
+    kat: kritikal
+    desc: "Pelan takaful perlindungan kanser menyeluruh, dari peringkat awal hingga peringkat lebih lanjut."
+    poin:
+      - "Khusus untuk kanser, perlindungan sehingga umur 80"
+      - "Bayaran untuk kanser peringkat awal dan peringkat lanjut"
+      - "Soalan kesihatan tertumpu pada sejarah kanser sahaja"
+    brosur: "https://www.aia.com.my/content/dam/my-wise/document/health-protection-takaful/A_Life_Cancer360_i_Brochure_v3_Updated.pdf"
+    laman: "https://www.aia.com.my/en/our-products/health-protection/critical-illness-protection/a-life-cancer360-i.html"
+  - nama: "A-Life Kritikal Protector"
+    kat: kritikal
+    desc: "Pelan takaful penyakit kritikal yang melindungi kewangan anda supaya anda boleh fokus untuk sembuh."
+    poin:
+      - "Bayaran sekali gus apabila didiagnos penyakit kritikal yang dilindungi"
+      - "Boleh ditambah rider untuk meluaskan senarai penyakit"
+      - "Ganti pendapatan semasa tempoh rawatan dan pemulihan"
+    brosur: "https://www.aia.com.my/content/dam/my-wise/document/health-protection-conventional/A-Life_Kritikal_Protector_Brochure_1st.pdf"
+    pds: "https://www.aia.com.my/content/dam/my-wise/document/health-protection-conventional/A-Life_Kritikal_Protector_PDS_BM.pdf"
+    laman: "https://www.aia.com.my/en/our-products/health-protection/critical-illness-protection/a-life-kritikal-protector.html"
+  - nama: "A-Life Kritikal Flex"
+    kat: kritikal
+    latihan: true
+    desc: "Perlindungan penyakit kritikal yang fleksibel, dari peringkat awal hingga peringkat lanjut."
+    poin:
+      - "Pelan asas untuk penyakit kritikal peringkat lanjut"
+      - "Tambah rider peringkat awal &amp; pertengahan untuk perlindungan lebih luas"
+      - "Manfaat penjaga (caregiver) semasa sakit"
+    brosur: "https://www.aia.com.my/content/dam/my-wise/document/health-protection-conventional/A-Life%20Kritikal%20Flex_Brochure_Final%201.pdf"
+    pds: "https://www.aia.com.my/content/dam/my-wise/document/health-protection-conventional/A-Life%20Kritikal%20Flex_PDS_ENG.pdf"
+    laman: "https://www.aia.com.my/en/our-products/health-protection/critical-illness-protection/a-life-kritikal-flex.html"
+
+  # ---------- SIMPANAN & PELABURAN ----------
+  - nama: "A-EnrichGold-i"
+    kat: simpanan
+    desc: "Pelan takaful simpanan bayaran singkat dengan bayaran tunai terjamin dan potensi keuntungan pelaburan."
+    poin:
+      - "Tempoh caruman yang singkat"
+      - "Bayaran tunai berkala sepanjang tempoh pelan"
+      - "Perlindungan kematian &amp; TPD"
+    brosur: "https://www.aia.com.my/content/dam/my-wise/document/wealth-protection-takaful/A_Enrich_Gold_i_Brochure_v2_Update.pdf"
+    laman: "https://www.aia.com.my/en/our-products/wealth-protection/investment-savings/a-enrichgold-i.html"
+    nota: "Keuntungan pelaburan tidak dijamin."
+  - nama: "A-Enrich Rezeki"
+    kat: simpanan
+    desc: "Pelan simpanan bayaran singkat yang digabungkan dengan elemen perlindungan dan pelaburan."
+    poin:
+      - "Bayar 5 atau 10 tahun sahaja"
+      - "Tempoh pelan 20 tahun"
+      - "Perlindungan takaful sepanjang tempoh pelan"
+    brosur: "https://www.aia.com.my/content/dam/my-wise/document/wealth-protection-conventional/A_Enrinch_Rezeki_Brochure_v2_Update.pdf"
+    pds: "https://www.aia.com.my/content/dam/my-wise/document/wealth-protection-conventional/A-Enrich_Rezeki_PDS_ENG.pdf"
+    laman: "https://www.aia.com.my/en/our-products/wealth-protection/investment-savings/a-enrich-rezeki.html"
+    nota: "Pulangan pelaburan tidak dijamin."
+  - nama: "A-Enrich Impian"
+    kat: simpanan
+    latihan: true
+    desc: "Pelan simpanan caruman tetap dengan manfaat tunai dan perlindungan takaful (kematian &amp; TPD)."
+    poin:
+      - "Simpanan berdisiplin untuk matlamat hidup"
+      - "Contoh matlamat: rumah, Haji, pendidikan anak"
+      - "Perlindungan kematian &amp; TPD"
+    brosur: "https://www.aia.com.my/content/dam/my-wise/images/content-photos/WealthProtection/wealth-conventional/a-enrich-impian/A-Enrinch_Impian_Brochure_Final.pdf"
+    laman: "https://www.aia.com.my/en/our-products/wealth-protection/investment-savings/a-enrich-impian.html"
+    nota: "Pulangan pelaburan tidak dijamin."
+
+  # ---------- WANITA, KEMALANGAN & HNW ----------
+  - nama: "A-Life Lady-i"
+    kat: lain
+    desc: "Pelan komprehensif khas untuk wanita, disesuaikan dengan keperluan anda."
+    poin:
+      - "Perlindungan kanser wanita dan komplikasi kehamilan"
+      - "Manfaat tunai untuk detik penting seperti perkahwinan dan bersalin"
+      - "Untuk wanita 16 hingga 45 tahun"
+    brosur: "https://www.aia.com.my/content/dam/my-wise/document/health-protection-takaful/A-Life%20Lady-i_Brochure_06222026.pdf"
+    laman: "https://www.aia.com.my/en/our-products/health-protection/lady-protection/a-life-lady-i.html"
+  - nama: "A-Life Pelindung"
+    kat: lain
+    desc: "Pelan takaful keluarga caruman tetap untuk perlindungan kemalangan selama 20 tahun atau sehingga umur 85."
+    poin:
+      - "Kematian &amp; TPD akibat kemalangan"
+      - "Caruman bulanan yang rendah"
+      - "Sesuai untuk yang banyak di jalan raya atau bekerja di luar"
+    brosur: "https://www.aia.com.my/content/dam/my-wise/document/accident-protection/A_Life_Pelindung_Flyer_BM_v2.pdf"
+    brosur_label: "Risalah"
+    laman: "https://www.aia.com.my/en/our-products/accident-protection/a-life-pelindung.html"
+  - nama: "AIA Infinite Khazanah"
+    kat: lain
+    latihan: true
+    desc: "Pelan takaful berkaitan pelaburan untuk individu bernilai tinggi: perlindungan kematian dan penyakit terminal, dalam Ringgit atau mata wang asing utama."
+    poin:
+      - "Untuk perlindungan bernilai tinggi (High Net Worth)"
+      - "Pilihan mata wang: Ringgit atau mata wang asing utama"
+      - "Perancangan legasi merentas generasi"
+    brosur: "https://www.aia.com.my/content/dam/my-wise/document/infinite-series/AIA_Infinite_Khazanah_Brochure_BM.pdf"
+    laman: "https://www.aia.com.my/en/our-products/infinite-series/legacy-planning/aia-infinite-khazanah.html"
+    nota: "Nilai pelaburan tidak dijamin."
