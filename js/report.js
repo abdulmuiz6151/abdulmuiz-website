@@ -64,6 +64,8 @@ export function bindReport(el,build){
     el('feedback').textContent='';
   };
   el('person').oninput=reset;
+  const kalk=()=>(location.hash.slice(1)||'persaraan');
+  el('save').addEventListener('click',()=>{if(el('save').href)window.gtag?.('event','laporan_pdf_muat_turun',{kalkulator:kalk()})});
   el('generate').onclick=async()=>{
     reset();const id=version;
     el('feedback').textContent='Menjana laporan…';
@@ -73,6 +75,7 @@ export function bindReport(el,build){
       const blob=pdf(pages);
       url=URL.createObjectURL(blob);
       el('save').href=url;el('save').download=filename;
+      window.gtag?.('event','laporan_pdf_jana',{kalkulator:kalk()});
       for(const [i,page] of pages.entries()){
         const img=new Image();img.alt='Halaman '+(i+1);img.src=page.preview;el('pages').append(img);
       }
