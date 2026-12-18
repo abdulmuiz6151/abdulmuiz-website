@@ -1,11 +1,9 @@
 // Pop-up penafian + hak cipta sebelum laporan PDF dijana (diminta Mu'iz, 18 Dis 2026).
-// Berdiri sendiri: memintas klik butang "Jana laporan", tanya sekali bagi setiap sesi pelayar.
+// Berdiri sendiri: memintas klik butang "Jana laporan" dan tanya SETIAP KALI (arahan Mu'iz).
 (() => {
   const BUTANG = ['rp-generate', 'iv-generate', 'kw-generate', 'pc-generate'];
-  const KUNCI = 'am_penafian_setuju';
   const tahun = new Date().getFullYear();
   let lulus = false;
-  try { lulus = sessionStorage.getItem(KUNCI) === '1'; } catch {}
 
   const css = document.createElement('style');
   css.textContent = `
@@ -51,11 +49,10 @@
     window.gtag?.('event', 'penafian_tidak_setuju', { butang: butang?.id });
   }
   wrap.querySelector('.amp-pn-ya').addEventListener('click', () => {
-    lulus = true;
-    try { sessionStorage.setItem(KUNCI, '1'); } catch {}
     tutup();
     window.gtag?.('event', 'penafian_setuju', { butang: butang?.id });
-    butang?.click();
+    lulus = true;
+    try { butang?.click(); } finally { lulus = false; }
   });
   wrap.querySelector('.amp-pn-tidak').addEventListener('click', tidak);
   wrap.addEventListener('click', e => { if (e.target === wrap) tidak(); });
