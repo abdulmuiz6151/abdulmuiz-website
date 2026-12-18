@@ -1,25 +1,46 @@
 ---
 layout: default
-title: "PROTECT: Perlindungan Takaful bersama AIA PUBLIC Takaful"
-description: "Perlindungan takaful untuk diri dan keluarga bersama AIA PUBLIC Takaful: takaful hayat dan hibah, perubatan, penyakit kritikal dan legasi. Semakan perlindungan percuma bersama Abdul Mu'iz Abu Bakar."
+title: "PROTECT: Perlindungan Takaful AIA PUBLIC Takaful | Hibah, Kad Perubatan, Penyakit Kritikal & Simpanan"
+description: "Fahami 4 asas perlindungan takaful: hibah, kad perubatan, penyakit kritikal dan simpanan. Lihat pelan AIA PUBLIC Takaful mengikut kategori, muat turun brosur rasmi, dan minta semakan perlindungan percuma bersama Abdul Mu'iz Abu Bakar, Life Planner."
+css: protect
 ---
 {% capture wa %}{% include wa.html tag="AIA Takaful · Protect" msg="saya ingin tahu tentang perlindungan takaful AIA." %}{% endcapture %}
 {% capture wa_semak %}{% include wa.html tag="AIA Takaful · Semakan Percuma" msg="saya ingin buat semakan perlindungan percuma (takaful/insurans sedia ada)." %}{% endcapture %}
-<section class="svc-hero protect">
+{% assign d = site.data.aia_produk %}
+
+<section class="pt-hero">
+  <div class="pt-hero-bg" aria-hidden="true"><i class="bk b1"></i><i class="bk b2"></i><i class="bk b3"></i></div>
   <div class="wrap">
     <nav class="crumbs light" aria-label="Laluan"><a href="{{ '/' | relative_url }}">Utama</a> <span>/</span> <a href="{{ '/perkhidmatan/' | relative_url }}">Perkhidmatan</a> <span>/</span> <span>PROTECT</span></nav>
-    <div class="svc-hero-in">
-      <div>
-        <p class="svc-kick"><b>PROTECT</b> Your Family</p>
-        <h1>Perlindungan takaful untuk diri dan keluarga</h1>
-        <p class="svc-sub">bersama <b>AIA PUBLIC Takaful</b></p>
-        <p class="svc-lead">Saya Abdul Mu'iz, Life Planner AIA PUBLIC Takaful. Saya membantu anda menyemak perlindungan sedia ada, mengenal pasti jurang, dan memilih pelan takaful yang sesuai dengan keperluan serta kemampuan keluarga anda.</p>
-        <div class="svc-btns"><a class="btn-wa" href="{{ wa_semak }}" target="_blank" rel="noopener">Minta semakan perlindungan percuma</a><a class="btn-ghost" href="#keperluan">Lihat jenis perlindungan ↓</a></div>
+    <div class="pt-hero-in">
+      <div class="pt-hero-txt">
+        <p class="pt-kick"><b>PROTECT</b> Your Family</p>
+        <p class="pt-brand">AIA PUBLIC Takaful</p>
+        <h1>Lindungi keluarga <em>sebelum ia diperlukan</em></h1>
+        <p class="pt-sub">Hibah, kad perubatan, penyakit kritikal dan simpanan. Saya bantu anda faham, semak apa yang sudah ada, dan pilih pelan takaful yang sesuai dengan bajet keluarga.</p>
+        <div class="pt-btns"><a class="btn-gold" href="{{ wa_semak }}" target="_blank" rel="noopener">Semakan perlindungan percuma</a><a class="btn-ghost" href="#pelan">Lihat pelan ↓</a></div>
       </div>
-      <svg class="svc-art" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 30a28 22 0 0 1 56 0z" fill="rgba(255,255,255,.92)"/><path d="M32 8v-4" stroke="#fff" stroke-width="3"/><circle cx="22" cy="40" r="4" fill="#f2cf6b"/><circle cx="42" cy="40" r="4" fill="#f2cf6b"/><circle cx="32" cy="43" r="3.4" fill="#f2cf6b"/><path d="M14 60c0-8 4-13 8-13s8 5 8 13zM34 60c0-8 4-13 8-13s8 5 8 13zM26 60c0-6 3-10 6-10s6 4 6 10z" fill="#f2cf6b"/></svg>
+      <div class="pt-visual">
+        <div class="pt-halo" aria-hidden="true"></div>
+        <img class="pt-me" src="{{ '/assets/photos/muiz-hero-cutout.webp' | relative_url }}" width="719" height="1090" alt="Abdul Mu'iz Abu Bakar" fetchpriority="high">
+        <aside class="pt-rep" aria-label="Status Life Planner">
+          <p class="who"><b>Abdul Mu'iz Abu Bakar</b>Life Planner · AIA PUBLIC Takaful Bhd.</p>
+          <p class="disc"><b>Bukan laman rasmi AIA.</b> Ini laman peribadi saya sebagai Life Planner dan berkongsi maklumat umum sahaja. Maklumat rasmi: <a href="https://www.aia.com.my/en/about-aia/aia-subsidiaries/about-aia-public-takaful-bhd.html" target="_blank" rel="noopener">laman AIA PUBLIC Takaful</a></p>
+        </aside>
+      </div>
     </div>
   </div>
 </section>
+
+<div class="pt-pillars">
+  <div class="wrap">
+    <ul>
+      {% for k in d.kategori limit: 4 %}
+      <li style="--c:{{ k.warna }}"><a href="#asas-{{ k.id }}">{% include pt-ikon.html n=k.ikon %}<b>{{ k.nama }}</b><span>{{ k.intro }}</span></a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
 
 <section class="sec">
   <div class="wrap narrow">
@@ -34,15 +55,40 @@ description: "Perlindungan takaful untuk diri dan keluarga bersama AIA PUBLIC Ta
 </section>
 
 <section class="sec tint" id="keperluan">
-  <div class="wrap narrow">
-    <div class="head"><h2>Jenis perlindungan</h2></div>
-    <div class="svc-two">
-      <div class="svc-prod"><span class="dot protect">Hayat &amp; Hibah</span><h3>Takaful Hayat</h3><p>Manfaat kepada waris jika berlaku kematian atau hilang upaya menyeluruh dan kekal. Penamaan secara hibah membolehkan manfaat diberikan terus kepada penama.</p></div>
-      <div class="svc-prod"><span class="dot protect">Perubatan</span><h3>Takaful Perubatan (Kad Perubatan)</h3><p>Membayar kos kemasukan hospital dan pembedahan, tertakluk kepada had dan terma pelan. Contoh: <b>A-Life MediFlex-i</b>, pelan perubatan dan kesihatan takaful dengan pilihan deduktibel.</p></div>
-      <div class="svc-prod"><span class="dot protect">Penyakit Kritikal</span><h3>Takaful Penyakit Kritikal</h3><p>Bayaran sekali gus apabila didiagnos penyakit kritikal yang disenaraikan, untuk menampung kos rawatan dan menggantikan pendapatan semasa pemulihan. Contoh: <b>A-Life Sejahtera</b>, pelan takaful keluarga dengan perlindungan penyakit kritikal, kematian dan TPD.</p></div>
-      <div class="svc-prod"><span class="dot gold">Legasi</span><h3>Legasi &amp; Pelaburan Berkaitan Takaful</h3><p>Gabungan perlindungan dan simpanan untuk merancang warisan kepada keluarga. Contoh: <b>A-Life Legasi Beyond</b>, pelan takaful berkaitan pelaburan untuk perlindungan dan legasi.</p></div>
+  <div class="wrap">
+    <div class="head"><h2>4 asas perlindungan: dibayar bila?</h2></div>
+    <p class="pt-intro">Setiap jenis perlindungan ada tugas berbeza. Ramai yang sangka kad perubatan sudah cukup, sedangkan ia tidak menggantikan pendapatan jika anda tidak boleh bekerja.</p>
+    <div class="pt-asas">
+      <article class="pt-as rv" id="asas-hayat" style="--c:#c9352c">
+        {% include pt-ikon.html n="hibah" %}
+        <h3>Hibah / Takaful Hayat</h3>
+        <dl><dt>Dibayar bila?</dt><dd>Kematian atau hilang upaya menyeluruh &amp; kekal (TPD). Wang tunai sekali gus kepada penama.</dd>
+        <dt>Kenapa perlu?</dt><dd>Pengganti pendapatan untuk keluarga: hutang rumah, belanja harian, pendidikan anak. Melalui hibah, manfaat terus kepada penama tanpa menunggu proses faraid.</dd></dl>
+        <a href="#pelan" data-tab="hayat">Lihat pelan hibah →</a>
+      </article>
+      <article class="pt-as rv" id="asas-perubatan" style="--c:#2f6fd0">
+        {% include pt-ikon.html n="medical" %}
+        <h3>Kad Perubatan</h3>
+        <dl><dt>Dibayar bila?</dt><dd>Dimasukkan ke hospital atau menjalani pembedahan. Bil dibayar terus kepada hospital panel, ikut had pelan.</dd>
+        <dt>Kenapa perlu?</dt><dd>Kos rawatan swasta naik setiap tahun. Satu kemasukan wad boleh mencecah puluhan ribu ringgit dan menghabiskan simpanan.</dd></dl>
+        <a href="#pelan" data-tab="perubatan">Lihat pelan perubatan →</a>
+      </article>
+      <article class="pt-as rv" id="asas-kritikal" style="--c:#8e44ad">
+        {% include pt-ikon.html n="kritikal" %}
+        <h3>Penyakit Kritikal</h3>
+        <dl><dt>Dibayar bila?</dt><dd>Didiagnos penyakit kritikal yang dilindungi, seperti kanser, strok atau serangan jantung. Wang tunai sekali gus kepada anda.</dd>
+        <dt>Kenapa perlu?</dt><dd>Anda masih hidup tetapi mungkin tidak boleh bekerja berbulan-bulan. Wang ini untuk sara keluarga, ubat luar hospital dan pemulihan.</dd></dl>
+        <a href="#pelan" data-tab="kritikal">Lihat pelan penyakit kritikal →</a>
+      </article>
+      <article class="pt-as rv" id="asas-simpanan" style="--c:#0f9b8e">
+        {% include pt-ikon.html n="simpanan" %}
+        <h3>Simpanan &amp; Pelaburan</h3>
+        <dl><dt>Dibayar bila?</dt><dd>Mengikut jadual pelan (contohnya bayaran tunai berkala atau pada tamat tempoh), bersama perlindungan hayat.</dd>
+        <dt>Kenapa perlu?</dt><dd>Simpanan berdisiplin untuk matlamat jangka panjang seperti pendidikan anak, Haji atau legasi. Pulangan pelaburan tidak dijamin.</dd></dl>
+        <a href="#pelan" data-tab="simpanan">Lihat pelan simpanan →</a>
+      </article>
     </div>
-    <p class="svc-small">Nama pelan di atas ialah contoh sahaja. Manfaat, had dan sumbangan bergantung pada pelan, umur dan pilihan anda, serta tertakluk kepada underwriting. Rujuk Lembaran Penerangan Produk (PDS) di <a href="https://www.aia.com.my/" target="_blank" rel="noopener">laman rasmi AIA</a>.</p>
+    <p class="pt-lain">Ada juga pelan khas untuk <b>wanita</b>, <b>kemalangan</b> dan <b>individu bernilai tinggi</b>. <a href="#pelan" data-tab="lain">Lihat di sini →</a></p>
   </div>
 </section>
 
@@ -56,7 +102,42 @@ description: "Perlindungan takaful untuk diri dan keluarga bersama AIA PUBLIC Ta
       <li><b>Kenal pasti jurang</b><span>Lihat apa yang sudah cukup dan apa yang masih kurang.</span></li>
       <li><b>Cadangan yang jelas</b><span>Pilihan pelan yang sesuai dengan bajet, dengan penerangan manfaat dan pengecualian.</span></li>
     </ol>
-    <div class="svc-btns center"><a class="btn-wa big" href="{{ wa_semak }}" target="_blank" rel="noopener">Minta semakan percuma →</a></div>
+    <div class="svc-btns center"><a class="btn-wa big" href="{{ wa_semak }}" target="_blank" rel="noopener">Minta semakan percuma →</a><a class="btn-ghost dark" href="{{ '/kalkulator/#protection' | relative_url }}">Kira sendiri dahulu: Kalkulator Perlindungan</a></div>
+  </div>
+</section>
+
+<section class="sec pt-pelan-sec" id="pelan">
+  <div class="wrap">
+    <div class="head"><h2>Pelan AIA PUBLIC Takaful mengikut kategori</h2></div>
+    <p class="pt-intro">Pilih kategori untuk lihat ringkasan setiap pelan. Tekan <b>Maklumat penuh</b> untuk butiran tepat terus dari laman rasmi AIA.</p>
+    <div class="pt-tabs" role="tablist" aria-label="Kategori pelan" hidden>
+      {% for k in d.kategori %}<button type="button" role="tab" data-tab="{{ k.id }}" style="--c:{{ k.warna }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">{% include pt-ikon.html n=k.ikon %}{{ k.nama }}</button>{% endfor %}
+    </div>
+    {% for k in d.kategori %}
+    <div class="pt-grp" data-grp="{{ k.id }}" role="tabpanel" style="--c:{{ k.warna }}">
+      <h3 class="pt-grp-h">{{ k.nama }}</h3>
+      <p class="pt-grp-in">{{ k.intro }}</p>
+      <div class="pt-cards">
+        {% assign senarai = d.produk | where: "kat", k.id %}
+        {% for p in senarai %}{% unless p.papar == false %}
+        {% capture m %}saya ingin tahu tentang pelan {{ p.nama }}.{% endcapture %}{% capture wa_p %}{% include wa.html tag="AIA Takaful · Pelan" msg=m %}{% endcapture %}
+        {% assign url = p.laman | default: p.brosur %}
+        <article class="pt-card">
+          {% include pt-ikon.html n=k.ikon %}
+          <span class="pt-cat">{{ k.nama }}</span>
+          <h4 class="pt-name">{{ p.nama }}</h4>
+          <p class="pt-desc">{{ p.desc }}</p>
+          <ul>{% for x in p.poin %}<li>{{ x }}</li>{% endfor %}</ul>
+          {% if p.nota %}<p class="pt-nota">{{ p.nota }}</p>{% endif %}
+          <a class="pt-ask" href="{{ wa_p | strip }}" target="_blank" rel="noopener">Tanya saya di WhatsApp</a>
+          <a class="pt-ribbon" href="{{ url }}" target="_blank" rel="noopener" data-pelan="{{ p.nama }}">Maklumat penuh<span>{% if p.laman %}aia.com.my{% else %}Brosur AIA{% endif %} ↗</span></a>
+        </article>
+        {% endunless %}{% endfor %}
+      </div>
+      {% if k.id == "perubatan" %}<p class="pt-tip">Mahu kad perubatan bersama perlindungan hayat dalam satu sijil? Rider <b>A-Plus Health360-i</b> boleh ditambah pada <b>A-Life Idaman</b>.</p>{% endif %}
+    </div>
+    {% endfor %}
+    <p class="sc-small pt-small">Ringkasan di atas untuk rujukan umum sahaja dan bukan senarai lengkap. Manfaat, had, pengecualian dan caruman bergantung pada pelan, umur dan pilihan anda, serta tertakluk kepada underwriting. Butang "Maklumat penuh" membawa anda ke <a href="https://www.aia.com.my/" target="_blank" rel="noopener">laman rasmi AIA</a> untuk maklumat dan brosur terkini; semua Lembaran Penerangan Produk ada di <a href="https://www.aia.com.my/en/our-products/policy-disclosure-sheet.html" target="_blank" rel="noopener">halaman PDS AIA</a>.</p>
   </div>
 </section>
 
@@ -68,7 +149,7 @@ description: "Perlindungan takaful untuk diri dan keluarga bersama AIA PUBLIC Ta
       <li><b>AIA &amp; Public Bank</b><span>Dimiliki bersama oleh AIA Bhd., Public Bank Berhad dan Public Islamic Bank Berhad</span></li>
       <li><b>Ahli PIDM</b><span>Manfaat sijil takaful yang layak dilindungi PIDM sehingga had yang ditetapkan</span></li>
     </ul>
-    <p>Maklumat lanjut: <a href="https://www.aia.com.my/en/about-aia/about-aiatakaful.html" target="_blank" rel="noopener">laman rasmi AIA PUBLIC Takaful</a>.</p>
+    <p>Maklumat lanjut: <a href="https://www.aia.com.my/en/about-aia/aia-subsidiaries/about-aia-public-takaful-bhd.html" target="_blank" rel="noopener">laman rasmi AIA PUBLIC Takaful</a>.</p>
   </div>
 </section>
 
@@ -77,7 +158,8 @@ description: "Perlindungan takaful untuk diri dan keluarga bersama AIA PUBLIC Ta
     <div class="head"><h2>Soalan lazim</h2></div>
     <div class="faq">
       <details><summary>Apa beza takaful dengan insurans konvensional?</summary><p>Takaful berasaskan prinsip tolong-menolong (ta'awun). Peserta menyumbang ke dana bersama yang diuruskan mengikut Syariah, tanpa unsur riba, gharar dan maisir.</p></details>
-      <details><summary>Berapa jumlah perlindungan yang saya perlukan?</summary><p>Bergantung pada pendapatan, tanggungan, hutang dan simpanan sedia ada. Semakan perlindungan percuma membantu anda mendapat anggaran yang lebih jelas.</p></details>
+      <details><summary>Saya sudah ada kad perubatan. Perlu hibah dan penyakit kritikal juga?</summary><p>Kad perubatan membayar bil hospital, tetapi tidak menggantikan pendapatan. Hibah melindungi keluarga jika anda meninggal dunia atau hilang upaya, manakala pelan penyakit kritikal memberi wang tunai semasa anda sedang sakit dan tidak boleh bekerja.</p></details>
+      <details><summary>Berapa jumlah perlindungan yang saya perlukan?</summary><p>Bergantung pada pendapatan, tanggungan, hutang dan simpanan sedia ada. Cuba <a href="{{ '/kalkulator/#protection' | relative_url }}">Kalkulator Perlindungan</a> atau minta semakan percuma untuk anggaran yang lebih jelas.</p></details>
       <details><summary>Saya sudah ada perlindungan dari majikan. Masih perlu?</summary><p>Perlindungan majikan biasanya tamat apabila anda bertukar atau berhenti kerja, dan jumlahnya mungkin terhad. Ia baik sebagai tambahan, tetapi semak sama ada ia mencukupi untuk keluarga anda.</p></details>
       <details><summary>Bolehkah saya memohon jika ada sejarah penyakit?</summary><p>Boleh memohon, tetapi permohonan tertakluk kepada underwriting. Isytiharkan sejarah kesihatan dengan jujur supaya tuntutan tidak bermasalah pada masa hadapan.</p></details>
       <details><summary>Apa itu tempoh bertenang?</summary><p>Tempoh selepas menerima sijil, biasanya 15 hari, di mana anda boleh membatalkan pelan dan mendapat semula sumbangan, tertakluk kepada terma.</p></details>
@@ -88,6 +170,8 @@ description: "Perlindungan takaful untuk diri dan keluarga bersama AIA PUBLIC Ta
       <p>WhatsApp saya untuk semakan perlindungan percuma atau untuk bertanya tentang pelan takaful AIA PUBLIC Takaful. Tiada obligasi.</p>
       <a class="btn-wa" href="{{ wa }}" target="_blank" rel="noopener">WhatsApp {{ site.contact.whatsapp_display }}</a>
     </aside>
-    <aside class="post-note"><strong>Penafian:</strong> Halaman ini disediakan oleh Abdul Mu'iz Abu Bakar, Life Planner AIA PUBLIC Takaful Bhd., untuk tujuan maklumat umum. Ia bukan komunikasi rasmi AIA PUBLIC Takaful Bhd. dan bukan nasihat kewangan. Semua pelan takaful tertakluk kepada terma, syarat, pengecualian dan underwriting. Sila baca Lembaran Penerangan Produk dan sijil takaful sebelum menyertai mana-mana pelan.</aside>
+    <aside class="post-note"><strong>Penafian:</strong> Halaman ini disediakan oleh Abdul Mu'iz Abu Bakar, Life Planner AIA PUBLIC Takaful Bhd., untuk tujuan maklumat umum. Ia bukan laman atau komunikasi rasmi AIA PUBLIC Takaful Bhd. dan bukan nasihat kewangan. Semua pelan takaful tertakluk kepada terma, syarat, pengecualian dan underwriting. Bagi pelan simpanan dan berkaitan pelaburan, pulangan tidak dijamin dan ilustrasi bukan jaminan. Sila baca brosur, Lembaran Penerangan Produk dan sijil takaful sebelum menyertai mana-mana pelan.</aside>
   </div>
 </section>
+
+<script src="{{ '/js/protect.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
