@@ -52,8 +52,46 @@ function pdf(pages){
   write('trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF');
   return new Blob(chunks,{type:'application/pdf'});
 }
+// Borang leads: nama + WhatsApp + persetujuan PDPA wajib sebelum PDF dijana (disimpan di Cloudflare D1).
+const SUMBER={persaraan:'PDF Kalkulator Persaraan',pelaburan:'PDF Kalkulator Pelaburan',kwsp:'PDF Kalkulator KWSP',perlindungan:'PDF Kalkulator Perlindungan'};
+function leadGate(el){
+  const api=document.querySelector('meta[name="am-lead-api"]')?.content;
+  const person=el('person'),label=person.closest('label');
+  if(!api||!label)return null;
+  if(!document.getElementById('am-lead-css')){
+    const st=document.createElement('style');st.id='am-lead-css';
+    st.textContent='.am-lead{display:grid;gap:8px;margin:8px 0 12px}.am-lead label{display:block!important;font-size:14px}.am-lead input[type=tel],.am-lead input[type=email]{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:9px 10px;border:1px solid #c9d3e3;border-radius:9px;font:inherit}.am-lead .am-setuju{display:flex!important;justify-content:flex-start!important;text-align:left;gap:8px;align-items:flex-start;font-size:13px;line-height:1.4}.am-lead .am-setuju input{margin-top:3px;flex:none}.am-lead small{color:#5a6680}';
+    document.head.append(st);
+  }
+  for(const n of label.childNodes)if(n.nodeType===3&&/pilihan/i.test(n.textContent))n.textContent='Nama anda (wajib)';
+  person.required=true;
+  const box=document.createElement('div');box.className='am-lead';
+  box.innerHTML='<label>No. WhatsApp (wajib)<input type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="cth. 012-345 6789" data-f="telefon"></label>'+
+    '<label>Emel (pilihan)<input type="email" autocomplete="email" maxlength="120" placeholder="nama@contoh.com" data-f="emel"></label>'+
+    '<input type="text" tabindex="-1" autocomplete="off" aria-hidden="true" data-f="laman_web" style="position:absolute;left:-9999px;height:0;width:0;opacity:0">'+
+    '<label class="am-setuju"><input type="checkbox" data-f="setuju"><span>Saya setuju Abdul Mu\'iz menyimpan nama dan nombor saya untuk menghubungi saya tentang laporan ini, mengikut <a href="/notis-pdpa/" target="_blank">Notis Privasi</a>.</span></label>'+
+    '<small>Angka kalkulator anda tidak dihantar. Laporan dijana dalam peranti anda.</small>';
+  label.after(box);
+  const f=n=>box.querySelector('[data-f="'+n+'"]'),dibuka=Date.now();
+  try{const s=JSON.parse(localStorage.getItem('am_lead')||'{}');if(s.nama&&!person.value)person.value=s.nama;if(s.telefon)f('telefon').value=s.telefon;if(s.emel)f('emel').value=s.emel}catch{}
+  return async()=>{
+    const nama=person.value.trim(),telefon=f('telefon').value.trim(),emel=f('emel').value.trim();
+    const digit=telefon.replace(/\D/g,'').replace(/^60/,'0');
+    if(nama.length<2){person.focus();return 'Sila tulis nama anda.'}
+    if(!/^01\d{8,9}$/.test(digit)){f('telefon').focus();return 'Sila masukkan nombor WhatsApp yang sah (cth. 012-345 6789).'}
+    if(emel&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emel)){f('emel').focus();return 'Alamat emel tidak sah.'}
+    if(!f('setuju').checked){f('setuju').focus();return 'Sila tandakan persetujuan Notis Privasi untuk menerima laporan.'}
+    try{localStorage.setItem('am_lead',JSON.stringify({nama,telefon,emel}))}catch{}
+    const kalk=location.hash.slice(1)||'persaraan';
+    const hantar=fetch(api,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({nama,telefon,emel,setuju:true,sumber:SUMBER[kalk]||('PDF '+kalk),halaman:location.pathname+location.hash,laman_web:f('laman_web').value,masa:Date.now()-dibuka})})
+      .then(r=>{if(r.ok)window.gtag?.('event','lead_borang',{kalkulator:kalk})}).catch(()=>{});
+    await Promise.race([hantar,new Promise(r=>setTimeout(r,3000))]);
+    return '';
+  };
+}
 export function bindReport(el,build){
   let version=0,url,file;
+  const gate=leadGate(el);
   const reset=()=>{
     version++;
     if(url)URL.revokeObjectURL(url);
@@ -67,6 +105,7 @@ export function bindReport(el,build){
   const kalk=()=>(location.hash.slice(1)||'persaraan');
   el('save').addEventListener('click',()=>{if(el('save').href)window.gtag?.('event','laporan_pdf_muat_turun',{kalkulator:kalk()})});
   el('generate').onclick=async()=>{
+    if(gate){const salah=await gate();if(salah){el('feedback').textContent=salah;return}}
     reset();const id=version;
     el('feedback').textContent='Menjana laporan…';
     try{

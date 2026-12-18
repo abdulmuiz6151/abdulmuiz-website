@@ -14,9 +14,10 @@ Saya hanya mengumpul data yang anda berikan sendiri, iaitu:
 
 - **Nama, nombor telefon, topik dan mesej** yang anda isi dalam borang "Hubungi Saya", yang dihantar kepada saya melalui WhatsApp;
 - **Nama dan komen** yang anda tulis di ruangan komen artikel. Nama dan komen ini akan dipaparkan secara awam selepas disemak. Alamat IP anda disimpan dalam bentuk yang disamarkan (tidak boleh dibaca semula) selama 30 hari untuk menyekat spam, kemudian dipadam. Data komen disimpan di pelayan Cloudflare;
+- **Nama, nombor WhatsApp, emel (jika diberi) dan jenis laporan** yang anda minta semasa menjana laporan PDF kalkulator. Data ini disimpan di pelayan Cloudflare sehingga anda meminta ia dipadam, dan hanya digunakan untuk menghubungi anda tentang laporan tersebut. Alamat IP anda disimpan dalam bentuk yang disamarkan selama 30 hari untuk menyekat spam, kemudian dipadam;
 - Maklumat yang anda kongsi semasa berhubung dengan saya melalui WhatsApp, emel atau media sosial.
 
-Kalkulator di laman ini dikira dalam pelayar anda sendiri. **Angka yang anda masukkan tidak dihantar atau disimpan** oleh saya, kecuali jika anda memilih untuk menghantarnya melalui butang WhatsApp.
+Kalkulator di laman ini dikira dalam pelayar anda sendiri. **Angka yang anda masukkan tidak dihantar atau disimpan** oleh saya, kecuali jika anda memilih untuk menghantarnya melalui butang WhatsApp. Laporan PDF juga dijana dalam peranti anda; hanya nama, nombor dan emel di atas yang dihantar.
 
 ## 2. Tujuan penggunaan
 
