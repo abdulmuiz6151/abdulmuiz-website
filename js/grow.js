@@ -14,6 +14,27 @@
     });
   });
 
+  // ---------- muncul semasa skrol + kiraan ----------
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if ('IntersectionObserver' in window && !still) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var t = e.target, i = Array.prototype.indexOf.call(t.parentNode.children, t);
+        t.style.transitionDelay = Math.min(i, 5) * 90 + 'ms';
+        t.classList.remove('rv-wait'); io.unobserve(t);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.rv').forEach(function (el) {
+      if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('rv-wait'); io.observe(el); }
+    });
+    document.querySelectorAll('[data-count]').forEach(function (el) {
+      var to = +el.dataset.count, from = to > 100 ? to - 60 : 0, t0 = null;
+      function step(ts) { t0 = t0 || ts; var k = Math.min(1, (ts - t0) / 1400); el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); }
+      el.textContent = from; requestAnimationFrame(step);
+    });
+  }
+
   // ---------- carta ----------
   var root = document.getElementById('gw-chart');
   if (!root) return;

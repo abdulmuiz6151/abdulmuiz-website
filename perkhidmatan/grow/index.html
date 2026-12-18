@@ -11,24 +11,32 @@ css: grow
 {% capture wa_ffs %}{% include wa.html tag="Astute · Grow FFS" msg="boleh kongsi Fund Fact Sheet terkini dana Astute?" %}{% endcapture %}
 
 <section class="gw-hero">
+  <div class="gw-hero-bg" aria-hidden="true">
+    <svg class="gw-hero-line" viewBox="0 0 1200 300" preserveAspectRatio="none"><defs><linearGradient id="gwhl" x1="0" x2="1"><stop offset="0" stop-color="#f2cf6b" stop-opacity="0"/><stop offset=".35" stop-color="#f2cf6b" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a8"/></linearGradient><linearGradient id="gwha" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2cf6b" stop-opacity=".22"/><stop offset="1" stop-color="#f2cf6b" stop-opacity="0"/></linearGradient></defs><path class="area" d="M0 260 L120 240 L220 250 L330 205 L430 215 L540 170 L640 180 L760 120 L860 135 L980 70 L1080 85 L1200 20 L1200 300 L0 300Z" fill="url(#gwha)"/><path class="ln" d="M0 260 L120 240 L220 250 L330 205 L430 215 L540 170 L640 180 L760 120 L860 135 L980 70 L1080 85 L1200 20" fill="none" stroke="url(#gwhl)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <i class="bk b1"></i><i class="bk b2"></i><i class="bk b3"></i><i class="bk b4"></i><i class="bk b5"></i>
+  </div>
   <div class="wrap">
     <nav class="crumbs light" aria-label="Laluan"><a href="{{ '/' | relative_url }}">Utama</a> <span>/</span> <a href="{{ '/perkhidmatan/' | relative_url }}">Perkhidmatan</a> <span>/</span> <span>GROW</span></nav>
     <div class="gw-hero-in">
-      <div>
+      <div class="gw-hero-txt">
         <p class="gw-kick"><b>GROW</b> Your Wealth</p>
         <h1>Private Mandate <em>&amp;</em> Unit Amanah</h1>
         <p class="gw-sub">Pengurusan dana profesional bersama <b>Astute Fund Management</b></p>
         <p class="gw-lead">Sama ada anda mahu portfolio yang diuruskan khusus atas nama sendiri, atau bermula dengan unit amanah secara berkala, saya bantu anda faham pilihan, bandingkan dengan tenang dan mulakan langkah yang selari dengan matlamat anda.</p>
         <div class="gw-btns"><a class="btn-wa" href="{{ wa }}" target="_blank" rel="noopener">Bincang dengan saya di WhatsApp</a><a class="btn-ghost" href="#harga">Lihat harga dana ↓</a></div>
       </div>
-      <aside class="gw-rep" aria-label="Status wakil pemasaran">
-        <img src="{{ '/assets/grow/astute-logo-putih.webp' | relative_url }}" width="468" height="145" alt="Logo Astute Fund Management">
-        <div class="who">
-          <img src="{{ '/assets/photos/muiz-suit-half-body-sq.jpg' | relative_url }}" width="104" height="104" alt="Abdul Mu'iz Abu Bakar" loading="lazy">
-          <div><b>Abdul Mu'iz Abu Bakar</b><span>Wakil Pemasaran (Marketing Representative), Astute Fund Management</span></div>
-        </div>
-        <p class="disc"><b>Bukan laman rasmi Astute.</b> Saya berkongsi maklumat di sini atas kapasiti saya sebagai wakil pemasaran sahaja. Untuk maklumat rasmi, rujuk <a href="https://www.astutefm.com.my/" target="_blank" rel="noopener" style="color:#fff">astutefm.com.my</a>.</p>
-      </aside>
+      <div class="gw-visual">
+        <div class="gw-halo" aria-hidden="true"></div>
+        <img class="gw-me" src="{{ '/assets/photos/muiz-hero-cutout.webp' | relative_url }}" width="719" height="1090" alt="Abdul Mu'iz Abu Bakar" fetchpriority="high">
+        {% assign f1 = d.konvensional[0] %}{% assign f2 = d.islamik[0] %}
+        <a class="gw-chip c1" href="#harga"><small>NAB {{ f1.tarikh }}</small><b>AMGT RM{{ f1.nav }}</b></a>
+        <a class="gw-chip c2" href="#harga"><small>NAB {{ f2.tarikh }}</small><b>ADA RM{{ f2.nav }}</b></a>
+        <aside class="gw-rep" aria-label="Status wakil pemasaran">
+          <img src="{{ '/assets/grow/astute-logo-putih.webp' | relative_url }}" width="468" height="145" alt="Logo Astute Fund Management">
+          <p class="who"><b>Abdul Mu'iz Abu Bakar</b> · Wakil Pemasaran (Marketing Representative)</p>
+          <p class="disc"><b>Bukan laman rasmi Astute.</b> Saya berkongsi maklumat atas kapasiti wakil pemasaran sahaja. Maklumat rasmi: <a href="https://www.astutefm.com.my/" target="_blank" rel="noopener">astutefm.com.my</a></p>
+        </aside>
+      </div>
     </div>
   </div>
 </section>
@@ -36,20 +44,40 @@ css: grow
 <div class="gw-stats">
   <div class="wrap">
     <ul>
-      <li><b>Sejak 1997</b><span>Pengurus dana berlesen Suruhanjaya Sekuriti (dahulu Apex Investment Services)</span></li>
-      <li><b>10 dana</b><span>Unit amanah konvensional, patuh Syariah dan pasaran wang Islamik</span></li>
-      <li><b>Ekuiti &amp; pendapatan tetap</b><span>Skop pengurusan portfolio private mandate</span></li>
-      <li><b>Laporan bulanan</b><span>Kemas kini pelaburan setiap bulan untuk pelanggan private mandate</span></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg></span><b>Sejak <span data-count="1997">1997</span></b><span>Pengurus dana berlesen Suruhanjaya Sekuriti (dahulu Apex Investment Services)</span></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 4"/></svg></span><b><span data-count="10">10</span> dana</b><span>Unit amanah konvensional, patuh Syariah dan pasaran wang Islamik</span></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><b>Ekuiti &amp; pendapatan tetap</b><span>Skop pengurusan portfolio private mandate</span></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><b>Laporan bulanan</b><span>Kemas kini pelaburan setiap bulan untuk pelanggan private mandate</span></li>
     </ul>
   </div>
 </div>
 
-<section class="sec">
+<section class="sec gw-help-sec">
+  <div class="wrap">
+    <div class="gw-help">
+      <figure class="gw-help-img rv">
+        <img src="{{ '/assets/cal00/coffee.webp' | relative_url }}" width="960" height="960" alt="Abdul Mu'iz dalam sesi perbincangan santai" loading="lazy">
+        <figcaption><b>Sesi santai, tanpa obligasi</b>Secawan kopi, soalan anda, jawapan yang jelas.</figcaption>
+      </figure>
+      <div>
+        <div class="head"><h2>Apa yang saya bantu</h2></div>
+        <ul class="gw-help-list">
+          <li class="rv"><span class="ic g1"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 4-6"/></svg></span><div><b>Faham pilihan dana</b><p>Terangkan beza dana ekuiti, Islamik, konvensional dan pasaran wang, dengan bahasa yang mudah.</p></div></li>
+          <li class="rv"><span class="ic g2"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span><div><b>Profil risiko</b><p>Bantu anda melalui penilaian kesesuaian supaya pilihan dana selari dengan tahap risiko dan tempoh pelaburan anda.</p></div></li>
+          <li class="rv"><span class="ic g3"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><div><b>Buka akaun &amp; labur</b><p>Bimbing proses permohonan, sama ada pelaburan sekali gus atau berkala.</p></div></li>
+          <li class="rv"><span class="ic g4"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></span><div><b>Semakan berkala</b><p>Kemas kini maklumat dana dan semak semula pelaburan anda dari semasa ke semasa.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec gw-vs-sec">
   <div class="wrap">
     <div class="head"><h2>Private Mandate atau Unit Amanah?</h2></div>
     <p class="gw-intro">Kedua-duanya diuruskan oleh pengurus dana profesional. Bezanya pada cara wang anda dikumpul, siapa yang memiliki aset, dan sejauh mana strategi boleh disesuaikan.</p>
     <div class="gw-vs">
-      <article class="gw-opt ut">
+      <article class="gw-opt ut rv">
         <svg class="ill" viewBox="0 0 360 170" role="img" aria-label="Ramai pelabur mengumpul wang ke dalam satu dana">
           <rect width="360" height="170" rx="14" fill="#e8f5ec"/>
           <g fill="#138a3d">
@@ -78,7 +106,7 @@ css: grow
         <p class="fit"><b>Biasanya sesuai jika anda</b>baru bermula, mahu melabur sedikit demi sedikit setiap bulan, atau mahu kepelbagaian aset dengan cara yang mudah.</p>
       </article>
       <div class="gw-vs-mid" aria-hidden="true"><span>VS</span></div>
-      <article class="gw-opt pm">
+      <article class="gw-opt pm rv">
         <span class="badge">FOKUS GROW</span>
         <svg class="ill" viewBox="0 0 360 170" role="img" aria-label="Seorang pelabur dengan portfolio khusus atas nama sendiri">
           <rect width="360" height="170" rx="14" fill="#fbf3df"/>
@@ -108,7 +136,7 @@ css: grow
       </article>
     </div>
 
-    <div class="gw-tbl tbl-wrap">
+    <div class="gw-tbl tbl-wrap rv">
       <table>
         <thead><tr><th scope="col">Aspek</th><th scope="col">Unit Amanah</th><th scope="col">Private Mandate</th></tr></thead>
         <tbody>
@@ -128,15 +156,15 @@ css: grow
   </div>
 </section>
 
-<section class="sec tint">
+<section class="sec gw-dark">
   <div class="wrap">
     <div class="head"><h2>Bagaimana private mandate berfungsi</h2></div>
     <ol class="gw-flow">
-      <li><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div><b>Kenali anda</b><span>Matlamat, tempoh, toleransi risiko dan penilaian kesesuaian.</span></li>
-      <li><div class="ic"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div><b>Tetapkan mandat</b><span>Parameter dan objektif didokumenkan dalam IMA.</span></li>
-      <li><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg></div><b>Susun portfolio</b><span>Pengurus portfolio tentukan peruntukan aset dan pemilihan sekuriti.</span></li>
-      <li><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div><b>Laporan bulanan</b><span>Kemas kini pelaburan dihantar kepada anda setiap bulan.</span></li>
-      <li><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></div><b>Semak bersama</b><span>Kita semak semula apabila matlamat atau keadaan berubah.</span></li>
+      <li class="rv"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div><b>Kenali anda</b><span>Matlamat, tempoh, toleransi risiko dan penilaian kesesuaian.</span></li>
+      <li class="rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div><b>Tetapkan mandat</b><span>Parameter dan objektif didokumenkan dalam IMA.</span></li>
+      <li class="rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg></div><b>Susun portfolio</b><span>Pengurus portfolio tentukan peruntukan aset dan pemilihan sekuriti.</span></li>
+      <li class="rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div><b>Laporan bulanan</b><span>Kemas kini pelaburan dihantar kepada anda setiap bulan.</span></li>
+      <li class="rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></div><b>Semak bersama</b><span>Kita semak semula apabila matlamat atau keadaan berubah.</span></li>
     </ol>
     <p class="gw-ch-note">Ringkasan berdasarkan penerangan private mandate di <a href="https://www.astutefm.com.my/products/privatemandates.aspx" target="_blank" rel="noopener">laman rasmi Astute</a>. Terma sebenar tertakluk kepada IMA anda.</p>
   </div>
@@ -192,22 +220,22 @@ css: grow
   </div>
 </section>
 
-<section class="sec tint">
+<section class="sec gw-calc-sec">
   <div class="wrap">
     <div class="head"><h2>Kira dahulu, sebelum melabur</h2></div>
     <p class="gw-intro">Tiga kalkulator percuma untuk anda faham kedudukan sendiri. Untuk tujuan pendidikan sahaja.</p>
     <div class="gw-calcs">
-      <a class="gw-calc" href="{{ '/kalkulator/#kwsp' | relative_url }}"><img src="{{ '/assets/cal00/epf.webp' | relative_url }}" width="623" height="623" alt="" loading="lazy"><div><small>Hak anda dalam KWSP</small><b>Kelayakan Pelaburan KWSP</b><span>Ketahui anggaran jumlah simpanan KWSP yang boleh dilabur mengikut umur dan baki anda.</span><em>Kira kelayakan →</em></div></a>
-      <a class="gw-calc" href="{{ '/kalkulator/#pelaburan' | relative_url }}"><img src="{{ '/assets/cal00/growth.webp' | relative_url }}" width="623" height="623" alt="" loading="lazy"><div><small>Kuasa masa</small><b>Pertumbuhan Pelaburan</b><span>Lihat anggaran pertumbuhan pelaburan sekali gus, bulanan atau tahunan.</span><em>Kira pertumbuhan →</em></div></a>
-      <a class="gw-calc" href="{{ '/kalkulator/#persaraan' | relative_url }}"><img src="{{ '/assets/cal00/retirement.webp' | relative_url }}" width="623" height="623" alt="" loading="lazy"><div><small>Matlamat jangka panjang</small><b>Persaraan</b><span>Anggarkan jumlah yang anda perlukan untuk bersara dengan selesa.</span><em>Kira sasaran →</em></div></a>
+      <a class="gw-calc rv" href="{{ '/kalkulator/#kwsp' | relative_url }}"><img src="{{ '/assets/cal00/epf.webp' | relative_url }}" width="623" height="623" alt="" loading="lazy"><div><small>Hak anda dalam KWSP</small><b>Kelayakan Pelaburan KWSP</b><span>Ketahui anggaran jumlah simpanan KWSP yang boleh dilabur mengikut umur dan baki anda.</span><em>Kira kelayakan →</em></div></a>
+      <a class="gw-calc rv" href="{{ '/kalkulator/#pelaburan' | relative_url }}"><img src="{{ '/assets/cal00/growth.webp' | relative_url }}" width="623" height="623" alt="" loading="lazy"><div><small>Kuasa masa</small><b>Pertumbuhan Pelaburan</b><span>Lihat anggaran pertumbuhan pelaburan sekali gus, bulanan atau tahunan.</span><em>Kira pertumbuhan →</em></div></a>
+      <a class="gw-calc rv" href="{{ '/kalkulator/#persaraan' | relative_url }}"><img src="{{ '/assets/cal00/retirement.webp' | relative_url }}" width="623" height="623" alt="" loading="lazy"><div><small>Matlamat jangka panjang</small><b>Persaraan</b><span>Anggarkan jumlah yang anda perlukan untuk bersara dengan selesa.</span><em>Kira sasaran →</em></div></a>
     </div>
   </div>
 </section>
 
-<section class="sec" id="harga">
+<section class="sec gw-harga" id="harga">
   <div class="wrap">
     <div class="head"><h2>Harga sejarah dana Astute</h2></div>
-    <div class="gw-chart" id="gw-chart" data-src="{{ '/assets/data/harga-sejarah-astute.json' | relative_url }}" data-mula="AMGT">
+    <div class="gw-chart rv" id="gw-chart" data-src="{{ '/assets/data/harga-sejarah-astute.json' | relative_url }}" data-mula="AMGT">
       <div class="gw-funds" aria-label="Pilih dana"></div>
       <div class="gw-ch-top">
         <div><h3 data-nama>Memuatkan…</h3><p data-jenis></p></div>
