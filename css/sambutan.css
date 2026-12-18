@@ -1,0 +1,38 @@
+/* Pop-up Selamat Datang (laman utama) */
+.sb-lapis{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:16px;background:rgba(6,14,34,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;transition:opacity .25s ease}
+.sb-lapis[hidden]{display:none}
+.sb-lapis.buka{opacity:1}
+.sb-kotak{position:relative;display:grid;grid-template-columns:200px 1fr;width:min(580px,100%);border-radius:20px;overflow:hidden;background:var(--card);color:var(--ink);box-shadow:0 30px 70px rgba(0,0,0,.4);border-top:4px solid var(--gold);transform:translateY(14px) scale(.97);transition:transform .3s cubic-bezier(.2,.8,.3,1)}
+.sb-lapis.buka .sb-kotak{transform:none}
+.sb-kotak:focus{outline:none}
+.sb-foto{position:relative;overflow:hidden;background:radial-gradient(120% 70% at 50% 30%,#1c3a80 0,var(--navy) 60%,#071436 100%);min-height:330px}
+.sb-foto::before{content:"";position:absolute;inset:auto -40% 0 -40%;height:55%;background:radial-gradient(closest-side,rgba(212,166,58,.28),transparent);pointer-events:none}
+.sb-foto::after{content:"";position:absolute;inset:auto 0 0 0;height:46%;background:linear-gradient(180deg,transparent,rgba(5,12,32,.92));pointer-events:none}
+.sb-muiz{position:absolute;left:50%;bottom:0;width:112%;max-width:none;transform:translateX(-50%);height:auto}
+.sb-sign{position:absolute;z-index:1;left:4%;right:4%;bottom:-2%;width:92%;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+.sb-isi{padding:26px 26px 20px 24px}
+.sb-salam{margin:0;font:600 14px Inter,sans-serif;color:var(--soft)}
+.sb-isi h2{margin:2px 0 10px;font:800 26px/1.15 Montserrat,sans-serif;color:var(--ink)}
+.sb-isi h2::after{content:"";display:block;width:46px;height:3px;margin-top:10px;border-radius:2px;background:linear-gradient(90deg,var(--gold),var(--gold-hi))}
+.sb-isi>p{margin:0 0 14px;font-size:14.5px;line-height:1.55;color:var(--soft)}
+.sb-pautan{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.sb-pautan a{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;text-decoration:none;font:600 14.5px Inter,sans-serif;color:var(--ink);background:var(--tint);transition:border-color .15s,transform .15s}
+.sb-pautan a:hover{border-color:var(--gold);transform:translateX(2px)}
+.sb-pautan span{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--navy);color:var(--gold-hi);font-size:15px}
+.sb-pautan b{margin-left:auto;color:var(--gold);font-size:20px;line-height:1}
+.sb-akhir{margin:0!important;font-size:13.5px!important;font-style:italic}
+.sb-tutup{position:absolute;z-index:2;top:10px;right:10px;width:34px;height:34px;border:0;border-radius:50%;background:var(--tint);color:var(--ink);font:400 24px/1 Inter,sans-serif;cursor:pointer}
+.sb-tutup:hover{background:var(--line)}
+@media (max-width:560px){
+  .sb-lapis{place-items:end center;padding:0}
+  .sb-kotak{grid-template-columns:118px 1fr;border-radius:20px 20px 0 0}
+  .sb-foto{min-height:0}
+  .sb-muiz{width:205%;left:64%}
+  .sb-isi{padding:20px 16px 18px 16px}
+  .sb-isi h2{font-size:21px;padding-right:28px}
+  .sb-isi>p{font-size:13.5px;margin-bottom:12px}
+  .sb-pautan a{font-size:13px;padding:8px 9px;gap:8px}
+  .sb-pautan b{font-size:17px}
+  .sb-pautan span{width:24px;height:24px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){.sb-lapis,.sb-kotak{transition:none}}
