@@ -1,0 +1,78 @@
+{%- comment -%}
+  Pop-up "Selamat Datang" (laman utama sahaja).
+  Muncul 6 saat selepas pelawat tiba, sekali sahaja setiap 3 jam (disimpan dalam pelayar).
+  Gambar, nama, jawatan, tagline dan 3 kotak dipotong terus dari poster pemilik.
+  Tutup: butang ×, klik di luar kotak, atau kekunci Esc.
+  Untuk uji: tambah ?sambutan=1 pada alamat laman utama.
+{%- endcomment -%}
+<link rel="stylesheet" href="{{ '/css/sambutan.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<div class="sb-lapis" id="sambutan" hidden>
+  <div class="sb-kotak" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="sb-tajuk">
+    <button type="button" class="sb-tutup" aria-label="Tutup pop-up">×</button>
+    <div class="sb-foto"><img src="{{ '/assets/sambutan/muiz-kad.webp' | relative_url }}" alt="Abdul Mu'iz Bin Abu Bakar: Marketing Representative Astute Fund Management, Affiliate Partner KWSP i-Lindung, Life Planner AIA Public Takaful" width="456" height="911" loading="lazy"></div>
+    <div class="sb-kepala">
+      <h2 class="sb-reben" id="sb-tajuk">Selamat Datang!</h2>
+      <img class="sb-tagline" src="{{ '/assets/sambutan/tagline.webp' | relative_url }}" alt="Grow &amp; Protect Your Future With Me" width="850" height="245" loading="lazy">
+    </div>
+    <div class="sb-isi">
+      <p class="sb-salam">Assalamualaikum &amp; hai,</p>
+      <p>Terima kasih kerana singgah. Saya amat berbesar hati atas kunjungan anda ke laman web saya.</p>
+    </div>
+    <ul class="sb-pautan">
+      <li><a href="/kalkulator/" data-sb="kalkulator"><span aria-hidden="true">▥</span>Kalkulator kewangan<b>›</b></a></li>
+      <li><a href="{% include wa.html tag="Hubungi · Pop-up Sambutan" msg="saya ingin bertanya tentang perancangan kewangan." %}" target="_blank" rel="noopener"><span aria-hidden="true">✆</span>Hubungi saya<b>›</b></a></li>
+      <li><a href="{% include wa.html tag="Temu Janji · Pop-up Sambutan" msg="saya ingin set temu janji sesi perbincangan kewangan 45 minit dengan anda." %}" target="_blank" rel="noopener"><span aria-hidden="true">◷</span>Tempah temu janji<b>›</b></a></li>
+    </ul>
+    <nav class="sb-tiga" aria-label="Perkhidmatan">
+      <a href="/perkhidmatan/grow/" data-sb="grow"><img src="{{ '/assets/sambutan/kotak-grow.webp' | relative_url }}" alt="Grow Your Wealth: Astute Fund Management" width="372" height="310" loading="lazy"></a>
+      <a href="/perkhidmatan/secure/" data-sb="secure"><img src="{{ '/assets/sambutan/kotak-secure.webp' | relative_url }}" alt="Secure Your Future: i-Lindung KWSP" width="370" height="310" loading="lazy"></a>
+      <a href="/perkhidmatan/protect/" data-sb="protect" class="sb-protect"><img src="{{ '/assets/sambutan/kotak-protect.webp' | relative_url }}" alt="" width="400" height="306" loading="lazy"><strong>AIA Public Takaful</strong><small>Perlindungan lengkap takaful bagi diri dan keluarga</small><span class="sb-sr">Protect Your Family: AIA Public Takaful</span></a>
+    </nav>
+    <div class="sb-kaki">
+      <img class="sb-total" src="{{ '/assets/sambutan/reben-total.webp' | relative_url }}" alt="Total Wealth Solutions for You" width="960" height="100" loading="lazy">
+      <p class="sb-semoga">Semoga laman web ini memberi manfaat kepada anda dan keluarga.</p>
+      <p class="sb-nafi">Laman web peribadi untuk tujuan maklumat dan pendidikan kewangan. <a href="/penafian/">Penafian</a></p>
+    </div>
+    <svg class="sb-gelombang" viewBox="0 0 760 70" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="sbHijau" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fae55"/><stop offset=".45" stop-color="#0f7a37"/><stop offset="1" stop-color="#064d22"/></linearGradient>
+        <linearGradient id="sbEmas" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b9861b"/><stop offset=".3" stop-color="#fff1b8"/><stop offset=".55" stop-color="#f2cf6b"/><stop offset=".8" stop-color="#fff6d1"/><stop offset="1" stop-color="#b9861b"/></linearGradient>
+        <linearGradient id="sbKilau" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      </defs>
+      <path d="M0 34 C190 6 380 52 560 30 C650 19 710 14 760 18 L760 70 L0 70Z" fill="url(#sbEmas)"/>
+      <path d="M0 42 C190 14 380 60 560 38 C650 27 710 22 760 26 L760 70 L0 70Z" fill="url(#sbHijau)"/>
+      <path d="M40 52 C220 30 380 66 560 46 C640 37 700 33 740 34" fill="none" stroke="url(#sbKilau)" stroke-width="3"/>
+    </svg>
+  </div>
+</div>
+<script>
+(function () {
+  var el = document.getElementById('sambutan'); if (!el) return;
+  var KEY = 'am-sambutan', JAM = 3, SAAT = 6;
+  var paksa = /[?&]sambutan=1/.test(location.search);
+  try { var t = +localStorage.getItem(KEY); if (!paksa && t && Date.now() - t < JAM * 36e5) return; } catch (e) {}
+  var lepas = null;
+  function tutup() {
+    el.classList.remove('buka');
+    setTimeout(function () { el.hidden = true; }, 250);
+    document.removeEventListener('keydown', kunci);
+    if (lepas && lepas.focus) lepas.focus();
+  }
+  function kunci(e) { if (e.key === 'Escape') tutup(); }
+  function buka() {
+    if (document.querySelector('dialog[open], .modal.open')) return;
+    lepas = document.activeElement;
+    el.hidden = false; requestAnimationFrame(function () { el.classList.add('buka'); });
+    try { localStorage.setItem(KEY, Date.now()); } catch (e) {}
+    el.querySelector('.sb-kotak').focus({ preventScroll: true });
+    document.addEventListener('keydown', kunci);
+    if (window.gtag) gtag('event', 'popup_sambutan', { tindakan: 'papar' });
+  }
+  el.addEventListener('click', function (e) {
+    if (e.target === el || e.target.closest('.sb-tutup')) return tutup();
+    var a = e.target.closest('a');
+    if (a) { if (window.gtag) gtag('event', 'popup_sambutan', { tindakan: a.dataset.sb || 'whatsapp' }); setTimeout(tutup, 50); }
+  });
+  setTimeout(buka, paksa ? 800 : SAAT * 1000);
+})();
+</script>
