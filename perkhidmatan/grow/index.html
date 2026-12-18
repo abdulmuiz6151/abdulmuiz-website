@@ -271,22 +271,23 @@ css: grow
 <section class="sec gw-harga" id="harga">
   <div class="wrap">
     <div class="head"><h2>Harga sejarah dana Astute</h2></div>
-    <div class="gw-chart rv" id="gw-chart" data-src="{{ '/assets/data/harga-sejarah-astute.json' | relative_url }}" data-mula="AMGT">
-      <div class="gw-funds" aria-label="Pilih dana"></div>
+    <div class="gw-chart rv" id="gw-chart" data-src="{{ '/assets/data/harga-sejarah-astute.json' | relative_url }}" data-klci="{{ '/assets/data/klci.json' | relative_url }}" data-mula="AMGT">
+      <p class="gw-pick">Tandakan satu atau lebih dana. Tandakan <b>KLCI</b> untuk lihat pergerakan pasaran saham Malaysia bersama.</p>
+      <div class="gw-funds" aria-label="Pilih dana dan indeks"></div>
       <div class="gw-ch-top">
         <div><h3 data-nama>Memuatkan…</h3><p data-jenis></p></div>
         <div class="gw-per" aria-label="Tempoh">
           <button type="button" data-p="1B">1B</button><button type="button" data-p="6B">6B</button><button type="button" data-p="1T" aria-pressed="true">1T</button><button type="button" data-p="3T">3T</button><button type="button" data-p="5T">5T</button><button type="button" data-p="Semua">10T</button>
         </div>
       </div>
-      <div class="gw-plot"><svg viewBox="0 0 760 300" role="img" aria-label="Carta harga NAB seunit dana yang dipilih"></svg><div class="tip"></div></div>
+      <div class="gw-plot"><svg viewBox="0 0 760 300" role="img" aria-label="Carta harga NAB seunit dana yang dipilih dan indeks KLCI"></svg><div class="tip"></div></div>
       <ul class="gw-kpi">
         <li><span>Harga terkini</span><b>-</b><small></small></li>
         <li><span>Awal tempoh</span><b>-</b><small></small></li>
         <li><span>Tertinggi</span><b>-</b><small></small></li>
         <li><span>Terendah</span><b>-</b><small></small></li>
       </ul>
-      <p class="gw-ch-note">Sumber: <a href="https://www.astutefm.com.my/resources/fundinfo/historical_fund_prices" target="_blank" rel="noopener">Daily &amp; Historical Fund Prices, laman rasmi Astute</a>, dikemas kini automatik setiap hari bekerja (terakhir: <b data-kemaskini>-</b>). Harga mingguan bagi tempoh lebih setahun. Carta menunjukkan harga NAB seunit sahaja dan <b>tidak termasuk agihan pendapatan atau pecahan unit</b>, jadi ia bukan ukuran pulangan sebenar. Prestasi lalu tidak menjamin prestasi masa hadapan.</p>
+      <p class="gw-ch-note">Sumber: <a href="https://www.astutefm.com.my/resources/fundinfo/historical_fund_prices" target="_blank" rel="noopener">Daily &amp; Historical Fund Prices, laman rasmi Astute</a>, dikemas kini automatik setiap hari bekerja (terakhir: <b data-kemaskini>-</b>). Indeks FBM KLCI daripada Yahoo Finance (^KLSE). Harga mingguan bagi tempoh lebih setahun. Apabila lebih daripada satu garis dipaparkan, setiap garis ditunjukkan sebagai peratus perubahan harga sejak awal tempoh supaya boleh dibandingkan. KLCI ialah indeks 30 saham terbesar Bursa Malaysia, jadi ia lebih sesuai dibandingkan dengan dana ekuiti Malaysia berbanding dana pasaran wang, dana bon atau dana serantau. Carta menunjukkan harga NAB seunit sahaja dan <b>tidak termasuk agihan pendapatan atau pecahan unit</b>, jadi ia bukan ukuran pulangan sebenar. Prestasi lalu tidak menjamin prestasi masa hadapan.</p>
     </div>
 
     <h3 class="fund-h" style="margin-top:34px">Harga NAB terkini</h3>
