@@ -1,0 +1,145 @@
+{%- comment -%}
+  Pop-up "Ikuti saya di media sosial" (semua halaman).
+  Muncul sekali setiap lawatan, selepas pelawat berada 45 saat di laman (masa dikira
+  merentas halaman). Lawatan baru = pelawat buka laman semula dalam tab/sesi pelayar baru.
+  Tidak muncul serentak dengan pop-up lain (sambutan, penafian PDF, borang) dan tidak
+  mengganggu ketika pelawat sedang menaip. Tutup: ×, butang Tutup, klik di luar kotak, Esc.
+  Untuk uji: tambah ?sosial=1 pada mana-mana alamat.
+{%- endcomment -%}
+{%- assign s = site.social_links -%}
+<div class="is-lapis" id="ikuti-sosial" hidden>
+  <div class="is-kotak" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="is-tajuk">
+    <button type="button" class="is-x" aria-label="Tutup pop-up">×</button>
+    <div class="is-foto">
+      <img src="{{ '/assets/sosial/muiz-sisi.webp' | relative_url }}" alt="Abdul Mu'iz Abu Bakar" width="440" height="569" loading="lazy">
+      <p class="is-jenama"><strong>abdulmuiz.my</strong><span>Grow <i>◆</i> Secure <i>◆</i> Protect</span></p>
+    </div>
+    <div class="is-kanan">
+    <p class="is-kecil">Jom terus berhubung</p>
+    <h2 id="is-tajuk">Ikuti saya di media sosial</h2>
+    <p class="is-ayat">Tip kewangan ringkas, ilmu pelaburan, KWSP dan takaful, serta perkongsian terkini saya.</p>
+    <ul class="is-senarai">
+      {%- if s.facebook != "" %}
+      <li><a href="{{ s.facebook }}" target="_blank" rel="noopener me" data-is="facebook" class="is-fb">
+        <svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#1877f2"/><path fill="#fff" d="M16.6 24v-7.3h2.4l.4-2.9h-2.8V12c0-.8.3-1.4 1.4-1.4h1.5V8.1c-.3 0-1.2-.1-2.2-.1-2.2 0-3.6 1.3-3.6 3.7v2.1h-2.4v2.9h2.4V24z"/></svg>
+        <span><strong>Facebook</strong><small>MuizAstute</small></span><b>Ikuti</b></a></li>
+      {%- endif %}
+      {%- if s.instagram != "" %}
+      <li><a href="{{ s.instagram }}" target="_blank" rel="noopener me" data-is="instagram" class="is-ig">
+        <svg viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="isIg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".5" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect width="30" height="30" rx="8" fill="url(#isIg)"/><rect x="8" y="8" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="15" cy="15" r="3.3" fill="none" stroke="#fff" stroke-width="2"/><circle cx="19.2" cy="10.8" r="1" fill="#fff"/></svg>
+        <span><strong>Instagram</strong><small>@muiz.astutemr</small></span><b>Ikuti</b></a></li>
+      {%- endif %}
+      {%- if s.tiktok != "" %}
+      <li><a href="{{ s.tiktok }}" target="_blank" rel="noopener me" data-is="tiktok" class="is-tt">
+        <svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#111"/><path fill="#25f4ee" d="M16 7h3c0 2 2 4 4 4v3c-1.5 0-3-.5-4-1.3V19a5 5 0 1 1-5-5v3a2 2 0 1 0 2 2z" transform="translate(-.8 -.6)"/><path fill="#fe2c55" d="M16 7h3c0 2 2 4 4 4v3c-1.5 0-3-.5-4-1.3V19a5 5 0 1 1-5-5v3a2 2 0 1 0 2 2z" transform="translate(.8 .6)"/><path fill="#fff" d="M16 7h3c0 2 2 4 4 4v3c-1.5 0-3-.5-4-1.3V19a5 5 0 1 1-5-5v3a2 2 0 1 0 2 2z"/></svg>
+        <span><strong>TikTok</strong><small>@muiz.astute_marketingrep</small></span><b>Ikuti</b></a></li>
+      {%- endif %}
+      {%- if s.youtube != "" %}
+      <li><a href="{{ s.youtube }}" target="_blank" rel="noopener me" data-is="youtube" class="is-yt">
+        <svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#ff0000"/><path fill="#fff" d="M12 10l8 5-8 5z"/></svg>
+        <span><strong>YouTube</strong><small>Langgan saluran</small></span><b>Langgan</b></a></li>
+      {%- endif %}
+    </ul>
+    <button type="button" class="is-nanti">Tutup</button>
+    </div>
+  </div>
+</div>
+<style>
+.is-lapis{position:fixed;inset:0;z-index:9990;display:grid;place-items:center;padding:16px;background:rgba(6,18,40,.6);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;transition:opacity .25s ease}
+.is-lapis[hidden]{display:none}
+.is-lapis.buka{opacity:1}
+.is-kotak{position:relative;display:grid;grid-template-columns:200px 1fr;width:min(600px,100%);max-height:calc(100vh - 32px);overflow:hidden;background:#fff;color:#0b1f4b;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.4);font:15px/1.45 Inter,system-ui,sans-serif;transform:translateY(18px) scale(.97);transition:transform .3s ease;outline:none}
+.is-lapis.buka .is-kotak{transform:none}
+.is-x{position:absolute;top:10px;right:10px;z-index:2;width:32px;height:32px;border:0;border-radius:50%;background:#eef1f7;color:#0b1f4b;font-size:22px;line-height:1;cursor:pointer}
+.is-x:hover{background:#dfe4ee}
+.is-foto{position:relative;background:linear-gradient(#f4f6fa,#e6eaf2)}
+.is-foto img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.is-jenama{position:absolute;left:0;right:0;bottom:0;margin:0;padding:48px 14px 14px;background:linear-gradient(rgba(11,31,75,0),#0b1f4b 62%);color:#fff}
+.is-jenama strong{display:block;font:800 17px Montserrat,sans-serif}
+.is-jenama span{display:block;margin-top:2px;font:800 9.5px Montserrat,sans-serif;letter-spacing:.06em;white-space:nowrap;text-transform:uppercase;color:#f2cf6b}
+.is-jenama i{font-style:normal;color:#fff;margin:0 2px}
+.is-kanan{padding:22px 20px 14px;overflow:auto;min-width:0}
+.is-kecil{margin:0;padding-right:30px;font:800 11px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#a77a12}
+.is-kanan h2{margin:4px 0 6px;font:800 21px/1.2 Montserrat,sans-serif;color:#0b1f4b}
+.is-ayat{margin:0;font-size:13.5px;color:#5a6680}
+.is-senarai{list-style:none;margin:0;padding:14px 0 4px;display:grid;gap:8px}
+.is-senarai a{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1.5px solid #e3e8f2;border-radius:12px;color:#0b1f4b;text-decoration:none;transition:border-color .2s,box-shadow .2s,transform .2s}
+.is-senarai a:hover,.is-senarai a:focus-visible{border-color:#d4a63a;box-shadow:0 6px 18px rgba(11,31,75,.12);transform:translateY(-1px)}
+.is-senarai svg{flex:none;width:34px;height:34px}
+.is-senarai span{flex:1;min-width:0;display:flex;flex-direction:column}
+.is-senarai strong{font:700 14px Montserrat,sans-serif}
+.is-senarai small{font-size:12px;color:#5a6680;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.is-senarai b{flex:none;padding:6px 12px;border-radius:999px;background:linear-gradient(#f2cf6b,#d4a63a);color:#0b1f4b;font:800 12px Montserrat,sans-serif}
+.is-nanti{display:block;width:100%;margin:12px 0 0;padding:10px;border:1.5px solid #0b1f4b;border-radius:999px;background:#fff;color:#0b1f4b;font:700 13.5px Montserrat,sans-serif;cursor:pointer}
+.is-nanti:hover{background:#0b1f4b;color:#fff}
+@media (max-width:560px){
+  .is-kotak{grid-template-columns:118px 1fr;width:min(400px,100%)}
+  .is-kanan{padding:16px 12px 12px}
+  .is-kanan h2{font-size:17px;padding-right:30px}
+  .is-x{top:8px;right:8px;width:30px;height:30px}
+  .is-ayat{font-size:12.5px}
+  .is-jenama{padding:40px 8px 10px}
+  .is-jenama strong{font-size:12.5px}
+  .is-jenama span{font-size:6.6px;letter-spacing:0}
+  .is-jenama i{margin:0 1px}
+  .is-senarai a{padding:7px 8px;gap:8px}
+  .is-senarai svg{width:30px;height:30px}
+  .is-senarai b{display:none}
+}
+@media (prefers-reduced-motion:reduce){.is-lapis,.is-kotak{transition:none}}
+</style>
+<script>
+(function () {
+  var el = document.getElementById('ikuti-sosial'); if (!el) return;
+  var KEY = 'am-sosial', SAAT = 45;
+  var paksa = /[?&]sosial=1/.test(location.search);
+  var ss = window.sessionStorage;
+  var dah = false, kira = 0;
+  try { dah = ss.getItem(KEY + '-dah') === '1'; kira = +ss.getItem(KEY + '-masa') || 0; } catch (e) {}
+  if (dah && !paksa) return;
+
+  var lepas = null;
+  function kunci(e) { if (e.key === 'Escape') tutup('esc'); }
+  function tutup(cara) {
+    el.classList.remove('buka');
+    setTimeout(function () { el.hidden = true; }, 250);
+    document.removeEventListener('keydown', kunci);
+    if (window.gtag) gtag('event', 'popup_sosial', { tindakan: cara });
+    if (lepas && lepas.focus) lepas.focus();
+  }
+  function popupLainAktif() {
+    // Pop-up lain sedang dibuka (sambutan, penafian PDF, borang, carian)?
+    var x = document.querySelectorAll('[aria-modal="true"], dialog[open], .amp-pn');
+    for (var i = 0; i < x.length; i++) if (!el.contains(x[i]) && x[i].getClientRects().length) return true;
+    // Pelawat sedang menaip dalam borang/kalkulator: jangan ganggu.
+    var a = document.activeElement;
+    if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return true;
+    return document.hidden;
+  }
+  function buka() {
+    if (popupLainAktif() && !paksa) { setTimeout(buka, 5000); return; }
+    try { ss.setItem(KEY + '-dah', '1'); } catch (e) {}
+    lepas = document.activeElement;
+    el.hidden = false;
+    requestAnimationFrame(function () { el.classList.add('buka'); el.querySelector('.is-kotak').focus(); });
+    document.addEventListener('keydown', kunci);
+    if (window.gtag) gtag('event', 'popup_sosial', { tindakan: 'papar' });
+  }
+  el.querySelector('.is-x').addEventListener('click', function () { tutup('tutup'); });
+  el.querySelector('.is-nanti').addEventListener('click', function () { tutup('butang'); });
+  el.addEventListener('click', function (e) {
+    if (e.target === el) { tutup('luar'); return; }
+    var a = e.target.closest('a[data-is]');
+    if (a) { if (window.gtag) gtag('event', 'popup_sosial', { tindakan: a.dataset.is }); setTimeout(function () { tutup('ikuti'); }, 50); }
+  });
+
+  if (paksa) { setTimeout(buka, 800); return; }
+  // Kira masa sebenar pelawat di laman (merentas halaman, hanya ketika tab dilihat).
+  var detik = setInterval(function () {
+    if (document.hidden) return;
+    kira++;
+    try { ss.setItem(KEY + '-masa', kira); } catch (e) {}
+    if (kira >= SAAT) { clearInterval(detik); buka(); }
+  }, 1000);
+})();
+</script>
