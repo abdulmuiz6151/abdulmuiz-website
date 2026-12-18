@@ -36,6 +36,16 @@
     });
   }
 
+  // ---------- klik di mana-mana pada kad = buka "Maklumat penuh" ----------
+  document.querySelectorAll('.pt-card').forEach(function (c) {
+    var rb = c.querySelector('.pt-ribbon'); if (!rb) return;
+    c.addEventListener('click', function (e) {
+      if (e.target.closest('a')) return;            // pautan sendiri (WhatsApp / reben) jalan seperti biasa
+      if (window.getSelection && String(getSelection()).length) return; // pengguna sedang pilih teks
+      rb.click();
+    });
+  });
+
   // ---------- jejak klik "Maklumat penuh" (GA4) ----------
   document.querySelectorAll('.pt-ribbon').forEach(function (a) {
     a.addEventListener('click', function () { if (window.gtag) gtag('event', 'aia_maklumat_penuh', { pelan: a.dataset.pelan }); });
