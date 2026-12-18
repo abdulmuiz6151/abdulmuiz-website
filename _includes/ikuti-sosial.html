@@ -3,19 +3,21 @@
   Muncul sekali setiap lawatan, selepas pelawat berada 45 saat di laman (masa dikira
   merentas halaman). Lawatan baru = pelawat buka laman semula dalam tab/sesi pelayar baru.
   Tidak muncul serentak dengan pop-up lain (sambutan, penafian PDF, borang) dan tidak
-  mengganggu ketika pelawat sedang menaip. Tutup: ×, "Nanti dulu", klik di luar kotak, Esc.
+  mengganggu ketika pelawat sedang menaip. Tutup: ×, butang Tutup, klik di luar kotak, Esc.
   Untuk uji: tambah ?sosial=1 pada mana-mana alamat.
 {%- endcomment -%}
 {%- assign s = site.social_links -%}
 <div class="is-lapis" id="ikuti-sosial" hidden>
   <div class="is-kotak" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="is-tajuk">
     <button type="button" class="is-x" aria-label="Tutup pop-up">×</button>
-    <div class="is-kepala">
-      <img class="is-foto" src="{{ '/assets/photos/muiz-suit-half-body-sq.jpg' | relative_url }}" alt="Abdul Mu'iz Abu Bakar" width="84" height="84" loading="lazy">
-      <p class="is-kecil">Jom terus berhubung</p>
-      <h2 id="is-tajuk">Ikuti saya di media sosial</h2>
-      <p class="is-ayat">Tip kewangan ringkas, ilmu pelaburan, KWSP dan takaful, serta perkongsian terkini saya, terus di telefon anda.</p>
+    <div class="is-foto">
+      <img src="{{ '/assets/sosial/muiz-sisi.webp' | relative_url }}" alt="Abdul Mu'iz Abu Bakar" width="440" height="569" loading="lazy">
+      <p class="is-jenama"><strong>abdulmuiz.my</strong><span>Grow <i>◆</i> Secure <i>◆</i> Protect</span></p>
     </div>
+    <div class="is-kanan">
+    <p class="is-kecil">Jom terus berhubung</p>
+    <h2 id="is-tajuk">Ikuti saya di media sosial</h2>
+    <p class="is-ayat">Tip kewangan ringkas, ilmu pelaburan, KWSP dan takaful, serta perkongsian terkini saya.</p>
     <ul class="is-senarai">
       {%- if s.facebook != "" %}
       <li><a href="{{ s.facebook }}" target="_blank" rel="noopener me" data-is="facebook" class="is-fb">
@@ -38,31 +40,52 @@
         <span><strong>YouTube</strong><small>Langgan saluran</small></span><b>Langgan</b></a></li>
       {%- endif %}
     </ul>
-    <button type="button" class="is-nanti">Nanti dulu</button>
+    <button type="button" class="is-nanti">Tutup</button>
+    </div>
   </div>
 </div>
 <style>
 .is-lapis{position:fixed;inset:0;z-index:9990;display:grid;place-items:center;padding:16px;background:rgba(6,18,40,.6);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;transition:opacity .25s ease}
 .is-lapis[hidden]{display:none}
 .is-lapis.buka{opacity:1}
-.is-kotak{position:relative;width:min(400px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#fff;color:#0b1f4b;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.4);font:15px/1.45 Inter,system-ui,sans-serif;transform:translateY(18px) scale(.97);transition:transform .3s ease;outline:none}
+.is-kotak{position:relative;display:grid;grid-template-columns:200px 1fr;width:min(600px,100%);max-height:calc(100vh - 32px);overflow:hidden;background:#fff;color:#0b1f4b;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.4);font:15px/1.45 Inter,system-ui,sans-serif;transform:translateY(18px) scale(.97);transition:transform .3s ease;outline:none}
 .is-lapis.buka .is-kotak{transform:none}
-.is-x{position:absolute;top:8px;right:10px;z-index:2;width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:24px;line-height:1;cursor:pointer}
-.is-x:hover{background:rgba(255,255,255,.28)}
-.is-kepala{padding:26px 24px 20px;text-align:center;color:#fff;background:radial-gradient(120% 90% at 50% 0,#173a7a 0,#0b1f4b 60%,#071634 100%);border-bottom:3px solid #d4a63a;border-radius:20px 20px 0 0}
-.is-foto{display:block;width:84px;height:84px;margin:0 auto 10px;border-radius:50%;object-fit:cover;border:3px solid #f2cf6b;box-shadow:0 0 0 5px rgba(242,207,107,.18)}
-.is-kecil{margin:0;font:700 12px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#f2cf6b}
-.is-kepala h2{margin:4px 0 8px;font:800 22px/1.2 Montserrat,sans-serif;color:#fff}
-.is-ayat{margin:0;font-size:14px;color:#dbe2f0}
-.is-senarai{list-style:none;margin:0;padding:18px 18px 6px;display:grid;gap:10px}
-.is-senarai a{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1.5px solid #e3e8f2;border-radius:14px;color:#0b1f4b;text-decoration:none;transition:border-color .2s,box-shadow .2s,transform .2s}
+.is-x{position:absolute;top:10px;right:10px;z-index:2;width:32px;height:32px;border:0;border-radius:50%;background:#eef1f7;color:#0b1f4b;font-size:22px;line-height:1;cursor:pointer}
+.is-x:hover{background:#dfe4ee}
+.is-foto{position:relative;background:linear-gradient(#f4f6fa,#e6eaf2)}
+.is-foto img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.is-jenama{position:absolute;left:0;right:0;bottom:0;margin:0;padding:48px 14px 14px;background:linear-gradient(rgba(11,31,75,0),#0b1f4b 62%);color:#fff}
+.is-jenama strong{display:block;font:800 17px Montserrat,sans-serif}
+.is-jenama span{display:block;margin-top:2px;font:800 9.5px Montserrat,sans-serif;letter-spacing:.06em;white-space:nowrap;text-transform:uppercase;color:#f2cf6b}
+.is-jenama i{font-style:normal;color:#fff;margin:0 2px}
+.is-kanan{padding:22px 20px 14px;overflow:auto;min-width:0}
+.is-kecil{margin:0;padding-right:30px;font:800 11px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#a77a12}
+.is-kanan h2{margin:4px 0 6px;font:800 21px/1.2 Montserrat,sans-serif;color:#0b1f4b}
+.is-ayat{margin:0;font-size:13.5px;color:#5a6680}
+.is-senarai{list-style:none;margin:0;padding:14px 0 4px;display:grid;gap:8px}
+.is-senarai a{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1.5px solid #e3e8f2;border-radius:12px;color:#0b1f4b;text-decoration:none;transition:border-color .2s,box-shadow .2s,transform .2s}
 .is-senarai a:hover,.is-senarai a:focus-visible{border-color:#d4a63a;box-shadow:0 6px 18px rgba(11,31,75,.12);transform:translateY(-1px)}
-.is-senarai svg{flex:none;width:40px;height:40px}
+.is-senarai svg{flex:none;width:34px;height:34px}
 .is-senarai span{flex:1;min-width:0;display:flex;flex-direction:column}
-.is-senarai strong{font:700 15px Montserrat,sans-serif}
-.is-senarai small{font-size:12.5px;color:#5a6680;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.is-senarai b{flex:none;padding:7px 14px;border-radius:999px;background:linear-gradient(#f2cf6b,#d4a63a);color:#0b1f4b;font:800 12.5px Montserrat,sans-serif}
-.is-nanti{display:block;margin:6px auto 16px;padding:6px 12px;border:0;background:none;color:#5a6680;font:600 13px Inter,sans-serif;text-decoration:underline;cursor:pointer}
+.is-senarai strong{font:700 14px Montserrat,sans-serif}
+.is-senarai small{font-size:12px;color:#5a6680;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.is-senarai b{flex:none;padding:6px 12px;border-radius:999px;background:linear-gradient(#f2cf6b,#d4a63a);color:#0b1f4b;font:800 12px Montserrat,sans-serif}
+.is-nanti{display:block;width:100%;margin:12px 0 0;padding:10px;border:1.5px solid #0b1f4b;border-radius:999px;background:#fff;color:#0b1f4b;font:700 13.5px Montserrat,sans-serif;cursor:pointer}
+.is-nanti:hover{background:#0b1f4b;color:#fff}
+@media (max-width:560px){
+  .is-kotak{grid-template-columns:118px 1fr;width:min(400px,100%)}
+  .is-kanan{padding:16px 12px 12px}
+  .is-kanan h2{font-size:17px;padding-right:30px}
+  .is-x{top:8px;right:8px;width:30px;height:30px}
+  .is-ayat{font-size:12.5px}
+  .is-jenama{padding:40px 8px 10px}
+  .is-jenama strong{font-size:12.5px}
+  .is-jenama span{font-size:6.6px;letter-spacing:0}
+  .is-jenama i{margin:0 1px}
+  .is-senarai a{padding:7px 8px;gap:8px}
+  .is-senarai svg{width:30px;height:30px}
+  .is-senarai b{display:none}
+}
 @media (prefers-reduced-motion:reduce){.is-lapis,.is-kotak{transition:none}}
 </style>
 <script>
@@ -103,7 +126,7 @@
     if (window.gtag) gtag('event', 'popup_sosial', { tindakan: 'papar' });
   }
   el.querySelector('.is-x').addEventListener('click', function () { tutup('tutup'); });
-  el.querySelector('.is-nanti').addEventListener('click', function () { tutup('nanti'); });
+  el.querySelector('.is-nanti').addEventListener('click', function () { tutup('butang'); });
   el.addEventListener('click', function (e) {
     if (e.target === el) { tutup('luar'); return; }
     var a = e.target.closest('a[data-is]');
