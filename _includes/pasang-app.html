@@ -1,0 +1,75 @@
+{% comment %}
+  Jalur kecil "Tambah ke telefon" (ikon laman di skrin utama telefon).
+  Android/Chrome: butang Tambah buka tetingkap pasang rasmi.
+  iPhone/iPad: tip ringkas guna butang Kongsi > Add to Home Screen.
+  Muncul selepas 25 saat, telefon sahaja, tidak serentak dengan pop-up sambutan.
+  Ditutup = senyap 14 hari. Untuk uji: ?app=1 (Android) atau ?app=ios.
+{% endcomment %}
+<div class="pa" id="pasang-app" hidden role="dialog" aria-label="Tambah laman ke skrin telefon">
+  <img class="pa-ikon" src="{{ '/assets/app/ikon-192.png' | relative_url }}" alt="" width="44" height="44">
+  <div class="pa-teks">
+    <strong>Simpan abdulmuiz.my di telefon</strong>
+    <span class="pa-and">Jadi ikon di skrin utama. Sekali tekan, terus buka.</span>
+    <span class="pa-ios" hidden>Tekan <svg viewBox="0 0 24 24" width="15" height="15" aria-label="butang Kongsi"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3m0 0L8 7m4-4 4 4M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg> Kongsi di bawah, kemudian pilih <b>Add to Home Screen</b>.</span>
+  </div>
+  <button type="button" class="pa-btn">Tambah</button>
+  <button type="button" class="pa-x" aria-label="Tutup">×</button>
+</div>
+<style>
+.pa{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:900;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;background:#0b1f4b;color:#fff;border:1.5px solid #d4a63a;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35);font:14px/1.35 Inter,sans-serif;transform:translateY(140%);transition:transform .35s ease;max-width:520px;margin:0 auto}
+.pa.buka{transform:none}
+.pa[hidden]{display:none}
+.pa-ikon{width:44px;height:44px;border-radius:10px;flex:none}
+.pa-teks{flex:1;min-width:0}
+.pa-teks strong{display:block;font:700 14px Montserrat,sans-serif;color:#f2cf6b}
+.pa-teks span{display:block;font-size:12.5px;color:#dbe2f0}
+.pa-teks svg{vertical-align:-2px;color:#f2cf6b}
+.pa-btn{flex:none;border:0;border-radius:999px;background:linear-gradient(#f2cf6b,#d4a63a);color:#0b1f4b;font:800 13px Montserrat,sans-serif;padding:9px 14px;cursor:pointer}
+.pa-x{flex:none;align-self:flex-start;background:none;border:0;color:#fff;opacity:.75;font-size:22px;line-height:1;padding:0 2px;cursor:pointer}
+.pa.ios .pa-btn{display:none}
+</style>
+<script>
+(function () {
+  var el = document.getElementById('pasang-app'); if (!el) return;
+  var q = location.search, paksa = /[?&]app=(1|ios)/.test(q), paksaIos = /[?&]app=ios/.test(q);
+  var KEY = 'am-app-tutup', HARI = 14, TUNGGU = paksa ? 800 : 25000;
+  var sedia = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if (sedia && !paksa) return;
+  var telefon = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
+  if (!telefon && !paksa) return;
+  try { var t = +localStorage.getItem(KEY); if (!paksa && t && Date.now() - t < HARI * 864e5) return; } catch (e) {}
+  var ios = paksaIos || (/iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform)));
+  var tawaran = null, mula = Date.now();
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); tawaran = e; });
+
+  function tutup(simpan) {
+    el.classList.remove('buka'); setTimeout(function () { el.hidden = true; }, 350);
+    if (simpan) try { localStorage.setItem(KEY, Date.now()); } catch (e) {}
+  }
+  function sambutanAktif() {
+    var s = document.getElementById('sambutan');
+    if (s && !s.hidden) return true;
+    // Pop-up sambutan baru dibuka pada lawatan ini: tunggu halaman seterusnya.
+    try { var b = +localStorage.getItem('am-sambutan'); if (b && b >= mula - 5000) return true; } catch (e) {}
+    return false;
+  }
+  function tunjuk() {
+    if (sambutanAktif() && !paksa) return;
+    if (ios) { el.classList.add('ios'); el.querySelector('.pa-and').hidden = true; el.querySelector('.pa-ios').hidden = false; }
+    else if (!tawaran && !paksa) return; // pelayar tidak sokong pasang
+    el.hidden = false; requestAnimationFrame(function () { el.classList.add('buka'); });
+    if (window.gtag) gtag('event', 'app_tawar', { jenis: ios ? 'ios' : 'android' });
+  }
+  el.querySelector('.pa-x').addEventListener('click', function () { tutup(true); });
+  el.querySelector('.pa-btn').addEventListener('click', function () {
+    if (!tawaran) { tutup(false); return; }
+    tawaran.prompt();
+    tawaran.userChoice.then(function (r) {
+      if (window.gtag) gtag('event', 'app_pasang', { hasil: r.outcome });
+      tutup(true); tawaran = null;
+    });
+  });
+  window.addEventListener('appinstalled', function () { tutup(true); });
+  setTimeout(tunjuk, TUNGGU);
+})();
+</script>

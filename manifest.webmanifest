@@ -1,0 +1,19 @@
+---
+layout: null
+---
+{
+  "name": "Abdul Mu'iz | Your Financial Knowledge Hub",
+  "short_name": "Abdul Mu'iz",
+  "description": "{{ site.description }}",
+  "lang": "ms",
+  "start_url": "/?utm_source=app_telefon",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b1f4b",
+  "theme_color": "#0b1f4b",
+  "icons": [
+    { "src": "/assets/app/ikon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/app/ikon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/app/ikon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
