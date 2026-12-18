@@ -29,10 +29,15 @@ kategori:
     warna: "#0f9b8e"
     intro: "Simpanan jangka panjang bersama perlindungan. Pulangan pelaburan tidak dijamin."
   - id: lain
-    nama: "Wanita, Kemalangan & HNW"
+    nama: "Wanita & Kemalangan"
     ikon: lain
-    warna: "#c8961f"
-    intro: "Pelan khas: wanita, kemalangan dan individu bernilai tinggi (High Net Worth)."
+    warna: "#d6457f"
+    intro: "Pelan khas untuk wanita, dan perlindungan apabila berlaku kemalangan."
+  - id: hnw
+    nama: "High Net Worth"
+    ikon: hnw
+    warna: "#b8860b"
+    intro: "Siri istimewa untuk individu bernilai tinggi: perlindungan besar dan perancangan legasi merentas generasi."
 
 produk:
   # ---------- HAYAT & HIBAH ----------
@@ -160,7 +165,7 @@ produk:
     laman: "https://www.aia.com.my/en/our-products/wealth-protection/investment-savings/a-enrich-impian.html"
     nota: "Pulangan pelaburan tidak dijamin."
 
-  # ---------- WANITA, KEMALANGAN & HNW ----------
+  # ---------- WANITA & KEMALANGAN / HIGH NET WORTH ----------
   - nama: "A-Life Lady-i"
     kat: lain
     desc: "Pelan komprehensif khas untuk wanita, disesuaikan dengan keperluan anda."
@@ -181,11 +186,11 @@ produk:
     brosur_label: "Risalah"
     laman: "https://www.aia.com.my/en/our-products/accident-protection/a-life-pelindung.html"
   - nama: "AIA Infinite Khazanah"
-    kat: lain
+    kat: hnw
     latihan: true
     desc: "Pelan takaful berkaitan pelaburan untuk individu bernilai tinggi: perlindungan kematian dan penyakit terminal, dalam Ringgit atau mata wang asing utama."
     poin:
-      - "Untuk perlindungan bernilai tinggi (High Net Worth)"
+      - "Untuk perlindungan bernilai tinggi"
       - "Pilihan mata wang: Ringgit atau mata wang asing utama"
       - "Perancangan legasi merentas generasi"
     brosur: "https://www.aia.com.my/content/dam/my-wise/document/infinite-series/AIA_Infinite_Khazanah_Brochure_BM.pdf"
