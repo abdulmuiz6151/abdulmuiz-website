@@ -18,16 +18,16 @@
 .sb-pautan a:hover{transform:translateY(-1px);box-shadow:0 8px 16px rgba(11,31,75,.3)}
 .sb-pautan span{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:linear-gradient(180deg,#f2cf6b,#b9861b);color:#0b1f4b;font-size:13px}
 .sb-pautan b{margin-left:auto;color:#f2cf6b;font-size:20px;line-height:1}
-.sb-tiga{grid-area:tiga;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:start}
+.sb-tiga{grid-area:tiga;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:stretch}
 .sb-tiga a{display:block;border-radius:16px;transition:transform .15s,filter .15s}
 .sb-tiga a:hover{transform:translateY(-2px);filter:brightness(1.06)}
-.sb-tiga img{width:100%;height:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.22))}
+.sb-tiga img{width:100%;height:100%;object-fit:fill;filter:drop-shadow(0 6px 10px rgba(0,0,0,.22))}
 .sb-tutup{position:absolute;z-index:3;top:10px;right:10px;width:36px;height:36px;border:2px solid #d4a63a;border-radius:50%;background:#0b1f4b;color:#fff;font:400 24px/1 Inter,sans-serif;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.25)}
 .sb-tutup:hover{background:#1c3a80}
 .sb-tiga a{position:relative;container-type:inline-size}
 .sb-protect strong,.sb-protect small{position:absolute;left:6%;right:6%;text-align:center;color:#fff;text-shadow:0 2px 3px rgba(0,0,0,.35);font-family:Inter,Arial,sans-serif}
-.sb-protect strong{top:43%;font-size:9cqw;font-weight:800;line-height:1;letter-spacing:-.01em}
-.sb-protect small{top:67%;font-size:5.9cqw;font-weight:600;line-height:1.25}
+.sb-protect strong{top:53.6%;transform:translateY(-50%);font-size:9cqw;font-weight:800;line-height:1;letter-spacing:-.01em}
+.sb-protect small{top:80.5%;transform:translateY(-50%);font-size:5.9cqw;font-weight:600;line-height:1.25}
 .sb-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .sb-kaki{grid-area:kaki;position:relative;z-index:1;padding:8px 0 0;text-align:center}
 .sb-total{display:block;width:min(560px,100%);margin:0 auto 6px;filter:drop-shadow(0 6px 8px rgba(120,80,0,.3))}
