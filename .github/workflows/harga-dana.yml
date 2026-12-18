@@ -16,10 +16,15 @@ jobs:
       - run: python tools/kemas_kini_nav.py
         env:
           TZ: Asia/Kuala_Lumpur
+      - name: Harga sejarah untuk carta halaman Grow
+        run: python tools/harga_sejarah.py
+        env:
+          TZ: Asia/Kuala_Lumpur
       - name: Simpan jika ada perubahan harga
         run: |
-          if git diff --quiet -- _data/astute_dana.yml; then echo "Tiada perubahan"; exit 0; fi
+          git add _data/astute_dana.yml assets/data/harga-sejarah-astute.json 2>/dev/null || git add _data/astute_dana.yml
+          if git diff --cached --quiet; then echo "Tiada perubahan"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "Kemas kini harga dana Astute"
+          git commit -m "Kemas kini harga dana Astute"
           git push

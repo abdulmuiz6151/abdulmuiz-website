@@ -1,82 +1,274 @@
 ---
 layout: default
-title: "GROW: Unit Amanah & Private Mandate bersama Astute Fund Management"
-description: "Kenali perkhidmatan unit amanah dan private mandate Astute Fund Management melalui wakil pemasaran Abdul Mu'iz Abu Bakar: senarai dana, harga NAB terkini, cara bermula dan perkara yang perlu difahami."
+title: "GROW: Private Mandate & Unit Amanah bersama Astute Fund Management"
+description: "Kenali private mandate dan unit amanah Astute Fund Management melalui wakil pemasaran Abdul Mu'iz Abu Bakar: perbandingan, cara melabur (tunai, KWSP, berkala), carta harga sejarah dana dan harga NAB terkini."
+css: grow
 ---
 {% assign d = site.data.astute_dana %}
 {% capture wa %}{% include wa.html tag="Astute · Grow" msg="saya ingin tahu tentang unit amanah / private mandate Astute." %}{% endcapture %}
-<section class="svc-hero grow">
+{% capture wa_pm %}{% include wa.html tag="Astute · Grow PM" msg="saya ingin tahu tentang private mandate Astute." %}{% endcapture %}
+{% capture wa_ut %}{% include wa.html tag="Astute · Grow UT" msg="saya ingin tahu tentang unit amanah Astute." %}{% endcapture %}
+{% capture wa_ffs %}{% include wa.html tag="Astute · Grow FFS" msg="boleh kongsi Fund Fact Sheet terkini dana Astute?" %}{% endcapture %}
+
+<section class="gw-hero">
+  <div class="gw-hero-bg" aria-hidden="true">
+    <svg class="gw-hero-line" viewBox="0 0 1200 300" preserveAspectRatio="none"><defs><linearGradient id="gwhl" x1="0" x2="1"><stop offset="0" stop-color="#f2cf6b" stop-opacity="0"/><stop offset=".35" stop-color="#f2cf6b" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a8"/></linearGradient><linearGradient id="gwha" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2cf6b" stop-opacity=".22"/><stop offset="1" stop-color="#f2cf6b" stop-opacity="0"/></linearGradient></defs><path class="area" d="M0 260 L120 240 L220 250 L330 205 L430 215 L540 170 L640 180 L760 120 L860 135 L980 70 L1080 85 L1200 20 L1200 300 L0 300Z" fill="url(#gwha)"/><path class="ln" d="M0 260 L120 240 L220 250 L330 205 L430 215 L540 170 L640 180 L760 120 L860 135 L980 70 L1080 85 L1200 20" fill="none" stroke="url(#gwhl)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <i class="bk b1"></i><i class="bk b2"></i><i class="bk b3"></i><i class="bk b4"></i><i class="bk b5"></i>
+  </div>
   <div class="wrap">
     <nav class="crumbs light" aria-label="Laluan"><a href="{{ '/' | relative_url }}">Utama</a> <span>/</span> <a href="{{ '/perkhidmatan/' | relative_url }}">Perkhidmatan</a> <span>/</span> <span>GROW</span></nav>
-    <div class="svc-hero-in">
-      <div>
-        <p class="svc-kick"><b>GROW</b> Your Wealth</p>
-        <h1>Unit Amanah &amp; Private Mandate</h1>
-        <p class="svc-sub">bersama <b>Astute Fund Management</b></p>
-        <p class="svc-lead">Saya Abdul Mu'iz, wakil pemasaran Astute Fund Management. Saya membantu anda memahami pilihan dana, membuat perbandingan dengan tenang, dan bermula dengan langkah yang sesuai dengan matlamat anda.</p>
-        <div class="svc-btns"><a class="btn-wa" href="{{ wa }}" target="_blank" rel="noopener">Bincang dengan saya di WhatsApp</a><a class="btn-ghost" href="#dana">Lihat senarai dana ↓</a></div>
+    <div class="gw-hero-in">
+      <div class="gw-hero-txt">
+        <p class="gw-kick"><b>GROW</b> Your Wealth</p>
+        <h1>Private Mandate <em>&amp;</em> Unit Amanah</h1>
+        <p class="gw-sub">Pengurusan dana profesional bersama <b>Astute Fund Management</b></p>
+        <p class="gw-lead">Sama ada anda mahu portfolio yang diuruskan khusus atas nama sendiri, atau bermula dengan unit amanah secara berkala, saya bantu anda faham pilihan, bandingkan dengan tenang dan mulakan langkah yang selari dengan matlamat anda.</p>
+        <div class="gw-btns"><a class="btn-wa" href="{{ wa }}" target="_blank" rel="noopener">Bincang dengan saya di WhatsApp</a><a class="btn-ghost" href="#harga">Lihat harga dana ↓</a></div>
       </div>
-      <svg class="svc-art" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 54h8V40H8zM22 54h8V32h-8zM36 54h8V24h-8zM50 54h8V14h-8z" fill="rgba(255,255,255,.9)"/><path d="M10 30 L28 18 L36 24 L54 8" fill="none" stroke="#f2cf6b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 8h10v10" fill="none" stroke="#f2cf6b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="gw-visual">
+        <div class="gw-halo" aria-hidden="true"></div>
+        <img class="gw-me" src="{{ '/assets/photos/muiz-hero-cutout.webp' | relative_url }}" width="719" height="1090" alt="Abdul Mu'iz Abu Bakar" fetchpriority="high">
+        <aside class="gw-rep" aria-label="Status wakil pemasaran">
+          <img src="{{ '/assets/grow/astute-logo-putih.webp' | relative_url }}" width="468" height="145" alt="Logo Astute Fund Management">
+          <p class="who"><b>Abdul Mu'iz Abu Bakar</b> · Wakil Pemasaran (Marketing Representative)</p>
+          <p class="disc"><b>Bukan laman rasmi Astute.</b> Saya berkongsi maklumat atas kapasiti wakil pemasaran sahaja. Maklumat rasmi: <a href="https://www.astutefm.com.my/" target="_blank" rel="noopener">astutefm.com.my</a></p>
+        </aside>
+      </div>
     </div>
+  </div>
+</section>
+
+<div class="gw-stats">
+  <div class="wrap">
+    <ul>
+      <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg></span><b>Sejak <span data-count="1997">1997</span></b><span>Pengurus dana berlesen Suruhanjaya Sekuriti (dahulu Apex Investment Services)</span></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 4"/></svg></span><b><span data-count="10">10</span> dana</b><span>Unit amanah konvensional, patuh Syariah dan pasaran wang Islamik</span></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><b>Ekuiti &amp; pendapatan tetap</b><span>Skop pengurusan portfolio private mandate</span></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><b>Laporan bulanan</b><span>Kemas kini pelaburan setiap bulan untuk pelanggan private mandate</span></li>
+    </ul>
+  </div>
+</div>
+
+<section class="sec gw-help-sec">
+  <div class="wrap">
+    <div class="gw-help">
+      <figure class="gw-help-img rv">
+        <img src="{{ '/assets/cal00/coffee.webp' | relative_url }}" width="960" height="960" alt="Abdul Mu'iz dalam sesi perbincangan santai" loading="lazy">
+        <figcaption><b>Sesi santai, tanpa obligasi</b>Secawan kopi, soalan anda, jawapan yang jelas.</figcaption>
+      </figure>
+      <div>
+        <div class="head"><h2>Apa yang saya bantu</h2></div>
+        <ul class="gw-help-list">
+          <li class="rv"><span class="ic g1"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 4-6"/></svg></span><div><b>Faham pilihan dana</b><p>Terangkan beza dana ekuiti, Islamik, konvensional dan pasaran wang, dengan bahasa yang mudah.</p></div></li>
+          <li class="rv"><span class="ic g2"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span><div><b>Profil risiko</b><p>Bantu anda melalui penilaian kesesuaian supaya pilihan dana selari dengan tahap risiko dan tempoh pelaburan anda.</p></div></li>
+          <li class="rv"><span class="ic g3"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><div><b>Buka akaun &amp; labur</b><p>Bimbing proses permohonan, sama ada pelaburan sekali gus atau berkala.</p></div></li>
+          <li class="rv"><span class="ic g4"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></span><div><b>Semakan berkala</b><p>Kemas kini maklumat dana dan semak semula pelaburan anda dari semasa ke semasa.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec gw-vs-sec">
+  <div class="wrap">
+    <div class="head"><h2>Private Mandate atau Unit Amanah?</h2></div>
+    <p class="gw-intro">Kedua-duanya diuruskan oleh pengurus dana profesional. Bezanya pada cara wang anda dikumpul, siapa yang memiliki aset, dan sejauh mana strategi boleh disesuaikan.</p>
+    <div class="gw-vs">
+      <article class="gw-opt ut rv">
+        <svg class="ill" viewBox="0 0 360 170" role="img" aria-label="Ramai pelabur mengumpul wang ke dalam satu dana">
+          <rect width="360" height="170" rx="14" fill="#e8f5ec"/>
+          <g fill="#138a3d">
+            <circle cx="40" cy="38" r="10"/><path d="M24 70a16 16 0 0 1 32 0z"/>
+            <circle cx="40" cy="104" r="10"/><path d="M24 136a16 16 0 0 1 32 0z"/>
+            <circle cx="90" cy="20" r="9"/><path d="M76 48a14 14 0 0 1 28 0z"/>
+            <circle cx="90" cy="122" r="9"/><path d="M76 150a14 14 0 0 1 28 0z"/>
+          </g>
+          <g stroke="#d4a63a" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="2 7">
+            <path d="M60 58 C110 60 130 80 160 84"/><path d="M60 124 C110 122 130 96 160 92"/><path d="M106 40 C130 50 140 70 160 80"/><path d="M106 140 C130 130 140 106 160 96"/>
+          </g>
+          <circle cx="205" cy="88" r="46" fill="#0b1f4b"/><circle cx="205" cy="88" r="46" fill="none" stroke="#d4a63a" stroke-width="3"/>
+          <text x="205" y="84" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="15" fill="#f2cf6b">DANA</text>
+          <text x="205" y="102" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#fff">harga NAB</text>
+          <g fill="#138a3d"><rect x="282" y="104" width="12" height="30" rx="2"/><rect x="300" y="88" width="12" height="46" rx="2"/><rect x="318" y="70" width="12" height="64" rx="2"/></g>
+          <path d="M254 88h22" stroke="#d4a63a" stroke-width="3" stroke-linecap="round"/><path d="M270 82l7 6-7 6" fill="none" stroke="#d4a63a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="306" y="154" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#4f5b73">ekuiti · sukuk · tunai</text>
+        </svg>
+        <h3>Unit Amanah</h3>
+        <p>Pelaburan kolektif. Wang ramai pelabur dikumpul dalam satu dana dan diuruskan mengikut objektif dalam prospektus.</p>
+        <ul>
+          <li>Pilihan dana konvensional dan patuh Syariah</li>
+          <li>Boleh melabur sekali gus, berkala, atau melalui Skim Pelaburan Ahli KWSP (dana yang layak)</li>
+          <li>Harga seunit (NAB) diumumkan setiap hari urus niaga</li>
+        </ul>
+        <p class="fit"><b>Biasanya sesuai jika anda</b>baru bermula, mahu melabur sedikit demi sedikit setiap bulan, atau mahu kepelbagaian aset dengan cara yang mudah.</p>
+      </article>
+      <div class="gw-vs-mid" aria-hidden="true"><span>VS</span></div>
+      <article class="gw-opt pm rv">
+        <span class="badge">FOKUS GROW</span>
+        <svg class="ill" viewBox="0 0 360 170" role="img" aria-label="Seorang pelabur dengan portfolio khusus atas nama sendiri">
+          <rect width="360" height="170" rx="14" fill="#fbf3df"/>
+          <circle cx="62" cy="62" r="18" fill="#0b1f4b"/><path d="M34 118a28 28 0 0 1 56 0z" fill="#0b1f4b"/>
+          <rect x="40" y="128" width="44" height="16" rx="8" fill="#d4a63a"/><text x="62" y="140" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="10" fill="#0b1f4b">ANDA</text>
+          <rect x="112" y="36" width="94" height="100" rx="10" fill="#fff" stroke="#d4a63a" stroke-width="2.5"/>
+          <text x="159" y="58" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="13" fill="#0b1f4b">IMA</text>
+          <g stroke="#c9cfdb" stroke-width="3" stroke-linecap="round"><path d="M126 72h66M126 84h66M126 96h50"/></g>
+          <path d="M128 116l8 8 16-16" fill="none" stroke="#138a3d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="159" y="154" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#4f5b73">mandat anda</text>
+          <path d="M214 86h20" stroke="#d4a63a" stroke-width="3" stroke-linecap="round"/><path d="M228 80l7 6-7 6" fill="none" stroke="#d4a63a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="292" cy="86" r="44" fill="#f1e4c2"/>
+          <path d="M292 86 L292 42 A44 44 0 0 1 334 98 Z" fill="#0b1f4b"/>
+          <path d="M292 86 L334 98 A44 44 0 0 1 262 118 Z" fill="#138a3d"/>
+          <path d="M292 86 L262 118 A44 44 0 0 1 292 42 Z" fill="#d4a63a"/>
+          <circle cx="292" cy="86" r="18" fill="#fbf3df"/>
+          <text x="292" y="154" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#4f5b73">portfolio anda</text>
+        </svg>
+        <h3>Private Mandate</h3>
+        <p>Pengurusan portfolio secara budi bicara (discretionary) dalam ekuiti dan pendapatan tetap, diuruskan khusus untuk anda berdasarkan Perjanjian Pengurusan Pelaburan (IMA).</p>
+        <ul>
+          <li>Anda tetapkan parameter dan objektif; pengurus portfolio menyusun peruntukan aset dan pemilihan sekuriti</li>
+          <li>Aset dipegang dalam portfolio individu atas nama anda</li>
+          <li>Kemas kini pelaburan dihantar setiap bulan</li>
+        </ul>
+        <p class="fit"><b>Biasanya sesuai jika anda</b>mempunyai modal lebih besar (melebihi jumlah minimum yang ditetapkan Astute) dan mahu strategi yang lebih khusus.</p>
+      </article>
+    </div>
+
+    <div class="gw-tbl tbl-wrap rv">
+      <table>
+        <thead><tr><th scope="col">Aspek</th><th scope="col">Unit Amanah</th><th scope="col">Private Mandate</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Konsep</th><td data-l="Unit Amanah">Pelaburan kolektif bersama pelabur lain</td><td data-l="Private Mandate">Portfolio individu, diurus khusus untuk anda</td></tr>
+          <tr><th scope="row">Pemilikan</th><td data-l="Unit Amanah">Anda memiliki unit dalam dana</td><td data-l="Private Mandate">Anda memiliki aset dalam portfolio sendiri</td></tr>
+          <tr><th scope="row">Strategi</th><td data-l="Unit Amanah">Ikut objektif dana dalam prospektus</td><td data-l="Private Mandate">Ikut mandat dan parameter yang dipersetujui dalam IMA</td></tr>
+          <tr><th scope="row">Nilai pelaburan</th><td data-l="Unit Amanah">Unit dipegang × harga NAB seunit harian</td><td data-l="Private Mandate">Nilai pasaran semua aset dalam portfolio</td></tr>
+          <tr><th scope="row">Modal permulaan</th><td data-l="Unit Amanah">Rendah; pelan berkala dari RM200<sup>*</sup></td><td data-l="Private Mandate">Lebih tinggi; melebihi jumlah minimum yang ditetapkan Astute</td></tr>
+          <tr><th scope="row">Laporan</th><td data-l="Unit Amanah">Penyata akaun dan laporan dana</td><td data-l="Private Mandate">Kemas kini pelaburan bulanan</td></tr>
+          <tr><th scope="row">Dokumen utama</th><td data-l="Unit Amanah">Prospektus dan Lembaran Penerangan Produk (PHS)</td><td data-l="Private Mandate">Perjanjian Pengurusan Pelaburan (IMA)</td></tr>
+          <tr><th scope="row">Yuran</th><td data-l="Unit Amanah">Caj jualan, yuran pengurusan dan pemegang amanah (lihat prospektus)</td><td data-l="Private Mandate">Seperti dinyatakan dalam IMA</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="gw-both"><b>Tiada satu yang mutlak lebih baik.</b> Ada pelabur yang menggunakan kedua-duanya: unit amanah untuk simpanan berkala dan private mandate untuk modal yang lebih besar. Pilihan bergantung kepada matlamat, jumlah, tempoh dan toleransi risiko anda. <a href="{{ '/ilmu-kewangan/unit-amanah-vs-private-mandate/' | relative_url }}">Baca perbandingan penuh →</a></p>
+    <p class="gw-ch-note"><sup>*</sup> Jumlah minimum pelan simpanan berkala seperti dinyatakan di <a href="https://www.astutefm.com.my/Invest.aspx" target="_blank" rel="noopener">halaman To Invest Astute</a>. Jumlah minimum private mandate tidak diterbitkan; tanya saya untuk butiran terkini.</p>
+  </div>
+</section>
+
+<section class="sec gw-dark">
+  <div class="wrap">
+    <div class="head"><h2>Bagaimana private mandate berfungsi</h2></div>
+    <ol class="gw-flow">
+      <li class="rv"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div><b>Kenali anda</b><span>Matlamat, tempoh, toleransi risiko dan penilaian kesesuaian.</span></li>
+      <li class="rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div><b>Tetapkan mandat</b><span>Parameter dan objektif didokumenkan dalam IMA.</span></li>
+      <li class="rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg></div><b>Susun portfolio</b><span>Pengurus portfolio tentukan peruntukan aset dan pemilihan sekuriti.</span></li>
+      <li class="rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div><b>Laporan bulanan</b><span>Kemas kini pelaburan dihantar kepada anda setiap bulan.</span></li>
+      <li class="rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></div><b>Semak bersama</b><span>Kita semak semula apabila matlamat atau keadaan berubah.</span></li>
+    </ol>
+    <p class="gw-ch-note">Ringkasan berdasarkan penerangan private mandate di <a href="https://www.astutefm.com.my/products/privatemandates.aspx" target="_blank" rel="noopener">laman rasmi Astute</a>. Terma sebenar tertakluk kepada IMA anda.</p>
   </div>
 </section>
 
 <section class="sec">
-  <div class="wrap narrow">
-    <div class="head"><h2>Apa yang saya bantu</h2></div>
-    <div class="svc-grid">
-      <div class="svc-card"><h3>Faham pilihan dana</h3><p>Terangkan beza dana ekuiti, Islamik, konvensional dan pasaran wang, dengan bahasa yang mudah.</p></div>
-      <div class="svc-card"><h3>Profil risiko</h3><p>Bantu anda melalui penilaian kesesuaian supaya pilihan dana selari dengan tahap risiko dan tempoh pelaburan anda.</p></div>
-      <div class="svc-card"><h3>Buka akaun &amp; labur</h3><p>Bimbing proses permohonan, sama ada pelaburan sekali gus atau berkala.</p></div>
-      <div class="svc-card"><h3>Semakan berkala</h3><p>Kemas kini maklumat dana dan semak semula pelaburan anda dari semasa ke semasa.</p></div>
+  <div class="wrap">
+    <div class="head"><h2>Cara melabur</h2></div>
+    <div data-gw-tabs>
+      <div class="gw-tabs" role="tablist" aria-label="Kaedah pelaburan">
+        <button type="button" role="tab" id="t-tunai" aria-controls="p-tunai" aria-selected="true">Tunai</button>
+        <button type="button" role="tab" id="t-kwsp" aria-controls="p-kwsp" aria-selected="false">Akaun KWSP</button>
+        <button type="button" role="tab" id="t-berkala" aria-controls="p-berkala" aria-selected="false">Berkala bulanan</button>
+        <button type="button" role="tab" id="t-pm" aria-controls="p-pm" aria-selected="false">Private Mandate</button>
+      </div>
+      <div class="gw-pane" id="p-tunai" role="tabpanel" aria-labelledby="t-tunai">
+        <ol class="steps">
+          <li><b>WhatsApp saya</b><span>Ceritakan matlamat anda. Tiada obligasi.</span></li>
+          <li><b>Penilaian kesesuaian</b><span>Kita lalui profil risiko dan tempoh pelaburan bersama.</span></li>
+          <li><b>Pilih dana &amp; baca dokumen</b><span>Prospektus dan PHS dana yang dipilih.</span></li>
+          <li><b>Hantar borang &amp; bayaran</b><span>Bayaran terus ke akaun Astute (cek, draf bank, pindahan atau deposit).</span></li>
+        </ol>
+        <div class="gw-docs"><h3>Dokumen biasanya diperlukan</h3><ul><li>Borang Akaun Induk (Master Account) &amp; Quickform</li><li>Borang Penilaian Kesesuaian</li><li>Borang Pra-Pelaburan FIMM</li><li>Borang FATCA &amp; CRS</li><li>Salinan kad pengenalan</li><li>Bukti bayaran</li></ul><p class="src">Sumber: <a href="https://www.astutefm.com.my/Invest.aspx" target="_blank" rel="noopener">halaman To Invest Astute</a>. Pelabur mesti berumur 18 tahun ke atas.</p></div>
+      </div>
+      <div class="gw-pane" id="p-kwsp" role="tabpanel" aria-labelledby="t-kwsp" hidden>
+        <ol class="steps">
+          <li><b>Semak kelayakan anda</b><span>Guna <a href="{{ '/kalkulator/#kwsp' | relative_url }}">Kalkulator Kelayakan Pelaburan KWSP</a> untuk anggaran jumlah yang boleh dilabur.</span></li>
+          <li><b>Penilaian kesesuaian</b><span>Pilih dana yang diluluskan di bawah Skim Pelaburan Ahli KWSP.</span></li>
+          <li><b>Lengkapkan borang</b><span>Termasuk Borang KWSP 9N (AHL) yang asal.</span></li>
+          <li><b>Proses oleh KWSP</b><span>Dana dipindahkan terus daripada akaun KWSP anda.</span></li>
+        </ol>
+        <div class="gw-docs"><h3>Dokumen biasanya diperlukan</h3><ul><li>Borang Akaun Induk &amp; Quickform</li><li>Borang Penilaian Kesesuaian &amp; Pra-Pelaburan FIMM</li><li>Borang FATCA &amp; CRS</li><li>Salinan IC (depan &amp; belakang, dipangkah "for EPF Use Only")</li><li>Borang KWSP 9N (AHL) asal</li></ul><p class="src">Sumber: <a href="https://www.astutefm.com.my/Invest.aspx" target="_blank" rel="noopener">halaman To Invest Astute</a>. Kelayakan dan dana yang diluluskan tertakluk kepada peraturan KWSP.</p></div>
+      </div>
+      <div class="gw-pane" id="p-berkala" role="tabpanel" aria-labelledby="t-berkala" hidden>
+        <ol class="steps">
+          <li><b>Tentukan jumlah bulanan</b><span>Cuba <a href="{{ '/kalkulator/#pelaburan' | relative_url }}">Kalkulator Pertumbuhan Pelaburan</a> untuk lihat kesan pengkompaunan.</span></li>
+          <li><b>Penilaian kesesuaian</b><span>Pilih dana yang sesuai dengan tempoh dan risiko anda.</span></li>
+          <li><b>Kebenaran debit terus</b><span>Potongan automatik setiap bulan dari akaun bank anda.</span></li>
+          <li><b>Pantau &amp; semak</b><span>Penyata berkala; kita semak bersama dari semasa ke semasa.</span></li>
+        </ol>
+        <div class="gw-docs"><h3>Dokumen biasanya diperlukan</h3><ul><li>Semua dokumen pelaburan tunai</li><li>Borang Kebenaran Debit Terus (Authorisation to Direct Debit)</li></ul><p class="src">Pelan simpanan berkala bermula dari RM200 seperti dinyatakan di <a href="https://www.astutefm.com.my/Invest.aspx" target="_blank" rel="noopener">halaman To Invest Astute</a>.</p></div>
+      </div>
+      <div class="gw-pane" id="p-pm" role="tabpanel" aria-labelledby="t-pm" hidden>
+        <ol class="steps">
+          <li><b>Sesi perbincangan</b><span>Matlamat, jumlah, tempoh dan profil risiko anda.</span></li>
+          <li><b>Penilaian kesesuaian</b><span>Termasuk pengesahan kategori pelabur jika berkaitan.</span></li>
+          <li><b>Semak &amp; tandatangan IMA</b><span>Parameter, objektif dan yuran dinyatakan dengan jelas.</span></li>
+          <li><b>Portfolio diurus &amp; dilaporkan</b><span>Kemas kini bulanan; semakan bersama apabila perlu.</span></li>
+        </ol>
+        <div class="gw-docs"><h3>Sebelum bermula</h3><ul><li>Jumlah minimum ditetapkan oleh Astute</li><li>Baca dan fahami IMA, termasuk yuran dan risiko</li><li>Private mandate melibatkan risiko pasaran; nilai portfolio boleh naik dan turun</li></ul><p class="src"><a href="{{ wa_pm }}" target="_blank" rel="noopener">Tanya saya tentang private mandate →</a></p></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="sec tint">
-  <div class="wrap narrow">
-    <div class="head"><h2>Dua pilihan pelaburan</h2></div>
-    <div class="svc-two">
-      <div class="svc-prod">
-        <span class="dot grow">Untuk semua</span>
-        <h3>Unit Amanah</h3>
-        <p>Dana yang mengumpul wang daripada ramai pelabur dan diuruskan oleh pengurus dana profesional mengikut objektif dalam prospektus. Sesuai untuk pelabur yang mahu kepelbagaian aset walaupun dengan modal kecil, dan boleh dilabur secara berkala.</p>
-        <ul><li>Pilihan dana konvensional dan patuh Syariah</li><li>Harga seunit (NAB) diumumkan setiap hari urus niaga</li><li>Nilai boleh naik dan turun; modal tidak dijamin</li></ul>
-        <a class="more" href="{{ '/ilmu-kewangan/apa-itu-unit-amanah/' | relative_url }}">Baca: Apa itu unit amanah? →</a>
-      </div>
-      <div class="svc-prod">
-        <span class="dot gold">Pelabur bermodal lebih besar</span>
-        <h3>Private Mandate</h3>
-        <p>Portfolio pelaburan yang diuruskan secara individu untuk anda oleh pengurus dana, berdasarkan mandat yang dipersetujui bersama, seperti objektif, tahap risiko dan jenis aset. Biasanya melibatkan jumlah pelaburan minimum yang lebih tinggi berbanding unit amanah.</p>
-        <ul><li>Portfolio khusus atas nama anda</li><li>Mandat ditetapkan mengikut objektif dan profil risiko</li><li>Syarat, yuran dan jumlah minimum tertakluk kepada Astute</li></ul>
-        <a class="more" href="{{ wa }}" target="_blank" rel="noopener">Tanya tentang private mandate →</a>
-      </div>
+<section class="sec gw-calc-sec">
+  <div class="wrap">
+    <div class="head"><h2>Kira dahulu, sebelum melabur</h2></div>
+    <p class="gw-intro">Tiga kalkulator percuma untuk anda faham kedudukan sendiri. Untuk tujuan pendidikan sahaja.</p>
+    <div class="gw-calcs">
+      <a class="gw-calc rv" href="{{ '/kalkulator/#kwsp' | relative_url }}"><img src="{{ '/assets/cal00/epf.webp' | relative_url }}" width="623" height="623" alt="" loading="lazy"><div><small>Hak anda dalam KWSP</small><b>Kelayakan Pelaburan KWSP</b><span>Ketahui anggaran jumlah simpanan KWSP yang boleh dilabur mengikut umur dan baki anda.</span><em>Kira kelayakan →</em></div></a>
+      <a class="gw-calc rv" href="{{ '/kalkulator/#pelaburan' | relative_url }}"><img src="{{ '/assets/cal00/growth.webp' | relative_url }}" width="623" height="623" alt="" loading="lazy"><div><small>Kuasa masa</small><b>Pertumbuhan Pelaburan</b><span>Lihat anggaran pertumbuhan pelaburan sekali gus, bulanan atau tahunan.</span><em>Kira pertumbuhan →</em></div></a>
+      <a class="gw-calc rv" href="{{ '/kalkulator/#persaraan' | relative_url }}"><img src="{{ '/assets/cal00/retirement.webp' | relative_url }}" width="623" height="623" alt="" loading="lazy"><div><small>Matlamat jangka panjang</small><b>Persaraan</b><span>Anggarkan jumlah yang anda perlukan untuk bersara dengan selesa.</span><em>Kira sasaran →</em></div></a>
     </div>
   </div>
 </section>
 
-<section class="sec" id="dana">
-  <div class="wrap narrow">
-    <div class="head"><h2>Senarai dana &amp; harga terkini</h2></div>
-    <p class="svc-note-top">Harga seunit (NAB) dikemas kini secara automatik setiap hari bekerja daripada <a href="https://www.astutefm.com.my/resources/fundinfo.aspx" target="_blank" rel="noopener">laman rasmi Astute</a>. Semakan terakhir: <b>{{ d.dikemaskini | date: "%-d/%-m/%Y" }}</b>.</p>
+<section class="sec gw-harga" id="harga">
+  <div class="wrap">
+    <div class="head"><h2>Harga sejarah dana Astute</h2></div>
+    <div class="gw-chart rv" id="gw-chart" data-src="{{ '/assets/data/harga-sejarah-astute.json' | relative_url }}" data-mula="AMGT">
+      <div class="gw-funds" aria-label="Pilih dana"></div>
+      <div class="gw-ch-top">
+        <div><h3 data-nama>Memuatkan…</h3><p data-jenis></p></div>
+        <div class="gw-per" aria-label="Tempoh">
+          <button type="button" data-p="1B">1B</button><button type="button" data-p="6B">6B</button><button type="button" data-p="1T" aria-pressed="true">1T</button><button type="button" data-p="3T">3T</button><button type="button" data-p="5T">5T</button><button type="button" data-p="Semua">10T</button>
+        </div>
+      </div>
+      <div class="gw-plot"><svg viewBox="0 0 760 300" role="img" aria-label="Carta harga NAB seunit dana yang dipilih"></svg><div class="tip"></div></div>
+      <ul class="gw-kpi">
+        <li><span>Harga terkini</span><b>-</b><small></small></li>
+        <li><span>Awal tempoh</span><b>-</b><small></small></li>
+        <li><span>Tertinggi</span><b>-</b><small></small></li>
+        <li><span>Terendah</span><b>-</b><small></small></li>
+      </ul>
+      <p class="gw-ch-note">Sumber: <a href="https://www.astutefm.com.my/resources/fundinfo/historical_fund_prices" target="_blank" rel="noopener">Daily &amp; Historical Fund Prices, laman rasmi Astute</a>, dikemas kini automatik setiap hari bekerja (terakhir: <b data-kemaskini>-</b>). Harga mingguan bagi tempoh lebih setahun. Carta menunjukkan harga NAB seunit sahaja dan <b>tidak termasuk agihan pendapatan atau pecahan unit</b>, jadi ia bukan ukuran pulangan sebenar. Prestasi lalu tidak menjamin prestasi masa hadapan.</p>
+    </div>
+
+    <h3 class="fund-h" style="margin-top:34px">Harga NAB terkini</h3>
+    <p class="svc-note-top" style="margin-top:0">Dikemas kini automatik setiap hari bekerja daripada <a href="https://www.astutefm.com.my/resources/fundinfo.aspx" target="_blank" rel="noopener">laman rasmi Astute</a>. Semakan terakhir: <b>{{ d.dikemaskini | date: "%-d/%-m/%Y" }}</b>.</p>
     {% assign grp = "islamik|Patuh Syariah (Islamik)|grow,pasaran_wang_islamik|Pasaran Wang Islamik|grow,konvensional|Konvensional|secure" | split: "," %}
     {% for g in grp %}{% assign gg = g | split: "|" %}{% assign key = gg[0] %}{% assign senarai = d[key] %}
     <h3 class="fund-h"><span class="dot {{ gg[2] }}">{{ gg[1] }}</span></h3>
     <div class="tbl-wrap"><table class="fund-tbl">
-      <thead><tr><th>Dana</th><th>Jenis</th><th class="r">NAB seunit (RM)</th><th class="r">Tarikh</th></tr></thead>
-      <tbody>{% for f in senarai %}<tr><td>{{ f.nama }}{% if f.nota %}<small>{{ f.nota }}</small>{% endif %}</td><td>{{ f.jenis }}</td><td class="r"><b>{{ f.nav }}</b></td><td class="r">{{ f.tarikh }}</td></tr>{% endfor %}</tbody>
+      <thead><tr><th>Dana</th><th class="jn">Jenis</th><th class="r">NAB seunit (RM)</th><th class="r">Tarikh</th></tr></thead>
+      <tbody>{% for f in senarai %}<tr><td>{{ f.nama }}{% if f.nota %}<small>{{ f.nota }}</small>{% endif %}</td><td class="jn">{{ f.jenis }}</td><td class="r"><b>{{ f.nav }}</b></td><td class="r">{{ f.tarikh }}</td></tr>{% endfor %}</tbody>
     </table></div>
     {% endfor %}
     <div class="perf-box">
-      <h3>Prestasi dana (3 bulan, 1, 3, 5 dan 10 tahun)</h3>
-      <p>Prestasi rasmi setiap dana diterbitkan oleh Astute dalam <b>Fund Fact Sheet</b> dan laporan dana. Untuk ketepatan, rujuk dokumen rasmi tersebut, atau WhatsApp saya untuk mendapatkan Fund Fact Sheet terkini bagi dana yang anda minati.</p>
+      <h3>Prestasi dana (1, 3, 5 dan 10 tahun)</h3>
+      <p>Prestasi rasmi setiap dana, yang mengambil kira agihan pendapatan, diterbitkan oleh Astute dalam <b>Fund Fact Sheet</b> dan laporan dana. WhatsApp saya untuk mendapatkan Fund Fact Sheet terkini bagi dana yang anda minati.</p>
       <div class="perf-links">
-        <a href="https://www.astutefm.com.my/resources/fundinfo/historical_fund_prices" target="_blank" rel="noopener">Harga sejarah ↗</a>
         <a href="https://www.astutefm.com.my/resources/fundinfo/distribution" target="_blank" rel="noopener">Agihan pendapatan ↗</a>
         <a href="https://www.astutefm.com.my/resources/downloads/master_prospectus" target="_blank" rel="noopener">Prospektus Induk ↗</a>
-        <a href="{{ wa }}" target="_blank" rel="noopener">Minta Fund Fact Sheet ↗</a>
+        <a href="{{ wa_ffs }}" target="_blank" rel="noopener">Minta Fund Fact Sheet ↗</a>
       </div>
-      <p class="perf-warn">Prestasi lalu tidak menjamin prestasi masa hadapan. Harga unit dan agihan pendapatan, jika ada, boleh naik dan turun.</p>
+      <p class="perf-warn">Harga unit dan agihan pendapatan, jika ada, boleh naik dan turun.</p>
     </div>
   </div>
 </section>
@@ -92,23 +284,12 @@ description: "Kenali perkhidmatan unit amanah dan private mandate Astute Fund Ma
       </ul>
       <p>Maklumat lanjut tentang syarikat boleh dirujuk di <a href="https://www.astutefm.com.my/" target="_blank" rel="noopener">laman web rasmi Astute Fund Management</a>.</p>
     </div>
-  </div>
-</section>
-
-<section class="sec">
-  <div class="wrap narrow">
-    <div class="head"><h2>Cara bermula</h2></div>
-    <ol class="steps">
-      <li><b>Hubungi saya</b><span>Ceritakan matlamat anda melalui WhatsApp. Tiada obligasi.</span></li>
-      <li><b>Penilaian kesesuaian</b><span>Kita lalui profil risiko dan tempoh pelaburan bersama.</span></li>
-      <li><b>Pilih dana &amp; baca dokumen</b><span>Baca prospektus dan Lembaran Penerangan Produk (PHS) dana yang dipilih.</span></li>
-      <li><b>Buka akaun &amp; labur</b><span>Pelaburan sekali gus atau berkala, mengikut kemampuan anda.</span></li>
-    </ol>
     <aside class="post-cta grow">
-      <h2>Ada soalan tentang unit amanah atau private mandate?</h2>
-      <p>WhatsApp saya untuk perbincangan santai tanpa obligasi. Anda juga boleh cuba <a href="{{ '/kalkulator/#pelaburan' | relative_url }}">Kalkulator Pertumbuhan Pelaburan</a> dan <a href="{{ '/kalkulator/#kwsp' | relative_url }}">Kalkulator Kelayakan Pelaburan KWSP</a> dahulu.</p>
+      <h2>Mahu tahu pilihan mana sesuai untuk anda?</h2>
+      <p>WhatsApp saya untuk perbincangan santai tanpa obligasi, sama ada tentang <a href="{{ wa_pm }}" target="_blank" rel="noopener">private mandate</a> atau <a href="{{ wa_ut }}" target="_blank" rel="noopener">unit amanah</a>.</p>
       <a class="btn-wa" href="{{ wa }}" target="_blank" rel="noopener">WhatsApp {{ site.contact.whatsapp_display }}</a>
     </aside>
-    <aside class="post-note"><strong>Penafian:</strong> Halaman ini disediakan oleh Abdul Mu'iz Abu Bakar, wakil pemasaran Astute Fund Management, untuk tujuan maklumat umum. Ia bukan dokumen rasmi Astute Fund Management Berhad dan bukan nasihat pelaburan. Pelaburan dalam unit amanah dan private mandate melibatkan risiko, termasuk kemungkinan kehilangan modal. Sila baca dan fahami prospektus, PHS dan dokumen berkaitan sebelum melabur. Harga NAB dipaparkan semula daripada laman rasmi Astute dan mungkin berbeza daripada harga terkini; rujuk laman rasmi untuk harga sebenar.</aside>
+    <aside class="post-note"><strong>Penafian:</strong> Halaman ini disediakan oleh Abdul Mu'iz Abu Bakar, wakil pemasaran Astute Fund Management, untuk tujuan maklumat umum. Ia bukan laman atau dokumen rasmi Astute Fund Management Berhad, dan bukan nasihat pelaburan. Logo Astute dipaparkan bagi menunjukkan syarikat yang saya wakili. Pelaburan dalam unit amanah dan private mandate melibatkan risiko, termasuk kemungkinan kehilangan modal. Sila baca dan fahami prospektus, PHS, IMA dan dokumen berkaitan sebelum melabur. Harga NAB dipaparkan semula daripada laman rasmi Astute dan mungkin berbeza daripada harga terkini; rujuk laman rasmi untuk harga sebenar.</aside>
   </div>
 </section>
+<script src="{{ '/js/grow.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
