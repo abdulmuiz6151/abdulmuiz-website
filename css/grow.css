@@ -255,3 +255,15 @@ details.gw-now[open]{padding-bottom:18px}
 .gw-plot .tip .r{display:block}.gw-plot .tip .r b{display:inline;font-size:13.5px}
 .gw-plot .tip .k,.gw-kpi .k{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
 @media(max-width:560px){.gw-lab{font-size:11px}.gw-funds button{min-height:38px;padding:0 11px;font-size:13px}}
+
+/* kod dana Syariah hijau + nama ringkas */
+.gw-funds button{min-height:46px;text-align:left}
+.gw-funds button .nm{display:flex;flex-direction:column;line-height:1.1}
+.gw-funds button .nm b{font-weight:800}
+.gw-funds button .nm small{font-size:11px;font-weight:500;opacity:.75;white-space:nowrap}
+.gw-funds button.syariah .nm b{color:#0f7a43}
+.gw-funds button.syariah[aria-pressed=true]{background:#0f7a43;border-color:#0f7a43}
+.gw-funds button.syariah[aria-pressed=true] .nm b{color:#fff}
+.gw-funds button.syariah:not([aria-pressed=true]){border-color:rgba(15,122,67,.45)}
+.gw-syr-leg{display:inline-flex;align-items:center;gap:6px;margin-left:6px;font-weight:700;color:#0f7a43;white-space:nowrap}
+.gw-syr-leg i{width:12px;height:12px;border-radius:3px;background:#0f7a43}
