@@ -1,5 +1,6 @@
 # Produk AIA PUBLIC Takaful yang dipaparkan di /perkhidmatan/protect/
 # - Penerangan (desc) diterjemah daripada "Product Introduction" iPoS / laman rasmi AIA.
+# - "Maklumat penuh" pada kad = pautan laman produk AIA (laman); jika tiada, guna brosur.
 # - Brosur & PDS ialah pautan TERUS ke fail rasmi di aia.com.my (sentiasa versi terkini AIA).
 #   Jika AIA tukar nama fail, kemas kini pautan di sini.
 # - latihan: true  = produk yang Mu'iz belum layak jual (iPoS: "Training required").

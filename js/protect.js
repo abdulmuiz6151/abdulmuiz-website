@@ -1,4 +1,4 @@
-/* Halaman PROTECT / AIA PUBLIC Takaful: tab kategori, kad flip, animasi skrol */
+/* Halaman PROTECT / AIA PUBLIC Takaful: tab kategori, jejak klik, animasi skrol */
 (function () {
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -36,23 +36,9 @@
     });
   }
 
-  // ---------- kad flip ----------
-  document.querySelectorAll('.pt-card').forEach(function (c) {
-    var front = c.querySelector('.pt-front'), back = c.querySelector('.pt-back');
-    function set(on) {
-      c.classList.toggle('on', on);
-      front.setAttribute('aria-expanded', on ? 'true' : 'false');
-      back.setAttribute('aria-hidden', on ? 'false' : 'true');
-      front.tabIndex = on ? -1 : 0;
-      back.querySelectorAll('a,button').forEach(function (x) { x.tabIndex = on ? 0 : -1; });
-    }
-    set(false);
-    front.addEventListener('click', function () {
-      set(true);
-      var dl = back.querySelector('a'); if (dl) setTimeout(function () { dl.focus({ preventScroll: true }); }, 300);
-      if (window.gtag) gtag('event', 'aia_kad_buka', { pelan: c.querySelector('.pt-name').textContent });
-    });
-    back.querySelector('.pt-back-btn').addEventListener('click', function () { set(false); front.focus({ preventScroll: true }); });
+  // ---------- jejak klik "Maklumat penuh" (GA4) ----------
+  document.querySelectorAll('.pt-ribbon').forEach(function (a) {
+    a.addEventListener('click', function () { if (window.gtag) gtag('event', 'aia_maklumat_penuh', { pelan: a.dataset.pelan }); });
   });
 
   // ---------- muncul semasa skrol ----------

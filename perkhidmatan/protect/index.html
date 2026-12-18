@@ -109,7 +109,7 @@ css: protect
 <section class="sec pt-pelan-sec" id="pelan">
   <div class="wrap">
     <div class="head"><h2>Pelan AIA PUBLIC Takaful mengikut kategori</h2></div>
-    <p class="pt-intro">Pilih kategori, kemudian tekan kad untuk lihat manfaat utama dan muat turun brosur rasmi.</p>
+    <p class="pt-intro">Pilih kategori untuk lihat ringkasan setiap pelan. Tekan <b>Maklumat penuh</b> untuk butiran tepat terus dari laman rasmi AIA.</p>
     <div class="pt-tabs" role="tablist" aria-label="Kategori pelan" hidden>
       {% for k in d.kategori %}<button type="button" role="tab" data-tab="{{ k.id }}" style="--c:{{ k.warna }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">{% include pt-ikon.html n=k.ikon %}{{ k.nama }}</button>{% endfor %}
     </div>
@@ -121,34 +121,23 @@ css: protect
         {% assign senarai = d.produk | where: "kat", k.id %}
         {% for p in senarai %}{% unless p.papar == false %}
         {% capture m %}saya ingin tahu tentang pelan {{ p.nama }}.{% endcapture %}{% capture wa_p %}{% include wa.html tag="AIA Takaful · Pelan" msg=m %}{% endcapture %}
+        {% assign url = p.laman | default: p.brosur %}
         <article class="pt-card">
-          <div class="pt-flip">
-            <button type="button" class="pt-face pt-front" aria-expanded="false">
-              {% include pt-ikon.html n=k.ikon %}
-              <span class="pt-cat">{{ k.nama }}</span>
-              <span class="pt-name">{{ p.nama }}</span>
-              <span class="pt-desc">{{ p.desc }}</span>
-              <span class="pt-hint">Lihat manfaat &amp; brosur ↻</span>
-            </button>
-            <div class="pt-face pt-back">
-              <p class="pt-name">{{ p.nama }}</p>
-              <ul>{% for x in p.poin %}<li>{{ x }}</li>{% endfor %}</ul>
-              {% if p.nota %}<p class="pt-nota">{{ p.nota }}</p>{% endif %}
-              <div class="pt-dl">
-                <a class="dl" href="{{ p.brosur }}" target="_blank" rel="noopener">↓ {{ p.brosur_label | default: "Brosur" }}</a>
-                {% if p.pds %}<a class="dl alt" href="{{ p.pds }}" target="_blank" rel="noopener">↓ PDS</a>{% endif %}
-                <a class="wa" href="{{ wa_p | strip }}" target="_blank" rel="noopener">Tanya saya</a>
-              </div>
-              <div class="pt-back-row"><button type="button" class="pt-back-btn">↺ Kembali</button>{% if p.laman %}<a class="pt-off" href="{{ p.laman }}" target="_blank" rel="noopener">Laman AIA ↗</a>{% endif %}</div>
-            </div>
-          </div>
+          {% include pt-ikon.html n=k.ikon %}
+          <span class="pt-cat">{{ k.nama }}</span>
+          <h4 class="pt-name">{{ p.nama }}</h4>
+          <p class="pt-desc">{{ p.desc }}</p>
+          <ul>{% for x in p.poin %}<li>{{ x }}</li>{% endfor %}</ul>
+          {% if p.nota %}<p class="pt-nota">{{ p.nota }}</p>{% endif %}
+          <a class="pt-ask" href="{{ wa_p | strip }}" target="_blank" rel="noopener">Tanya saya di WhatsApp</a>
+          <a class="pt-ribbon" href="{{ url }}" target="_blank" rel="noopener" data-pelan="{{ p.nama }}">Maklumat penuh<span>{% if p.laman %}aia.com.my{% else %}Brosur AIA{% endif %} ↗</span></a>
         </article>
         {% endunless %}{% endfor %}
       </div>
       {% if k.id == "perubatan" %}<p class="pt-tip">Mahu kad perubatan bersama perlindungan hayat dalam satu sijil? Rider <b>A-Plus Health360-i</b> boleh ditambah pada <b>A-Life Idaman</b>.</p>{% endif %}
     </div>
     {% endfor %}
-    <p class="sc-small pt-small">Ringkasan di atas untuk rujukan umum sahaja dan bukan senarai lengkap. Manfaat, had, pengecualian dan caruman bergantung pada pelan, umur dan pilihan anda, serta tertakluk kepada underwriting. Brosur dan PDS dipautkan terus dari <a href="https://www.aia.com.my/" target="_blank" rel="noopener">laman rasmi AIA</a>; semua Lembaran Penerangan Produk ada di <a href="https://www.aia.com.my/en/our-products/policy-disclosure-sheet.html" target="_blank" rel="noopener">halaman PDS AIA</a>.</p>
+    <p class="sc-small pt-small">Ringkasan di atas untuk rujukan umum sahaja dan bukan senarai lengkap. Manfaat, had, pengecualian dan caruman bergantung pada pelan, umur dan pilihan anda, serta tertakluk kepada underwriting. Butang "Maklumat penuh" membawa anda ke <a href="https://www.aia.com.my/" target="_blank" rel="noopener">laman rasmi AIA</a> untuk maklumat dan brosur terkini; semua Lembaran Penerangan Produk ada di <a href="https://www.aia.com.my/en/our-products/policy-disclosure-sheet.html" target="_blank" rel="noopener">halaman PDS AIA</a>.</p>
   </div>
 </section>
 
