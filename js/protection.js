@@ -22,12 +22,6 @@ const resetReport=bindReport($,async(name)=>{
  if(!current)throw new Error('Sila kira semula.');
  return report(current,name,$('notice').textContent);
 });
-// Match the lead workflow: preview is free; download unlocks print/share for this PDF only.
-let authorizedHref=null;
-function updateGate(){const unlocked=!!authorizedHref&&$('save').getAttribute('href')===authorizedHref; $('print').disabled=$('share').disabled=!unlocked;$('unlock').hidden=unlocked;}
-$('save').addEventListener('pc-lead-complete',e=>{authorizedHref=e.detail.href;updateGate()});
-new MutationObserver(updateGate).observe($('save'),{attributes:true,attributeFilter:['href']});
-updateGate();
 const sections=[['hibah','Hibah Takaful'],['illness','Critical Illness'],['emergency','Dana Kecemasan']];
 const stat=(label,value,tip)=>'<div class="pc-stat">'+help(tip)+'<span>'+label+'</span><strong>'+rm(value)+'</strong></div>';
 function results(){

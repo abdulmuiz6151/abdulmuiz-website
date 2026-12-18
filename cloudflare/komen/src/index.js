@@ -321,30 +321,51 @@ async function tindakan(req, env) {
   ${balik}<p><a href="${esc(env.SITE + (kmn?.halaman || '/'))}#komen" target="_blank">Lihat artikel</a></p>`);
 }
 
-// ---------- Leads (borang sebelum muat turun PDF kalkulator) ----------
+// ---------- Leads (borang semasa muat turun / cetak / kongsi PDF kalkulator) ----------
 // Disimpan kekal dalam D1 sehingga pemilik laman memadamnya. IP (disamarkan) dibuang selepas 30 hari.
 
 const STATUS_LEAD = { baru: 'Baru', dihubungi: 'Sudah dihubungi', klien: 'Jadi klien', tidak: 'Tidak berminat' };
 
+// Terima nombor antarabangsa (digit penuh dengan kod negara, cth. 60123884521).
+// Malaysia: mesti telefon bimbit 01X. Tolak nombor berulang/bersiri (cth. 1111111, 1234567).
 function telefonSah(t) {
   let d = String(t || '').replace(/[^0-9]/g, '');
   if (d.startsWith('0')) d = '6' + d;
-  if (!d.startsWith('60')) return null;
-  return d.length >= 11 && d.length <= 13 ? d : null;
+  if (d.length < 8 || d.length > 15) return null;
+  if (d.startsWith('60')) {
+    const s = d.slice(2);
+    if (!/^1[0-9]\d{7,8}$/.test(s) || (s[1] === '1' && s.length !== 10)) return null;
+  }
+  const akhir = d.slice(-7);
+  if (/^(\d)\1+$/.test(akhir)) return null;
+  let naik = 0, turun = 0;
+  for (let i = 1; i < akhir.length; i++) { const x = akhir.charCodeAt(i) - akhir.charCodeAt(i - 1); if (x === 1) naik++; if (x === -1) turun++; }
+  if (naik >= 5 || turun >= 5) return null;
+  return d;
+}
+
+const EMEL_PALSU = /@(example\.(com|org|net)|test\.(com|my)|mailinator\.com|yopmail\.com|guerrillamail\.com|10minutemail\.com|tempmail\.com|temp-mail\.org|sharklasers\.com|trashmail\.com|getnada\.com|dispostable\.com)$/i;
+function emelSah(e) {
+  if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(e) || EMEL_PALSU.test(e)) return false;
+  const [akaun, domain] = e.toLowerCase().split('@');
+  const asas = akaun.split('+')[0].replace(/\./g, '');
+  if (/^(test|testing|abc|abcd|asdf|qwerty|x+|a+|none|tiada|email|emel|admin|user|sample|contoh|\d{1,4})$/.test(asas)) return false;
+  if ((domain === 'gmail.com' || domain === 'googlemail.com') && (asas.length < 6 || asas.length > 30)) return false;
+  return true;
 }
 
 async function leadBaru(req, env, ctx, cors) {
   let d;
   try { d = await req.json(); } catch { return json({ ok: false, ralat: 'Data tidak sah' }, 400, cors); }
-  if (d.laman_web || (Number(d.masa) && Number(d.masa) < 2000)) return json({ ok: true }, 200, cors);
+  if (d.laman_web || (Number(d.masa) && Number(d.masa) < 800)) return json({ ok: true }, 200, cors);
   const nama = String(d.nama || '').trim().replace(/\s+/g, ' ');
   const telefon = telefonSah(d.telefon);
   const emel = String(d.emel || '').trim().slice(0, 120) || null;
   const sumber = String(d.sumber || '').trim().slice(0, 80);
   const halaman = String(d.halaman || '').slice(0, 200);
   if (nama.length < 2 || nama.length > MAKS_NAMA) return json({ ok: false, ralat: 'Sila tulis nama anda.' }, 400, cors);
-  if (!telefon) return json({ ok: false, ralat: 'Nombor WhatsApp tidak sah. Contoh: 012-345 6789' }, 400, cors);
-  if (emel && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emel)) return json({ ok: false, ralat: 'Alamat emel tidak sah.' }, 400, cors);
+  if (!telefon) return json({ ok: false, ralat: 'Nombor WhatsApp tidak sah. Sila masukkan nombor sebenar anda, cth. 012-388 4521.' }, 400, cors);
+  if (emel && !emelSah(emel)) return json({ ok: false, ralat: 'Sila gunakan alamat e-mel sebenar anda, atau biarkan kosong.' }, 400, cors);
   if (d.setuju !== true) return json({ ok: false, ralat: 'Sila tandakan persetujuan Notis Privasi.' }, 400, cors);
   if (!sumber || !halaman.startsWith('/')) return json({ ok: false, ralat: 'Data tidak sah' }, 400, cors);
 

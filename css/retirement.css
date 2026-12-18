@@ -256,11 +256,31 @@
 #am-lead h2{font-size:23px}
 #am-lead .am-exit{right:5px;top:5px}
 }
-#am-lead iframe{width:100%;height:620px;border:0;display:block;background:white}
 #am-lead .am-info{min-width:0}
 #am-lead .am-portrait img{object-fit:contain;object-position:center 74%}
 #am-lead .am-notice a{color:#064981;text-decoration:underline}
 #am-lead .am-exit{cursor:pointer}
 #am-lead .am-info h2{margin-bottom:14px}
 #am-lead .am-info a:focus-visible,#am-lead button:focus-visible{outline:3px solid #3677cd}
-@media(max-width:620px){#am-lead iframe{height:710px}}
+/* Borang permintaan laporan sendiri (ganti Tally, 18 Dis 2026) */
+#am-lead .am-intro{font-size:15px;color:#09244b;margin:4px 0 12px}
+#am-form label{display:block;font-weight:bold;font-size:14px;margin:12px 0 5px;color:#09244b}
+#am-form label b{color:#b4231b}
+#am-form label small{font-weight:normal;color:#5a6680}
+#am-form input[type=text],#am-form input[type=tel],#am-form input[type=email],#am-form input[type=search]{display:block;width:100%;padding:11px 12px;border:1px solid #c3cfdf;border-radius:10px;font:16px Arial,sans-serif;color:#09244b;background:#f7faff}
+#am-form input:focus{outline:3px solid #9cc2f2;border-color:#3677cd}
+#am-form .am-phone{display:flex;gap:6px}
+#am-form #am-cc{flex:none;min-width:96px;padding:0 10px;border:1px solid #c3cfdf;border-radius:10px;background:#eef3fa;color:#09244b;font:bold 15px Arial;cursor:pointer;white-space:nowrap}
+#am-form #am-cc:after{content:" ▾";font-size:11px}
+#am-ccbox{margin-top:6px;border:1px solid #c3cfdf;border-radius:10px;padding:6px;background:white;box-shadow:0 10px 30px #02183726}
+#am-cclist{list-style:none;margin:6px 0 0;padding:0;max-height:220px;overflow:auto}
+#am-cclist li{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:14px}
+#am-cclist li span{color:#5a6680}
+#am-cclist li[aria-selected=true],#am-cclist li:hover{background:#e6effb}
+#am-form .am-check{display:flex;gap:9px;align-items:flex-start;font-weight:normal;font-size:13px;line-height:1.45;margin-top:16px}
+#am-form .am-check input{margin-top:3px;flex:none;width:17px;height:17px}
+#am-form .am-check a{color:#064981;text-decoration:underline}
+#am-form .am-trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+#am-lead #am-err{color:#b4231b;font-size:14px;font-weight:bold;margin:10px 0 0;min-height:0}
+#am-lead #am-err:empty{display:none}
+#am-lead #am-submit:disabled{opacity:.6;cursor:wait}
