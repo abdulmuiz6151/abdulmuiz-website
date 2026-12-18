@@ -31,7 +31,8 @@
 .gw-rep .who{margin:0 0 8px;font-size:13.5px;color:#e3efe7}.gw-rep .who b{color:#fff}
 .gw-rep .disc{margin:0;font-size:12.5px;line-height:1.5;color:#d4e6da;background:rgba(0,0,0,.22);border-radius:10px;padding:8px 10px}
 .gw-rep .disc b{color:var(--gold-hi)}.gw-rep .disc a{color:#fff}
-@media(max-width:860px){.gw-hero-in{grid-template-columns:1fr}.gw-hero-txt{padding-bottom:0}.gw-visual{min-height:470px;margin-top:10px}.gw-me{height:380px;margin-bottom:110px}.gw-halo{width:320px;height:320px}@media(prefers-reduced-motion:reduce){.gw-hero *,.gw-hero-bg::before,.rv{animation:none!important;transition:none!important}.gw-hero-line .ln{stroke-dashoffset:0}.gw-hero-line .area{opacity:1}}
+@media(max-width:860px){.gw-hero-in{grid-template-columns:1fr}.gw-hero-txt{padding-bottom:0}.gw-visual{min-height:470px;margin-top:10px}.gw-me{height:380px;margin-bottom:110px}.gw-halo{width:320px;height:320px}.gw-hero{padding-bottom:70px}}
+@media(prefers-reduced-motion:reduce){.gw-hero *,.gw-hero-bg::before,.rv{animation:none!important;transition:none!important}.gw-hero-line .ln{stroke-dashoffset:0}.gw-hero-line .area{opacity:1}}
 
 /* jalur fakta bertindih hero */
 .gw-stats{position:relative;z-index:5;margin-top:-50px}
