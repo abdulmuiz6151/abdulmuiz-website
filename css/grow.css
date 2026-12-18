@@ -239,3 +239,19 @@ details.gw-now[open]{padding-bottom:18px}
 .gw-korp-cta:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(212,166,58,.55)}
 .gw-korp-note{margin:14px 0 0;font-size:12.5px;color:#9fb2d0}
 @media(max-width:860px){.gw-korp{grid-template-columns:1fr;min-height:0}.gw-korp::before{background:linear-gradient(180deg,rgba(11,31,75,.25) 0%,rgba(11,31,75,.7) 40%,rgba(11,31,75,.96) 62%)}.gw-korp-me{max-width:300px;margin:24px auto 0;grid-row:1}.gw-korp-txt{padding:4px 22px 30px;text-align:center}.gw-korp-kick{justify-content:center}.gw-korp-who{justify-content:center}.gw-korp-txt>p:not([class]){margin-left:auto;margin-right:auto}}
+
+/* pilih banyak dana + KLCI */
+.gw-pick{margin:0 0 10px;font-size:13.5px;color:var(--soft)}
+.gw-funds button{display:inline-flex;align-items:center}
+.gw-funds button .cb{position:relative;display:inline-block;width:16px;height:16px;margin-right:8px;border-radius:4px;border:2px solid var(--line);background:#fff;flex:none}
+.gw-funds button[aria-pressed=true] .cb{border-color:var(--gold-hi);background:var(--gold-hi)}
+.gw-funds button[aria-pressed=true] .cb::after{content:"";position:absolute;left:4px;top:0;width:4px;height:9px;border:solid var(--navy);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.gw-funds button[data-k=KLCI]{border-style:dashed;border-color:#9aa3b2}
+.gw-funds button[data-k=KLCI][aria-pressed=true]{background:#4b5563;border-color:#4b5563;border-style:solid}
+.gw-zero{stroke:var(--soft);stroke-width:1;stroke-dasharray:2 3;opacity:.7}
+.gw-lab{font:800 12.5px Montserrat,sans-serif;paint-order:stroke;stroke:var(--card);stroke-width:3px}
+.gw-plot .tip.multi{line-height:1.5}
+.gw-plot .tip.multi small{display:block;opacity:.8;font-size:12px}
+.gw-plot .tip .r{display:block}.gw-plot .tip .r b{display:inline;font-size:13.5px}
+.gw-plot .tip .k,.gw-kpi .k{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+@media(max-width:560px){.gw-lab{font-size:11px}.gw-funds button{min-height:38px;padding:0 11px;font-size:13px}}
