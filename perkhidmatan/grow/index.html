@@ -8,6 +8,7 @@ css: grow
 {% capture wa %}{% include wa.html tag="Astute · Grow" msg="saya ingin tahu tentang unit amanah / private mandate Astute." %}{% endcapture %}
 {% capture wa_pm %}{% include wa.html tag="Astute · Grow PM" msg="saya ingin tahu tentang private mandate Astute." %}{% endcapture %}
 {% capture wa_ut %}{% include wa.html tag="Astute · Grow UT" msg="saya ingin tahu tentang unit amanah Astute." %}{% endcapture %}
+{% capture wa_kwsp %}{% include wa.html tag="Astute · Grow KWSP" msg="saya ingin tahu cara melabur simpanan Akaun Persaraan KWSP dalam dana Astute. Boleh terangkan?" %}{% endcapture %}
 {% capture wa_ffs %}{% include wa.html tag="Astute · Grow FFS" msg="boleh kongsi Fund Fact Sheet terkini dana Astute?" %}{% endcapture %}
 
 <section class="gw-hero">
@@ -48,6 +49,22 @@ css: grow
     </ul>
   </div>
 </div>
+
+<section class="gw-kwsp-wrap" aria-label="Pelaburan KWSP">
+  <div class="wrap">
+    <div class="gw-kwsp rv">
+      <i class="bl l1" aria-hidden="true"></i><i class="bl l2" aria-hidden="true"></i><i class="bl l3" aria-hidden="true"></i><i class="bl l4" aria-hidden="true"></i><i class="bl l5" aria-hidden="true"></i><i class="bl l6" aria-hidden="true"></i>
+      <img class="gw-kwsp-img" src="{{ '/assets/cal00/epf.webp' | relative_url }}" width="623" height="623" alt="" loading="lazy">
+      <div class="gw-kwsp-txt">
+        <p class="tag">Tahukah anda?</p>
+        <h2>Simpanan KWSP anda boleh dilaburkan dalam dana Astute</h2>
+        <p>Astute Fund Management ialah antara Institusi Pengurusan Dana (IPD) yang diluluskan KWSP di bawah Skim Pelaburan Ahli KWSP. Ahli yang layak boleh melabur sebahagian simpanan Akaun Persaraan dalam dana Astute yang diluluskan.</p>
+      </div>
+      <a class="gw-balloon" href="{{ wa_kwsp }}" target="_blank" rel="noopener"><span class="pop" aria-hidden="true"></span><small>Hubungi saya</small><b>Ketahui caranya</b><em>WhatsApp sekarang →</em></a>
+    </div>
+    <p class="gw-kwsp-note">Kelayakan, jumlah dan dana yang dibenarkan tertakluk kepada peraturan KWSP. Semak anggaran anda dengan <a href="{{ '/kalkulator/#kwsp' | relative_url }}">Kalkulator Kelayakan Pelaburan KWSP</a>.</p>
+  </div>
+</section>
 
 <section class="sec gw-help-sec">
   <div class="wrap">
