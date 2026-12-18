@@ -17,7 +17,10 @@ export function sheet(){
       pdf:'BT /F'+(bold?2:1)+' '+size+' Tf '+rgb+' rg '+left.toFixed(2)+' '+(842-y)+' Td ('+v.replace(/[()\\]/g,'\\$&')+') Tj ET'});
   };
   box(0,0,595,842,'#ffffff');
+  // Notis hak cipta pada setiap halaman PDF (diluluskan Mu'iz, 18 Dis 2026).
+  const copyright=()=>text('\u00a9 '+new Date().getFullYear()+' Abdul Mu\u2019iz Abu Bakar \u00b7 abdulmuiz.my \u00b7 Hak cipta terpelihara. Alat proprietari. Dilarang menyalin atau menerbitkan semula tanpa kebenaran bertulis.',297.5-262.5,831,6.5,'#5a6680',false,525,false,true);
   function finish(link){
+    copyright();
     const jpeg=canvas.toDataURL('image/jpeg',.92).split(',')[1];
     lines.forEach(l=>l.draw());
     const preview=canvas.toDataURL('image/jpeg',.94);
