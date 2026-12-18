@@ -108,8 +108,8 @@ css: protect
 
 <section class="sec pt-pelan-sec" id="pelan">
   <div class="wrap">
-    <div class="head"><h2>Pelan AIA PUBLIC Takaful mengikut kategori</h2></div>
-    <p class="pt-intro">Pilih kategori untuk lihat ringkasan setiap pelan. Tekan <b>Maklumat penuh</b> untuk butiran tepat terus dari laman rasmi AIA.</p>
+    <div class="head"><h2>Solusi Perlindungan Takaful untuk Diri &amp; Keluarga</h2></div>
+    <p class="pt-intro">Pilih kategori untuk lihat ringkasan setiap pelan. Tekan <b>Maklumat penuh</b> untuk butiran tepat dari laman rasmi penyedia takaful.</p>
     <div class="pt-tabs" role="tablist" aria-label="Kategori pelan" hidden>
       {% for k in d.kategori %}<button type="button" role="tab" data-tab="{{ k.id }}" style="--c:{{ k.warna }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">{% include pt-ikon.html n=k.ikon %}{{ k.nama }}</button>{% endfor %}
     </div>
