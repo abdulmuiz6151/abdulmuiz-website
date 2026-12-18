@@ -1,36 +1,41 @@
 {%- comment -%}
   Pop-up "Selamat Datang" (laman utama sahaja).
-  Muncul 6 saat selepas pelawat tiba, sekali sahaja setiap 7 hari (disimpan dalam pelayar).
+  Muncul 6 saat selepas pelawat tiba, sekali sahaja setiap 24 jam (disimpan dalam pelayar).
+  Gambar, nama, jawatan, tagline dan 3 kotak dipotong terus dari poster pemilik.
   Tutup: butang ×, klik di luar kotak, atau kekunci Esc.
   Untuk uji: tambah ?sambutan=1 pada alamat laman utama.
 {%- endcomment -%}
 <link rel="stylesheet" href="{{ '/css/sambutan.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <div class="sb-lapis" id="sambutan" hidden>
   <div class="sb-kotak" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="sb-tajuk">
-    <button type="button" class="sb-tutup" aria-label="Tutup">×</button>
-    <div class="sb-foto">
-      <img class="sb-muiz" src="{{ '/assets/sambutan/muiz-sambut.webp' | relative_url }}" alt="Abdul Mu'iz" width="460" height="780" loading="lazy">
-      <img class="sb-sign" src="{{ '/assets/brand/tandatangan-putih.webp' | relative_url }}" alt="Tandatangan Abdul Mu'iz" width="1200" height="429" loading="lazy">
+    <button type="button" class="sb-tutup" aria-label="Tutup pop-up">×</button>
+    <div class="sb-foto"><img src="{{ '/assets/sambutan/muiz-kad.webp' | relative_url }}" alt="Abdul Mu'iz Bin Abu Bakar: Marketing Representative Astute Fund Management, Affiliate Partner KWSP i-Lindung, Life Planner AIA Public Takaful" width="456" height="911" loading="lazy"></div>
+    <div class="sb-kepala">
+      <h2 class="sb-reben" id="sb-tajuk">Selamat Datang!</h2>
+      <img class="sb-tagline" src="{{ '/assets/sambutan/tagline.webp' | relative_url }}" alt="Grow &amp; Protect Your Future With Me" width="850" height="245" loading="lazy">
     </div>
     <div class="sb-isi">
       <p class="sb-salam">Assalamualaikum &amp; hai,</p>
-      <h2 id="sb-tajuk">Selamat datang!</h2>
-      <p>Terima kasih kerana singgah. Saya amat berbesar hati atas kunjungan anda ke laman web saya. Pautan pantas untuk anda:</p>
-      <ul class="sb-pautan">
-        <li><a href="/kalkulator/" data-sb="kalkulator"><span aria-hidden="true">▥</span>Cuba kalkulator kewangan<b>›</b></a></li>
-        <li><a href="{% include wa.html tag="Hubungi · Pop-up Sambutan" msg="saya ingin bertanya tentang perancangan kewangan." %}" target="_blank" rel="noopener"><span aria-hidden="true">✆</span>Hubungi saya di WhatsApp<b>›</b></a></li>
-        <li><a href="{% include wa.html tag="Temu Janji · Pop-up Sambutan" msg="saya ingin set temu janji sesi perbincangan kewangan 45 minit dengan anda." %}" target="_blank" rel="noopener"><span aria-hidden="true">◷</span>Tempah temu janji<b>›</b></a></li>
-      </ul>
-      <p class="sb-akhir">Semoga laman web ini banyak memberi manfaat kepada anda dan keluarga.</p>
+      <p>Terima kasih kerana singgah. Saya amat berbesar hati atas kunjungan anda ke laman web saya. Semoga laman web ini banyak memberi manfaat kepada anda dan keluarga.</p>
     </div>
+    <ul class="sb-pautan">
+      <li><a href="/kalkulator/" data-sb="kalkulator"><span aria-hidden="true">▥</span>Kalkulator kewangan<b>›</b></a></li>
+      <li><a href="{% include wa.html tag="Hubungi · Pop-up Sambutan" msg="saya ingin bertanya tentang perancangan kewangan." %}" target="_blank" rel="noopener"><span aria-hidden="true">✆</span>Hubungi saya<b>›</b></a></li>
+      <li><a href="{% include wa.html tag="Temu Janji · Pop-up Sambutan" msg="saya ingin set temu janji sesi perbincangan kewangan 45 minit dengan anda." %}" target="_blank" rel="noopener"><span aria-hidden="true">◷</span>Tempah temu janji<b>›</b></a></li>
+    </ul>
+    <nav class="sb-tiga" aria-label="Perkhidmatan">
+      <a href="/perkhidmatan/grow/" data-sb="grow"><img src="{{ '/assets/sambutan/kotak-grow.webp' | relative_url }}" alt="Grow Your Wealth: Astute Fund Management" width="372" height="310" loading="lazy"></a>
+      <a href="/perkhidmatan/secure/" data-sb="secure"><img src="{{ '/assets/sambutan/kotak-secure.webp' | relative_url }}" alt="Secure Your Future: i-Lindung KWSP" width="370" height="310" loading="lazy"></a>
+      <a href="/perkhidmatan/protect/" data-sb="protect"><img src="{{ '/assets/sambutan/kotak-protect.webp' | relative_url }}" alt="Protect Your Family: AIA Public Takaful" width="400" height="306" loading="lazy"></a>
+    </nav>
   </div>
 </div>
 <script>
 (function () {
   var el = document.getElementById('sambutan'); if (!el) return;
-  var KEY = 'am-sambutan', HARI = 7, SAAT = 6;
+  var KEY = 'am-sambutan', JAM = 24, SAAT = 6;
   var paksa = /[?&]sambutan=1/.test(location.search);
-  try { var t = +localStorage.getItem(KEY); if (!paksa && t && Date.now() - t < HARI * 864e5) return; } catch (e) {}
+  try { var t = +localStorage.getItem(KEY); if (!paksa && t && Date.now() - t < JAM * 36e5) return; } catch (e) {}
   var lepas = null;
   function tutup() {
     el.classList.remove('buka');
