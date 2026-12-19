@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Abdul Mu’iz | Financial Planning Preview</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; background:#051328; color:#fff; font:16px Arial,sans-serif }
+main {
+  min-height:100vh; min-height:100svh;
+  display:flex; flex-direction:column; justify-content:center;
+  padding:8vw;
+  background:linear-gradient(90deg,rgba(3,16,37,.94),rgba(4,20,46,.65) 38%,rgba(5,20,44,.08) 76%),
+    url("assets/work-hero-test.webp") 92% center/cover no-repeat;
+}
+p { display:flex; align-items:center; gap:16px; margin:0; color:#f4d392; font:bold 12px Arial; letter-spacing:.21em; text-transform:uppercase }
+p::before { content:""; width:42px; height:1px; background:currentColor }
+h1 { margin:30px 0 40px; font:normal clamp(48px,6.3vw,116px)/1.04 Georgia,serif; letter-spacing:-.045em }
+em { color:#f5cf89 }
+button { align-self:flex-start; background:#f3cb82; color:#06182f; padding:17px 24px; border:0; border-radius:5px; font:bold 16px Arial; cursor:pointer }
+button:hover { background:#ffe3a7 }
+span { margin-left:25px; font-size:20px }
+dialog { background:#071c36; color:white; border:1px solid #e3bd75; padding:32px; max-width:90% }
+dialog::backdrop { background:#021027bb }
+@media(max-width:700px) {
+  main { justify-content:flex-end; padding:48px 6vw 10svh;
+    background:linear-gradient(0deg,#041329 4%,rgba(4,19,41,.85) 37%,transparent 78%),
+      url("assets/work-hero-test.webp") 99% top/cover no-repeat,#041329 }
+  h1 { font-size:9.9vw; margin:20px 0 28px }
+  p { font-size:10px }
+}
+</style>
+</head>
+<body>
+<main>
+  <p>Abdul Mu’iz</p>
+  <h1>Grow &amp; Protect<br> Your Future<br> <em>With Me</em></h1>
+  <button onclick="document.querySelector('dialog').showModal()">Book a consultation <span aria-hidden="true">→</span></button>
+</main>
+<dialog aria-labelledby="title">
+  <h2 id="title">Consultation preview</h2>
+  <div>This demo does not send a booking request.</div><br>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+</body>
+</html>
