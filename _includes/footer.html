@@ -3,43 +3,53 @@
     <div class="wa">
       <svg class="wa-ico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#fff"/><path fill="#25d366" d="M32 10a21 21 0 0 0-18 32l-3 11 11-3a21 21 0 1 0 10-40z"/><path fill="#fff" d="M25 21c-1 0-2 1-2 3 0 3 2 7 6 11s8 6 11 6c2 0 3-1 3-2v-3l-5-2-2 2c-2-1-6-4-7-7l2-2-2-5z"/></svg>
       <div><h2>Bercakap Dengan Saya Melalui WhatsApp</h2>
-      <p>Ada soalan tentang pelaburan, perlindungan atau persediaan persaraan? Hubungi saya, tanpa sebarang kewajipan.</p></div>
+      <p>Ada soalan tentang pelaburan, perlindungan atau persediaan persaraan? Hubungi saya, tanpa sebarang kewajipan. <a href="#borang" data-lead-intent="appointment">Mohon sesi 45 minit atau panggilan semula.</a></p></div>
       <a class="wa-btn" href="{% include wa.html tag="Umum · Footer" msg="saya ada soalan dan ingin berbincang dengan anda." %}" target="_blank" rel="noopener">Chat Sekarang di WhatsApp <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
 
-<details class="contact-panel"><summary>Mahukan panggilan semula? Buka borang hubungan</summary>
+<details class="contact-panel"><summary>Mahukan panggilan semula atau sesi 45 minit? Buka borang hubungan</summary>
 <section class="sec tint form-sec" id="borang">
   <div class="wrap form-grid">
     <div>
       <h2>Lebih suka saya yang hubungi anda?</h2>
-      <p>Isi borang ringkas ini dan tekan Hantar. WhatsApp akan dibuka dengan mesej siap ditulis, dan saya akan membalas secepat mungkin, tanpa sebarang kewajipan.</p>
+      <p>Isi borang ini supaya saya boleh menerima pertanyaan anda, kemudian teruskan ke WhatsApp jika anda mahu. Mesej tambahan hanya dihantar melalui WhatsApp.</p>
       <ul class="ticks"><li>Jawapan dalam bahasa yang mudah</li><li>Tiada tekanan untuk membeli</li><li>Maklumat anda dirahsiakan</li></ul>
     </div>
-    <form class="lead" id="leadForm" data-key="{{ site.contact.web3forms_key }}" data-wa="{{ site.contact.whatsapp }}" novalidate>
-      <input type="hidden" name="subject" value="Pertanyaan baru dari abdulmuiz.my">
+    <form class="lead" id="leadForm" data-wa="{{ site.contact.whatsapp }}" method="post" novalidate>
+      
       <input type="checkbox" name="botcheck" class="hp" hidden aria-hidden="true" tabindex="-1" autocomplete="off">
-      <label>Nama<input name="nama" required autocomplete="name"></label>
-      <label>No. telefon<input name="telefon" type="tel" required inputmode="tel" autocomplete="tel" placeholder="01X-XXX XXXX"></label>
+      <label>Nama<input name="nama" required maxlength="60" autocomplete="name"></label>
+      <label>No. WhatsApp Malaysia (+60)<input name="telefon" type="tel" required inputmode="tel" autocomplete="tel" placeholder="01X-XXX XXXX"></label>
+      <label>E-mel (pilihan)<input name="emel" type="email" maxlength="120" autocomplete="email"></label>
+      <label>Tujuan<select name="tujuan"><option value="inquiry">Pertanyaan / panggilan semula</option><option value="appointment">Mohon sesi perbincangan 45 minit</option></select></label>
       <label>Topik
-        <select name="topik">
-          <option>Pelaburan unit amanah / Private Mandate</option>
-          <option>i-Lindung KWSP</option>
-          <option>Takaful (AIA Public Takaful)</option>
-          <option>Persediaan persaraan</option>
-          <option>Lain-lain</option>
+        <select name="topik" required>
+          <option value="" disabled selected>Pilih topik</option>
+          <option value="grow">Pelaburan unit amanah / Private Mandate</option>
+          <option value="secure">i-Lindung KWSP</option>
+          <option value="protect">Takaful (AIA Public Takaful)</option>
+          <option value="retirement">Persediaan persaraan</option>
+          <option value="kwsp">Pelaburan KWSP i-Invest</option>
+          <option value="vip">Portfolio Review VIP</option>
+          <option value="recruitment">Sertai pasukan</option>
+          <option value="other">Lain-lain</option>
         </select>
       </label>
-      <label>Mesej (pilihan)<textarea name="mesej" rows="3"></textarea></label>
-      <label class="consent"><input type="checkbox" name="pdpa" required><span>Saya bersetuju maklumat ini digunakan untuk menghubungi saya, selaras dengan <a href="{{ '/notis-pdpa/' | relative_url }}">Notis PDPA</a>.</span></label>
-      <button type="submit" class="send">Hantar melalui WhatsApp</button>
+      <label>Negeri / Wilayah (pilihan)<select name="negeri"><option value="">Tidak dinyatakan</option>{% for area in site.service_area %}<option value="{{ area | escape }}">{{ area | escape }}</option>{% endfor %}<option value="Lain-lain">Lain-lain</option></select></label>
+      <label>Mesej untuk WhatsApp (pilihan)<textarea name="mesej" rows="3" maxlength="500" placeholder="Elakkan nombor akaun, nombor kad pengenalan atau maklumat sulit."></textarea></label>
+      <label class="consent"><input type="checkbox" name="pdpa" required><span>Saya bersetuju maklumat hubungan dan sumber pertanyaan saya disimpan untuk tindakan susulan, selaras dengan <a href="{{ '/notis-pdpa/' | relative_url }}">Notis PDPA</a>.</span></label>
+      <button type="submit" class="send">Hantar permintaan</button>
+      <button class="send" type="button" id="leadWhatsapp" hidden style="display:none">Teruskan ke WhatsApp →</button>
+      <noscript><p>JavaScript diperlukan untuk menghantar borang. Anda masih boleh menggunakan butang Chat Sekarang di WhatsApp di atas.</p></noscript>
       <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
     </form>
   </div>
 </section>
 
 </details>
+<script type="module" src="{{ '/js/contact-leads.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <footer class="foot">
   <svg class="foot-swoosh" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="goldf" x1="0" x2="1"><stop offset="0" stop-color="#9a6f10"/><stop offset=".45" stop-color="#f7dc87"/><stop offset="1" stop-color="#b8860b"/></linearGradient></defs><path d="M0 0 C300 70 900 70 1200 0" fill="none" stroke="url(#goldf)" stroke-width="6"/></svg>
   <div class="wrap foot-grid">

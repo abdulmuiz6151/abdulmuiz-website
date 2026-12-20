@@ -3,6 +3,7 @@
 // menekan Muat turun, Cetak atau Kongsi. Hanya nama, nombor dan e-mel dihantar ke
 // pangkalan data leads (Cloudflare D1); angka kalkulator tidak dihantar.
 import {semakTelefon,semakEmel} from './lead-semak.js';
+import {captureCampaign,leadPage} from './lead-attribution.js';
 const dialog=document.getElementById('am-lead');
 const $=id=>document.getElementById(id);
 const api=document.querySelector('meta[name="am-lead-api"]')?.content;
@@ -98,7 +99,7 @@ form.addEventListener('submit',async e=>{
   if(api){
     try{
       const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),6000);
-      const r=await fetch(api,{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json'},body:JSON.stringify({nama,telefon:tel.nombor,emel,setuju:true,sumber:SUMBER[pre],halaman:location.pathname,laman_web:$('am-web').value,masa:Date.now()-dibuka})});
+      const r=await fetch(api,{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json'},body:JSON.stringify({nama,telefon:tel.nombor,emel,setuju:true,sumber:SUMBER[pre],halaman:leadPage(location.pathname,captureCampaign()),laman_web:$('am-web').value,masa:Date.now()-dibuka})});
       clearTimeout(t);
       if(r.status===400){submitting=false;const d=await r.json().catch(()=>({}));err.textContent=d.ralat||'Maklumat tidak sah. Sila semak semula.';$('am-submit').disabled=false;$('am-submit').textContent=TINDAKAN[action][1];return}
       // The Worker returns created:true only after a new D1 row exists.

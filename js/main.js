@@ -92,37 +92,7 @@ document.addEventListener('click', function (e) {
   if (pre) pre.click();
 }
 
-/* borang Hubungi Saya: Web3Forms jika ada key, jika tidak buka WhatsApp */
-{
-  const f = document.getElementById('leadForm');
-  if (f) {
-    const msg = document.getElementById('formMsg');
-    f.addEventListener('submit', async e => {
-      e.preventDefault();
-      const d = new FormData(f);
-      if (!d.get('nama') || !d.get('telefon')) { msg.textContent = 'Sila isi nama dan nombor telefon.'; return; }
-      if (!d.get('pdpa')) { msg.textContent = 'Sila tandakan persetujuan PDPA.'; return; }
-      if (d.get('botcheck')) return;
-      const key = f.dataset.key;
-      if (key) {
-        d.append('access_key', key);
-        msg.textContent = 'Menghantar...';
-        try {
-          const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: d });
-          const j = await r.json();
-          if (r.ok && j.success) { window.AMTracking?.contactLead(); f.reset(); msg.textContent = 'Terima kasih! Saya akan menghubungi anda secepat mungkin.'; return; }
-          throw new Error();
-        } catch (err) { msg.textContent = 'Maaf, borang gagal dihantar. Sila WhatsApp saya terus.'; return; }
-      }
-      const tag = 'Borang · ' + String(d.get('topik')).split(' (')[0].split(' / ')[0];
-      const t = `(abdulmuiz.my) Assalamualaikum Mu'iz, saya ${d.get('nama')} (${d.get('telefon')}). Topik: ${d.get('topik')}.` + (d.get('mesej') ? ` ${d.get('mesej')}` : '');
-      const url = 'https://wa.me/' + f.dataset.wa + '?text=' + encodeURIComponent(t);
-      amWaTrack(url + '#' + encodeURIComponent(tag));
-      window.open(url, '_blank', 'noopener');
-      msg.textContent = 'WhatsApp dibuka. Tekan Hantar di WhatsApp untuk menghantar mesej anda.';
-    });
-  }
-}
+/* Borang Hubungi Saya dikendalikan oleh contact-leads.js. */
 
 /* ===== halaman kalkulator penuh ===== */
 {
