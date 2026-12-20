@@ -3,6 +3,7 @@
   alt: Pasangan pesara di taman
   text: Ketahui sasaran dana persaraan dan strategi pelaburan tambahan untuk masa depan yang lebih selesa.
   link: persaraan
+  url: /kalkulator/persaraan/
   action: Mula Analisis
   icon: grow
 - title: Strategi Pelaburan
@@ -10,6 +11,7 @@
   alt: Susunan syiling emas dan anak panah menaik
   text: Simulasi pertumbuhan pelaburan melalui Compound Growth, Dollar Cost Averaging (DCA) dan perbandingan strategi pelaburan.
   link: pelaburan
+  url: /kalkulator/pertumbuhan-pelaburan/
   action: Mula Simulasi
   icon: chart
 - title: Pelaburan KWSP (EPF)
@@ -17,6 +19,7 @@
   alt: Ilustrasi bangunan KWSP
   text: Semak kelayakan dan terokai EPF Strategic Investment Roadmap untuk memahami potensi pelaburan jangka panjang.
   link: kwsp
+  url: /kalkulator/pelaburan-kwsp/
   action: Semak Kelayakan
   icon: bank
 - title: Keperluan Perlindungan Kewangan
@@ -24,5 +27,6 @@
   alt: Ibu bapa bersama dua anak
   text: Analisis keperluan Hibah, Critical Illness dan Emergency Fund untuk anda dan keluarga.
   link: perlindungan
+  url: /kalkulator/perlindungan-kewangan/
   action: Semak Perlindungan
   icon: secure

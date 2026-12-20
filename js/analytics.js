@@ -22,6 +22,10 @@
     return ({'iv-tab0':'compound','iv-tab1':'dca','iv-tab2':'comparison'})[tab?.id] || 'compound';
   }
   function active() {
+    const path = location.pathname.replace(/\/$/,'');
+    if (path === '/kalkulator/pertumbuhan-pelaburan') return investmentId();
+    const direct = {'/kalkulator/persaraan':'persaraan','/kalkulator/pelaburan-kwsp':'kwsp','/kalkulator/perlindungan-kewangan':'perlindungan'}[path];
+    if (direct) return direct;
     if (!/^\/kalkulator\/?$/.test(location.pathname)) return null;
     const route = location.hash;
     if (route === '#pelaburan') return investmentId();

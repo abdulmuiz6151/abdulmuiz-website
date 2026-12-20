@@ -28,6 +28,14 @@ test('direct links, tab changes and repeat rendering do not double count views',
  location.hash='#kwsp';a.view();location.hash='#perlindungan';a.view();location.hash='';a.view();
  assert.deepEqual(events.map(e=>e[2].calculator||e[1]),['calculator_hub_view',...modules,'calculator_hub_view']);
 });
+test('standalone canonical routes retain module attribution and do not emit hub views',()=>{
+ for(const [path,id] of [['persaraan','persaraan'],['pertumbuhan-pelaburan','compound'],['pelaburan-kwsp','kwsp'],['perlindungan-kewangan','perlindungan']]){
+   const {a,events,tab}=setup('','/kalkulator/'+path+'/');
+   assert.equal(a.active(),id);a.view();a.view();
+   assert.deepEqual(events.map(e=>[e[1],e[2].calculator]),[['calculator_view',id]]);
+   if(id==='compound'){tab('iv-tab1');a.view();assert.equal(events.at(-1)[2].calculator,'dca')}
+ }
+});
 test('invalid events or IDs never send arbitrary personal inputs',()=>{
  const {a,events}=setup();a.calc('lead_borang','person@example.org','0134567890');a.calc('arbitrary','dca');a.calc('lead_borang','dca','secret@example.org');assert.deepEqual(events,[['event','lead_borang',{calculator:'dca',kalkulator:'dca'}]]);
 });

@@ -288,7 +288,7 @@ el('transfer').onclick=()=>{
     sessionStorage.setItem('am.transfer.time',String(Date.now()));
   }catch{el('error').textContent='Pelan tidak dapat dipindahkan. Buka kalkulator melalui pautan di bawah.';return}
   track('calculator_cross_navigation');
-  location.hash='pelaburan';
+  location.assign('/kalkulator/pertumbuhan-pelaburan/');
 };
 const resetReport=bindReport(el,async name=>{
   const x=read();
@@ -343,7 +343,7 @@ el('adopt').onclick=()=>{
 form.onsubmit=e=>{e.preventDefault();start();update(true)};
 form.onreset=()=>setTimeout(()=>{el('person').value='';selectedYears=null;update()},0);
 document.querySelector('.rp-links').onclick=e=>{if(e.target.closest('a'))track('calculator_cross_navigation')};
-function enter(){if(location.hash==='#persaraan'){update()}}
+function enter(){if(/^\/kalkulator\/persaraan\/?$/.test(location.pathname)||location.hash==='#persaraan'){update()}}
 window.addEventListener('hashchange',enter);
 enter();
 

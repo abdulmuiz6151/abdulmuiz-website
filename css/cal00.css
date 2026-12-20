@@ -1,5 +1,5 @@
 /* Loaded only on the hub */
-#nav .drop:has(a[href="/kalkulator/#kwsp"]) summary{background:var(--sun);color:#041b3a;border-radius:9px}
+#nav .drop:has(a[href="/kalkulator/pelaburan-kwsp/"]) summary{background:var(--sun);color:#041b3a;border-radius:9px}
 .calhub{line-height:1.28}
 .ch-inner{max-width:1360px;margin:auto}
 .ch-hero,.ch-benefits{background:#021c3c;color:white;overflow:hidden;border-block:2px solid #edc55e}
