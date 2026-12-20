@@ -376,14 +376,13 @@ async function leadBaru(req, env, ctx, cors) {
   const sehari = await env.DB.prepare('SELECT COUNT(*) AS n FROM leads WHERE dibuat > ?').bind(sekarang - 86400e3).first();
   if (sehari.n >= 500) return json({ ok: true }, 200, cors);
   // Orang yang sama jana PDF yang sama berulang kali dalam sehari: simpan sekali sahaja.
-  const ada = await env.DB.prepare('SELECT id FROM leads WHERE telefon = ? AND sumber = ? AND dibuat > ?').bind(telefon, sumber, sekarang - 86400e3).first();
-  if (ada) return json({ ok: true }, 200, cors);
-
-  const r = await env.DB.prepare('INSERT INTO leads (nama, telefon, emel, sumber, halaman, setuju, dibuat, ip) VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING id')
-    .bind(nama, telefon, emel, sumber, halaman, sekarang, sekarang, ip).first();
+  // Atomic conditional insert: concurrent submissions cannot both create the same lead.
+  const r = await env.DB.prepare('INSERT INTO leads (nama, telefon, emel, sumber, halaman, setuju, dibuat, ip) SELECT ?, ?, ?, ?, ?, ?, ?, ? WHERE NOT EXISTS (SELECT 1 FROM leads WHERE telefon = ? AND sumber = ? AND dibuat > ?) RETURNING id')
+    .bind(nama, telefon, emel, sumber, halaman, sekarang, sekarang, ip, telefon, sumber, sekarang - 86400e3).first();
+  if (!r) return json({ ok: true }, 200, cors);
   ctx.waitUntil(env.DB.prepare('UPDATE leads SET ip = NULL WHERE ip IS NOT NULL AND dibuat < ?').bind(sekarang - 30 * 86400e3).run());
   ctx.waitUntil(emelLead(env, req, { id: r.id, nama, telefon, emel, sumber }));
-  return json({ ok: true }, 200, cors);
+  return json({ ok: true, created: true }, 200, cors);
 }
 
 async function emelLead(env, req, l) {
@@ -457,3 +456,4 @@ async function leadsCsv(req, env) {
   const nama = 'leads-abdulmuiz-' + new Date().toISOString().slice(0, 10) + '.csv';
   return new Response('\ufeff' + baris.join('\r\n'), { headers: { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': `attachment; filename="${nama}"`, 'cache-control': 'no-store' } });
 }
+
