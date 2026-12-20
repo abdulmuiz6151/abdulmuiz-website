@@ -3,7 +3,7 @@ layout: page
 title: "Notis Privasi (PDPA)"
 description: "Notis privasi abdulmuiz.my selaras dengan Akta Perlindungan Data Peribadi 2010: data yang dikumpul, tujuan, hak anda dan cara menghubungi."
 permalink: /notis-pdpa/
-updated: "17 Disember 2026"
+updated: "20 Disember 2026"
 ---
 
 Notis ini menerangkan cara Abdul Mu'iz Abu Bakar ("saya") mengumpul dan menggunakan data peribadi anda melalui laman web abdulmuiz.my, selaras dengan **Akta Perlindungan Data Peribadi 2010 (Akta 709)**.
@@ -12,12 +12,12 @@ Notis ini menerangkan cara Abdul Mu'iz Abu Bakar ("saya") mengumpul dan mengguna
 
 Saya hanya mengumpul data yang anda berikan sendiri, iaitu:
 
-- **Nama, nombor telefon, topik dan mesej** yang anda isi dalam borang "Hubungi Saya", yang dihantar kepada saya melalui WhatsApp;
+- **Nama, nombor telefon, e-mel (pilihan), tujuan, topik, negeri/wilayah (pilihan), halaman asal dan kod kempen UTM ringkas (jika ada)** yang anda berikan atau tersedia ketika menghantar borang "Hubungi Saya", disimpan di Cloudflare untuk tindakan susulan. Mesej tambahan hanya dihantar jika anda memilih untuk menghantarnya melalui WhatsApp; alamat IP disamarkan selama 30 hari untuk menyekat spam;
 - **Nama dan komen** yang anda tulis di ruangan komen artikel. Nama dan komen ini akan dipaparkan secara awam selepas disemak. Alamat IP anda disimpan dalam bentuk yang disamarkan (tidak boleh dibaca semula) selama 30 hari untuk menyekat spam, kemudian dipadam. Data komen disimpan di pelayan Cloudflare;
-- **Nama, nombor WhatsApp, emel (jika diberi) dan jenis laporan** yang anda minta semasa menjana laporan PDF kalkulator. Data ini disimpan di pelayan Cloudflare sehingga anda meminta ia dipadam, dan hanya digunakan untuk menghubungi anda tentang laporan tersebut. Alamat IP anda disimpan dalam bentuk yang disamarkan selama 30 hari untuk menyekat spam, kemudian dipadam;
+- **Nama, nombor WhatsApp, emel (jika diberi) jenis laporan, halaman asal dan kod kempen UTM ringkas (jika ada)** yang anda minta semasa menjana laporan PDF kalkulator. Data ini disimpan di pelayan Cloudflare sehingga anda meminta ia dipadam, dan hanya digunakan untuk menghubungi anda tentang laporan tersebut. Alamat IP anda disimpan dalam bentuk yang disamarkan selama 30 hari untuk menyekat spam, kemudian dipadam;
 - Maklumat yang anda kongsi semasa berhubung dengan saya melalui WhatsApp, emel atau media sosial.
 
-Kalkulator di laman ini dikira dalam pelayar anda sendiri. **Angka yang anda masukkan tidak dihantar atau disimpan** oleh saya, kecuali jika anda memilih untuk menghantarnya melalui butang WhatsApp. Laporan PDF juga dijana dalam peranti anda; hanya nama, nombor dan emel di atas yang dihantar.
+Kalkulator di laman ini dikira dalam pelayar anda sendiri. **Angka yang anda masukkan tidak dihantar atau disimpan** oleh saya, kecuali jika anda memilih untuk menghantarnya melalui butang WhatsApp. Laporan PDF juga dijana dalam peranti anda; hanya maklumat permintaan laporan yang diterangkan di atas dihantar.
 
 ## 2. Tujuan penggunaan
 
@@ -34,7 +34,7 @@ Saya **tidak menjual atau menyewakan** data peribadi anda. Data anda hanya dikon
 
 ## 4. Kuki dan perkhidmatan pihak ketiga
 
-Laman ini tidak menggunakan kuki pengiklanan. Laman ini menggunakan Google Analytics untuk memahami penggunaan laman secara agregat (contohnya bilangan pelawat, halaman yang dibaca dan anggaran lokasi pada peringkat negara atau negeri). Data ini tidak digunakan untuk mengenal pasti individu. Walau bagaimanapun, kandungan yang dipaparkan daripada pihak ketiga (seperti Google Fonts, TikTok, Facebook, Instagram dan YouTube) mungkin mengumpul data mengikut dasar privasi masing-masing.
+Laman ini menyimpan kod kempen UTM ringkas dalam sesi pelayar untuk merekod sumber pertanyaan apabila anda menghantar borang atau meminta laporan. Maklumat hubungan tidak dihantar sebagai parameter acara Google Analytics. Laman ini tidak menggunakan kuki pengiklanan. Laman ini menggunakan Google Analytics untuk memahami penggunaan laman secara agregat (contohnya bilangan pelawat, halaman yang dibaca dan anggaran lokasi pada peringkat negara atau negeri). Data ini tidak digunakan untuk mengenal pasti individu. Walau bagaimanapun, kandungan yang dipaparkan daripada pihak ketiga (seperti Google Fonts, TikTok, Facebook, Instagram dan YouTube) mungkin mengumpul data mengikut dasar privasi masing-masing.
 
 ## 5. Penyimpanan dan keselamatan
 
