@@ -1,24 +1,10 @@
 /* ===== Jejak lead WhatsApp =====
    Setiap klik ke WhatsApp dihantar ke Google Analytics sebagai acara "whatsapp_klik".
    Topik & sumber dibaca dari tag selepas # dalam pautan (pelanggan tak nampak), cth "#Astute · Grow". */
-function amWaTrack(url) {
-  try {
-    var u = new URL(url, location.href);
-    if (!/(^|\.)wa\.me$|whatsapp\.com$/.test(u.hostname) || u.pathname === '/') return; // bukan butang kongsi
-    var tag = decodeURIComponent(u.hash.slice(1)) || 'Tiada tag';
-    var p = tag.split(' · ');
-    if (window.gtag) gtag('event', 'whatsapp_klik', { topik: p[0], sumber: p[1] || '', tag_wa: tag, halaman: location.pathname, transport_type: 'beacon' });
-  } catch (e) {}
-}
+function amWaTrack(url, appointment) { window.AMTracking?.whatsapp(url, appointment); }
 document.addEventListener('click', function (e) {
   var a = e.target.closest && e.target.closest('a[href*="wa.me/"], a[href*="api.whatsapp.com/"]');
-  if (a) amWaTrack(a.href);
-}, true);
-
-/* ===== Jejak penggunaan kalkulator: acara "kalkulator_kira" ===== */
-document.addEventListener('submit', function (e) {
-  if (location.pathname.indexOf('/kalkulator') !== 0 || !e.target.closest('form')) return;
-  if (window.gtag) gtag('event', 'kalkulator_kira', { kalkulator: location.hash.slice(1) || 'persaraan' });
+  if (a) amWaTrack(a.href, a.dataset.am === 'appointment_click');
 }, true);
 
 /* abdulmuiz.my — skrip laman. Tetapan hubungan & media sosial kini di _config.yml */
@@ -124,7 +110,7 @@ document.addEventListener('submit', function (e) {
         try {
           const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: d });
           const j = await r.json();
-          if (j.success) { f.reset(); msg.textContent = 'Terima kasih! Saya akan menghubungi anda secepat mungkin.'; return; }
+          if (r.ok && j.success) { window.AMTracking?.contactLead(); f.reset(); msg.textContent = 'Terima kasih! Saya akan menghubungi anda secepat mungkin.'; return; }
           throw new Error();
         } catch (err) { msg.textContent = 'Maaf, borang gagal dihantar. Sila WhatsApp saya terus.'; return; }
       }
@@ -340,7 +326,7 @@ document.querySelectorAll('.ask-form').forEach(function (f) {
 document.querySelectorAll('.share').forEach(function (box) {
   var url = box.dataset.url, title = box.dataset.title, tip = box.querySelector('.share-tip');
   var e = encodeURIComponent;
-  function u(src) { return url + '?utm_source=' + src + '&utm_medium=share'; }
+  function u(src) { return url + '?utm_source=' + src + '&utm_medium=social&utm_campaign=article_share'; }
   var links = {
     whatsapp: 'https://wa.me/?text=' + e(title + '\n' + u('whatsapp')),
     facebook: 'https://www.facebook.com/sharer/sharer.php?u=' + e(u('facebook')),
@@ -380,3 +366,4 @@ document.querySelectorAll('.share').forEach(function (box) {
     });
   });
 });
+

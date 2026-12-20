@@ -5,7 +5,7 @@ import {retirementReport,nextSteps} from './retirement-report.js';
 const el=id=>document.getElementById('rp-'+id);
 const data=JSON.parse(el('data').textContent);
 const form=el('form');
-const track=event=>window.gtag?.('event',event);
+const track=event=>window.AMTracking?.calc(event,'persaraan');
 const rm=(v,d=0)=>v===null?'—':(v<0?'−':'')+'RM'+Math.abs(v).toLocaleString('en-MY',{minimumFractionDigits:d,maximumFractionDigits:d});
 const cents=v=>rm(v,2);
 const pct=v=>v===null?'Tidak terpakai':v<100&&v>=99.95?'<100%':Number(v.toFixed(1))+'%';
@@ -287,12 +287,13 @@ el('transfer').onclick=()=>{
     handoff(x,out,sessionStorage);
     sessionStorage.setItem('am.transfer.time',String(Date.now()));
   }catch{el('error').textContent='Pelan tidak dapat dipindahkan. Buka kalkulator melalui pautan di bawah.';return}
+  track('calculator_cross_navigation');
   location.hash='pelaburan';
 };
 const resetReport=bindReport(el,async name=>{
   const x=read();
   return retirementReport(x,calculate(x),name,el('mode').selectedIndex===1);
-});
+},()=> 'persaraan');
 function update(submitted=false){
   resetReport();
   el('generate').disabled=true;
@@ -308,7 +309,7 @@ function update(submitted=false){
     el('results').hidden=el('lower').hidden=el('cross').hidden=false;
     el('status').textContent=submitted?'Analisis dikemas kini. Sasaran keseluruhan '+cents(y.target):'';
     if(submitted){
-      track('calculator_analysis_view');
+      window.AMTracking?.complete('persaraan');
       el('results').focus();
       el('results').scrollIntoView({block:'start'});
     }
@@ -323,8 +324,7 @@ function update(submitted=false){
     }
   }
 }
-function start(){if(!started){started=true;track('calculator_start')}}
-let started=false;
+function start(){window.AMTracking?.start('persaraan')}
 form.addEventListener('input',e=>{
   start();
   const key=e.target.id.slice(3);
@@ -340,10 +340,10 @@ el('adopt').onclick=()=>{
   el('E').value=benchmark();
   el('E').dispatchEvent(new Event('input',{bubbles:true}));
 };
-form.onsubmit=e=>{e.preventDefault();start();track('calculator_calculate');update(true)};
-form.onreset=()=>setTimeout(()=>{el('person').value='';started=false;selectedYears=null;update()},0);
+form.onsubmit=e=>{e.preventDefault();start();update(true)};
+form.onreset=()=>setTimeout(()=>{el('person').value='';selectedYears=null;update()},0);
 document.querySelector('.rp-links').onclick=e=>{if(e.target.closest('a'))track('calculator_cross_navigation')};
-el('generate').addEventListener('click',()=>track('report_request'));
-function enter(){if(location.hash==='#persaraan'){track('calculator_view');update()}}
+function enter(){if(location.hash==='#persaraan'){update()}}
 window.addEventListener('hashchange',enter);
 enter();
+

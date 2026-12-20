@@ -68,7 +68,7 @@ const inputs=[
  field('path','Senario pasaran','recovery',[['rising','Meningkat'],['falling','Menurun'],['recovery','Jatuh & pulih']]),
  common+field('count','Bilangan pilihan',3,[2,3,4,5].map(x=>[x,x]))];
 let current=0,model,target=null;
-const clear=bindReport(el,async name=>report(model,name,el('notice').textContent));
+const clear=bindReport(el,async name=>report(model,name,el('notice').textContent),()=>ids[current]);
 const forms=[],tabs=[];
 function activate(i){
   closeHelp();current=i;
@@ -78,14 +78,15 @@ function activate(i){
     forms[j].parentElement.hidden=i!==j;
   });
   update();
+  if(location.hash==='#pelaburan')window.AMTracking?.view(ids[i]);
 }
 titles.forEach((title,i)=>{
   const tab=document.createElement('button');
   tab.textContent=title;tab.id='iv-tab'+i;tab.role='tab';tab.setAttribute('aria-controls','iv-view'+i);
-  tab.onclick=()=>activate(i);
+  tab.onclick=()=>{if(i!==current)window.AMTracking?.calc('calculator_select',ids[i]);activate(i)};
   tab.onkeydown=e=>{
     const j={ArrowRight:(i+1)%3,ArrowLeft:(i+2)%3,Home:0,End:2}[e.key];
-    if(j!=null){e.preventDefault();activate(j);tabs[j].focus()}
+    if(j!=null){e.preventDefault();if(j!==current)window.AMTracking?.calc('calculator_select',ids[j]);activate(j);tabs[j].focus()}
   };
   tabs.push(tab);el('tabs').append(tab);
   const panel=document.createElement('div');
@@ -96,12 +97,13 @@ titles.forEach((title,i)=>{
   el('panels').append(panel);
   const f=panel.querySelector('form');forms.push(f);
   f.oninput=e=>{
+    window.AMTracking?.start(ids[i]);
     const t=e.target;
     if(t.dataset.key)f.elements[t.dataset.key].value=t.value;
     update();
   };
   f.onreset=()=>{if(i===0)target=null;queueMicrotask(update)};
-  f.onsubmit=e=>{e.preventDefault();update();if(model){const results=f.nextElementSibling.firstElementChild;results.tabIndex=-1;results.focus();results.scrollIntoView({block:'center'});window.gtag?.('event','calculator_calculate',{calculator:ids[i]})}};
+  f.onsubmit=e=>{e.preventDefault();window.AMTracking?.start(ids[i]);update();if(model){const results=f.nextElementSibling.firstElementChild;results.tabIndex=-1;results.focus();results.scrollIntoView({block:'center'});window.AMTracking?.complete(ids[i])}};
   for(const arrows of f.querySelectorAll('.iv-arrows')){
     const input=arrows.previousElementSibling;
     for(const btn of arrows.children)btn.onclick=()=>step(input,Number(btn.dataset.dir));
@@ -269,3 +271,4 @@ function route(){
 }
 window.addEventListener('hashchange',route);
 activate(0);route();
+

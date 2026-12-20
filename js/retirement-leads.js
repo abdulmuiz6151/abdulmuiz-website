@@ -22,7 +22,7 @@ const TINDAKAN={save:['memuat turun','Muat turun PDF percuma →','Muat turun PD
   print:['mencetak','Cetak laporan →','Tetingkap cetak telah dibuka. Jika tiada, tekan butang di bawah.','Cetak semula'],
   share:['berkongsi','Teruskan →','Tekan butang di bawah untuk berkongsi PDF anda.','Kongsi PDF']};
 const form=$('am-form'),err=$('am-err'),cc=$('am-cc'),box=$('am-ccbox'),q=$('am-ccq'),list=$('am-cclist');
-let kod=negara[0],pre,action,btn,dibuka=0;
+let kod=negara[0],pre,action,btn,dibuka=0,submitting=false;
 const unlocked=new Set();
 
 // ---------- Pilih kod negara (boleh taip untuk cari, cth. "mal") ----------
@@ -49,6 +49,7 @@ pilihKod(negara[0]);
 
 // ---------- Buka borang apabila Muat turun / Cetak / Kongsi ditekan ----------
 function bukaBorang(p,a,b){
+  if(submitting)return;
   pre=p;action=a;btn=b;
   const [kata,label]=TINDAKAN[a];
   dialog.querySelector('.am-tag').textContent='LAPORAN '+SUBJEK[p].toUpperCase()+' · PERCUMA';
@@ -62,6 +63,7 @@ function bukaBorang(p,a,b){
   if(s.emel&&!$('am-emel').value)$('am-emel').value=s.emel;
   dibuka=Date.now();
   dialog.showModal();dialog.scrollTop=0;
+  window.AMTracking?.calc('lead_form_open',document.getElementById(p+'-save')?.dataset.analyticsCalculator,a);
   ($('am-nama').value?$('am-tel').value?$('am-setuju'):$('am-tel'):$('am-nama')).focus();
 }
 for(const p of ['rp','iv','kw','pc'])for(const a of ['save','print','share']){
@@ -76,7 +78,7 @@ for(const p of ['rp','iv','kw','pc'])for(const a of ['save','print','share']){
 }
 
 form.addEventListener('submit',async e=>{
-  e.preventDefault();err.textContent='';
+  e.preventDefault();if(submitting)return;err.textContent='';
   const nama=$('am-nama').value.trim().replace(/\s+/g,' ');
   const tel=semakTelefon(kod.k,$('am-tel').value);
   const emel=$('am-emel').value.trim();
@@ -87,6 +89,10 @@ form.addEventListener('submit',async e=>{
   else if(salahEmel){salah=salahEmel;fokus='am-emel'}
   else if(!$('am-setuju').checked){salah='Sila tandakan persetujuan Notis Privasi untuk menerima laporan.';fokus='am-setuju'}
   if(salah){err.textContent=salah;$(fokus).focus();return}
+  submitting=true;
+  const reportSave=document.getElementById(pre+'-save');
+  const reportId=reportSave?.dataset.analyticsCalculator, reportHref=reportSave?.getAttribute('href');
+  const reportAction=action;
   $('am-submit').disabled=true;$('am-submit').textContent='Sebentar…';
   try{localStorage.setItem('am_lead',JSON.stringify({nama,kod:kod.r,telefon:$('am-tel').value.trim(),emel}))}catch{}
   if(api){
@@ -94,10 +100,15 @@ form.addEventListener('submit',async e=>{
       const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),6000);
       const r=await fetch(api,{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json'},body:JSON.stringify({nama,telefon:tel.nombor,emel,setuju:true,sumber:SUMBER[pre],halaman:location.pathname+'#'+(location.hash.slice(1)||SUBJEK[pre].toLowerCase()),laman_web:$('am-web').value,masa:Date.now()-dibuka})});
       clearTimeout(t);
-      if(r.status===400){const d=await r.json().catch(()=>({}));err.textContent=d.ralat||'Maklumat tidak sah. Sila semak semula.';$('am-submit').disabled=false;$('am-submit').textContent=TINDAKAN[action][1];return}
-      if(r.ok)window.gtag?.('event','lead_borang',{kalkulator:SUBJEK[pre].toLowerCase()});
+      if(r.status===400){submitting=false;const d=await r.json().catch(()=>({}));err.textContent=d.ralat||'Maklumat tidak sah. Sila semak semula.';$('am-submit').disabled=false;$('am-submit').textContent=TINDAKAN[action][1];return}
+      // The Worker returns created:true only after a new D1 row exists.
+      const response=await r.json().catch(()=>null);
+      if(r.ok&&response?.created===true)window.AMTracking?.calc('lead_borang',reportId,reportAction);
     }catch{/* Rangkaian gagal: jangan halang pelanggan daripada laporan. */}
   }
+  submitting=false;
+  // Do not accidentally unlock a different report if the calculator changed during the request.
+  if(!reportHref||reportSave.getAttribute('href')!==reportHref){dialog.close();return}
   selesai();
 });
 
@@ -108,7 +119,7 @@ function selesai(){
   const retry=$('am-retry');
   $('am-done-msg').textContent=pesan;retry.textContent=ulang;
   if(action==='save'){retry.href=href;retry.download=save.download}else retry.removeAttribute('href');
-  retry.onclick=action==='save'?null:ev=>{ev.preventDefault();const b=btn;dialog.close();b.click()};
+  retry.onclick=action==='save'?()=>window.AMTracking?.calc('laporan_pdf_muat_turun',save.dataset.analyticsCalculator,'save'):ev=>{ev.preventDefault();const b=btn;dialog.close();b.click()};
   $('am-title').hidden=$('am-lead-request').hidden=true;$('am-done').hidden=false;
   dialog.scrollTop=0;$('am-done').querySelector('h2').focus();
   if(action==='save')save.click();
@@ -116,3 +127,4 @@ function selesai(){
   if(action==='print'){const b=btn;dialog.close();b.click()}
 }
 dialog.querySelector('.am-exit').onclick=()=>dialog.close();
+

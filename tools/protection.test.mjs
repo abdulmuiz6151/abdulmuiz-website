@@ -34,7 +34,8 @@ test('routing regression through hub and all four routes',()=>{
    for(const [k,p] of Object.entries(panels))assert.equal(p.hidden,k!==id,k+' '+hash);
  }
 });
-test('report lead gate registers CAL04, validates form ID, no financial values in form URL',()=>{const s=read('js/retirement-leads.js');assert.match(s,/#rp-save,#iv-save,#kw-save,#pc-save/);assert.match(s,/save.id==='pc-save'\?'perlindungan'/);assert.match(s,/save.id==='pc-save'\)\&\&data.payload\?\.formId!==formId/);assert.match(s,/frame.src=origin\+'\/embed\/'\+formId\+'\?hideTitle=1&transparentBackground=1&alignLeft=1&dynamicHeight=1'/)});
+test('native report lead gate covers CAL04 and sends no financial inputs',()=>{const s=read('js/retirement-leads.js');assert.match(s,/for\(const p of \['rp','iv','kw','pc'\]\)/);assert.match(s,/pc:'PDF Kalkulator Perlindungan'/);assert.match(s,/r.ok&&response\?\.created===true/);const body=s.match(/body:JSON.stringify\(\{([^}]+)\}\)/)[1];assert.doesNotMatch(body,/salary|balance|expenses|cash|income|investment|amount/);});
 test('reject fractional cents and amounts beyond cent precision',()=>{
   for(const cash of [0.123,'0.123','80000000000000.01'])assert.throws(()=>base({cash}));
 });
+
