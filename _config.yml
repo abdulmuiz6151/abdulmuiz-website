@@ -1,9 +1,18 @@
 # ===== Tetapan utama laman (edit di sini) =====
 title: "Abdul Mu'iz"
 tagline: "Your Financial Knowledge Hub"
-description: "Hab ilmu kewangan dalam Bahasa Melayu: pelaburan unit amanah, perlindungan takaful, i-Lindung KWSP dan persediaan persaraan, diterangkan dengan mudah."
+description: "Ilmu pelaburan unit amanah, persaraan, KWSP i-Invest dan takaful bersama Abdul Muiz. Fokus Wilayah Utara Malaysia dan Lembah Klang."
 url: "https://abdulmuiz.my"
 baseurl: ""
+service_area:
+  - Pulau Pinang
+  - Perak
+  - Kedah
+  - Perlis
+  - Kuala Lumpur
+  - Putrajaya
+  - Selangor
+service_area_label: "Wilayah Utara (Pulau Pinang, Perak, Kedah, Perlis) serta Lembah Klang (Kuala Lumpur, Putrajaya, Selangor)"
 lang: ms
 locale: ms_MY
 timezone: Asia/Kuala_Lumpur
