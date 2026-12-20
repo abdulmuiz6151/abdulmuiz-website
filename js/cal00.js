@@ -18,6 +18,7 @@
       (protection ? protectionPanel : kwsp ? document.getElementById("kwsp-planner") : investing ? document.getElementById("investment") : planner).focus({preventScroll:true});
       window.scrollTo({top:0,behavior:'instant'});
     }
+    window.AMTracking?.view();
     tools.hidden = planning || !cards.some(a => a.hash === location.hash);
     if (!tools.hidden) {
       tools.focus({preventScroll:true});
@@ -29,9 +30,8 @@
   window.addEventListener('load', () => {
     if (!tools.hidden && tools.contains(document.activeElement)) tools.scrollIntoView({behavior:'instant'});
   });
-  window.gtag?.('event', 'calculator_hub_view');
   cards.forEach(a => a.addEventListener('click', () => {
-    window.gtag?.('event', 'calculator_select', {calculator:a.dataset.select});
+    window.AMTracking?.calc('calculator_select', a.dataset.select === 'pelaburan' ? window.AMTracking.investmentId() : a.dataset.select);
     if (a.hash === location.hash) show();
   }));
 })();

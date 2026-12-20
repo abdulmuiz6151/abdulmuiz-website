@@ -55,23 +55,26 @@ function pdf(pages){
   write('trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF');
   return new Blob(chunks,{type:'application/pdf'});
 }
-export function bindReport(el,build){
+export function bindReport(el,build,getCalculator=()=>window.AMTracking?.active()){
   let version=0,url,file;
   const reset=()=>{
     version++;
     if(url)URL.revokeObjectURL(url);
     url=file=null;
     el('save').removeAttribute('href');
+    delete el('save').dataset.analyticsCalculator;
     el('ready').hidden=true;
     el('pages').replaceChildren();
     el('feedback').textContent='';
   };
   el('person').oninput=reset;
-  const kalk=()=>(location.hash.slice(1)||'persaraan');
-  el('save').addEventListener('click',()=>{if(el('save').href)window.gtag?.('event','laporan_pdf_muat_turun',{kalkulator:kalk()})});
+  const reportId=()=>el('save').dataset.analyticsCalculator;
+  const track=(event,id,action)=>window.AMTracking?.calc(event,id,action);
+  el('save').addEventListener('click',()=>{if(el('save').getAttribute('href'))track('laporan_pdf_muat_turun',reportId(),'save')});
   el('generate').onclick=async()=>{
     if(el('person').value.trim().length<2){el('feedback').textContent='Sila tulis nama anda dahulu.';el('person').focus();return}
-    reset();const id=version;
+    reset();const id=version,calculator=getCalculator();
+    track('report_request',calculator);
     el('feedback').textContent='Menjana laporan…';
     try{
       const {pages,filename}=await build(el('person').value.trim());
@@ -79,7 +82,7 @@ export function bindReport(el,build){
       const blob=pdf(pages);
       url=URL.createObjectURL(blob);
       el('save').href=url;el('save').download=filename;
-      window.gtag?.('event','laporan_pdf_jana',{kalkulator:kalk()});
+      el('save').dataset.analyticsCalculator=calculator;
       for(const [i,page] of pages.entries()){
         const img=new Image();img.alt='Halaman '+(i+1);img.src=page.preview;el('pages').append(img);
       }
@@ -89,13 +92,15 @@ export function bindReport(el,build){
       el('guide').textContent=supported?'Pilih WhatsApp atau e-mel dalam menu kongsi jika tersedia. Semak penerima sebelum menghantar.':'Untuk WhatsApp atau e-mel, muat turun PDF dan lampirkan fail dalam aplikasi anda.';
       el('ready').hidden=false;
       el('feedback').textContent='Laporan siap. Leret untuk melihat semua halaman.';
+      track('laporan_pdf_jana',calculator);
     }catch{if(id===version)el('feedback').textContent='Laporan gagal dijana. Semak input dan sambungan, kemudian cuba lagi.'}
   };
   el('share').onclick=async()=>{
-    try{await navigator.share({files:[file]})}catch(e){if(e.name!=='AbortError')el('feedback').textContent='Muat turun PDF dan lampirkan secara manual.'}
+    const calculator=reportId();
+    try{await navigator.share({files:[file]});track('report_share',calculator,'share')}catch(e){if(e.name!=='AbortError')el('feedback').textContent='Muat turun PDF dan lampirkan secara manual.'}
   };
   el('print').onclick=async()=>{
-    const id=version,paper=el('pages').cloneNode(true);paper.id='rp-paper';
+    const id=version,calculator=reportId(),paper=el('pages').cloneNode(true);paper.id='rp-paper';
     document.body.append(paper);
     try{
       // Wait for valid JPEGs without pinning every A4 page in the decode cache.
@@ -110,7 +115,9 @@ export function bindReport(el,build){
       document.body.classList.add('rp-printing');
       window.addEventListener('afterprint',()=>{paper.remove();document.body.classList.remove('rp-printing')},{once:true});
       window.print();
+      track('report_print',calculator,'print');
     }catch{paper.remove();document.body.classList.remove('rp-printing');el('feedback').textContent='Muat turun PDF untuk mencetak.'}
   };
   return reset;
 }
+

@@ -21,7 +21,7 @@ let current;
 const resetReport=bindReport($,async(name)=>{
  if(!current)throw new Error('Sila kira semula.');
  return report(current,name,$('notice').textContent);
-});
+},()=> 'perlindungan');
 const sections=[['hibah','Hibah Takaful'],['illness','Critical Illness'],['emergency','Dana Kecemasan']];
 const stat=(label,value,tip)=>'<div class="pc-stat">'+help(tip)+'<span>'+label+'</span><strong>'+rm(value)+'</strong></div>';
 function results(){
@@ -39,8 +39,8 @@ function results(){
   $('error').textContent='';$('generate').disabled=false;
  }catch(e){$('error').textContent=e.message;}
 }
-form.addEventListener('submit',e=>{e.preventDefault();results();(current?root:$('error')).focus()});
-form.addEventListener('input',results);
+form.addEventListener('submit',e=>{e.preventDefault();window.AMTracking?.start('perlindungan');results();if(current&&!$('generate').disabled)window.AMTracking?.complete('perlindungan');(current?root:$('error')).focus()});
+form.addEventListener('input',()=>{window.AMTracking?.start('perlindungan');results()});
 form.addEventListener('reset',()=>{resetReport();setTimeout(results,0)});
 const tip=document.createElement('div');tip.id='pc-tip';tip.setAttribute('role','tooltip');tip.hidden=true;document.body.append(tip);let anchor;
 function hide(){anchor?.removeAttribute('aria-describedby');anchor=null;tip.hidden=true}
@@ -53,3 +53,4 @@ section.addEventListener('click',e=>{const a=e.target.closest('[data-help]');if(
 window.addEventListener('scroll',hide,{capture:true,passive:true});document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
 window.addEventListener('hashchange',()=>{hide();resetReport()});
 results();
+

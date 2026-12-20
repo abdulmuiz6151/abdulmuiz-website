@@ -90,7 +90,7 @@ const resetReport=bindReport(el,async(name)=>{
  const m=current,l=m.last,notice=$('notice').textContent;
  const facts=['Umur '+m.x.age+' → '+m.x.retire,'Baki awal '+rm(m.x.balance),'Gaji '+rm(m.x.salary),'Kenaikan '+pct(m.x.raise),'Caruman '+pct(m.x.employee)+' + '+pct(m.x.employer),'Dividen '+pct(m.x.dividend),'Pulangan kasar '+pct(m.x.returnRate),'Awal '+rm(m.x.initial),'Tambahan '+rm(m.x.annual)+'/tahun, '+m.x.frequency+' kali/tahun selama '+m.x.period+' tahun','Caj awal '+m.x.entry+'%, tambahan '+m.x.top+'%, tahunan '+m.x.annualFee+'%, pertukaran '+m.x.switchFee+'% (tahun '+m.x.switchYear+')','Pindahan '+m.cycles+' pusingan','Simpanan Asas 2027 tetap'];
  return report({id:'cal03-kwsp',title:'CAL-03 · Pelaburan KWSP',metrics:[['Nilai pelaburan',rm(l.value)],['Modal terkumpul',rm(l.capital)],['Baki KWSP model',rm(l.balance)],['KWSP tanpa pindahan',rm(l.base)],['Jumlah KWSP + dana',rm(l.combined),'ROI dana terkumpul '+pct(l.roi)]],facts,take:'Perbezaan berbanding kekal dalam KWSP: '+signed(l.combined-l.base)+'. Tidak dijamin.',canvas:chart(m),legend:'Biru: KWSP tanpa pindahan · Emas: baki KWSP + dana',notes:['Jadual 1 Januari 2027 kekal sebagai andaian. Minimum model RM1,000 setiap pindahan. Caruman dianggarkan pada akhir bulan dan pindahan pada awal tempoh. Sila sahkan kelayakan sebenar di i-Akaun.','Had tahunan ialah senario alternatif pindahan maksimum setiap suku, bermula daripada baki pembukaan tahun pelan pilihan.','Baki akaun lain tidak termasuk. Umur 55: pindahan SPA berhenti; caruman baharu masuk Akaun Emas. ROI terkumpul bukan kadar tahunan.','Caj nominal terkumpul '+rm(m.fees)+'.'],tables:[['Caruman dan kelayakan',[['Tahun','Umur','Gaji','Caruman','Maks. tahunan'],...m.rows.map(r=>values(r).slice(0,5))]],['Modal & baki',[['Tahun','Pindahan','Modal','Baki KWSP'],...m.rows.map(r=>[r.year,rm(r.paid),rm(r.capital),rm(r.balance)])]],['Prestasi',[['Tahun','Nilai dana','ROI','Tanpa pindahan','KWSP + dana'],...m.rows.map(r=>[r.year,rm(r.value),pct(r.roi),rm(r.base),rm(r.combined)])]]]},name,notice);
-});
+},()=> 'kwsp');
 function inputs(){
  return Object.fromEntries(Object.keys(DEFAULT).map(k=>{
    const input=form.elements[k];
@@ -119,8 +119,8 @@ function update(){
   $('chart').append(chart(m));$('error').textContent='';$('generate').disabled=false;
  }catch(e){$('error').textContent=e.message}
 }
-form.addEventListener('submit',e=>{e.preventDefault();update();(current?root:$('error')).focus()});
-form.addEventListener('input',e=>{if(e.target===$('raise-slider'))form.elements.raise.value=e.target.value;update()});
+form.addEventListener('submit',e=>{e.preventDefault();window.AMTracking?.start('kwsp');update();if(current&&!$('generate').disabled)window.AMTracking?.complete('kwsp');(current?root:$('error')).focus()});
+form.addEventListener('input',e=>{window.AMTracking?.start('kwsp');if(e.target===$('raise-slider'))form.elements.raise.value=e.target.value;update()});
 // Run only after the browser restores the native input defaults.
 form.addEventListener('reset',()=>{
  resetReport();
@@ -148,3 +148,4 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')hideTip()});window.a
  else showTip(anchor);
 },{capture:true,passive:true});window.addEventListener('hashchange',()=>{hideTip();resetReport()});
 update();
+
