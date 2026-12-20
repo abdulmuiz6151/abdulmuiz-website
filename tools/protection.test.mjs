@@ -22,17 +22,22 @@ test('fractional duration rejected',()=>assert.throws(()=>base({years:2.5})));
 test('unsafe arithmetic rejected',()=>assert.throws(()=>base({expenses:Number.MAX_SAFE_INTEGER})));
 test('analysis dynamic and no combined target',()=>{const s=describe(base()).join(' ');assert.match(s,/RM200,000/);assert.match(s,/RM70,000/);assert.match(s,/RM18,000/);assert.doesNotMatch(s,/RM288,000/)});
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
-test('all three CAL04 entry points reference canonical route',()=>{assert.match(read('index.html'),/href="\/kalkulator\/#perlindungan"/);assert.match(read('_data/cal00.yml'),/link: perlindungan/);assert.match(read('_data/navigation.yml'),/Perlindungan Kewangan, \/kalkulator\/#perlindungan/);assert.match(read('kalkulator/index.html'),/include protection.html/)});
-test('routing regression through hub and all four routes',()=>{
- const panels=Object.fromEntries(['ch-tools','retirement','investment','kwsp-planner','protection'].map(id=>[id,{hidden:true,focus(){},scrollIntoView(){},contains(){return false}}]));const hub={hidden:false},callbacks={};const location={hash:''};
- const cards=['persaraan','pelaburan','kwsp','perlindungan'].map(key=>({hash:'#'+key,dataset:{select:key},addEventListener(){}}));
- const document={getElementById:id=>panels[id],querySelector:()=>null,querySelectorAll:s=>s==='[data-select]'?cards:[hub]};
- const window={addEventListener:(key,fn)=>callbacks[key]=fn,scrollTo(){}};
- vm.runInNewContext(read('js/cal00.js'),{window,document,location});
- for(const [hash,id] of [['#persaraan','retirement'],['#pelaburan','investment'],['#kwsp','kwsp-planner'],['#perlindungan','protection'],['','']]){
-   location.hash=hash;callbacks.hashchange();assert.equal(hub.hidden,!!id);
-   for(const [k,p] of Object.entries(panels))assert.equal(p.hidden,k!==id,k+' '+hash);
+test('all three CAL04 entry points use canonical route',()=>{
+ assert.match(read('index.html'),/href="\/kalkulator\/perlindungan-kewangan\/"/);
+ assert.match(read('_data/cal00.yml'),/url: \/kalkulator\/perlindungan-kewangan\//);
+ assert.match(read('_data/navigation.yml'),/Perlindungan Kewangan, \/kalkulator\/perlindungan-kewangan\//);
+ assert.match(read('kalkulator/perlindungan-kewangan/index.html'),/include protection.html/);
+});
+test('all historic hub links route to the standalone calculators without losing UTMs',()=>{
+ const routes={'#persaraan':'persaraan','#pelaburan':'pertumbuhan-pelaburan','#kwsp':'pelaburan-kwsp','#perlindungan':'perlindungan-kewangan'};
+ for(const [hash,slug] of Object.entries(routes)){
+  const calls=[],location={hash,pathname:'/kalkulator/',search:'?utm_source=test',replace:url=>calls.push(url)};
+  vm.runInNewContext(read('js/cal00.js'),{location,document:{},window:{}});
+  assert.deepEqual(calls,['/kalkulator/'+slug+'/?utm_source=test']);
  }
+ const location={hash:'#kwsp',pathname:'/kalkulator/persaraan/',replace:()=>assert.fail('standalone must not redirect')};
+ const document={querySelector:()=>null,querySelectorAll:()=>[]};
+ vm.runInNewContext(read('js/cal00.js'),{location,document,window:{}});
 });
 test('native report lead gate covers CAL04 and sends no financial inputs',()=>{const s=read('js/retirement-leads.js');assert.match(s,/for\(const p of \['rp','iv','kw','pc'\]\)/);assert.match(s,/pc:'PDF Kalkulator Perlindungan'/);assert.match(s,/r.ok&&response\?\.created===true/);const body=s.match(/body:JSON.stringify\(\{([^}]+)\}\)/)[1];assert.doesNotMatch(body,/salary|balance|expenses|cash|income|investment|amount/);});
 test('reject fractional cents and amounts beyond cent precision',()=>{

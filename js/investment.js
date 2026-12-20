@@ -5,6 +5,7 @@ import {report} from './investment-report.js';
 const el=id=>document.getElementById('iv-'+id);
 const titles=['Compound Growth Simulator','Dollar Cost Averaging (DCA)','Investment Comparison Simulator'];
 const ids=['compound','dca','comparison'];
+const isInvestmentPage=()=>/^\/kalkulator\/pertumbuhan-pelaburan\/?$/.test(location.pathname)||location.hash==='#pelaburan';
 const colors=['#084381','#b35b00','#08704a','#873d9a','#a92038','#475467'];
 const fmt=(n,d=2)=>n==null?'N/A':n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 const rm=n=>'RM'+fmt(n), pct=n=>n==null?'N/A':fmt(n)+'%';
@@ -78,7 +79,7 @@ function activate(i){
     forms[j].parentElement.hidden=i!==j;
   });
   update();
-  if(location.hash==='#pelaburan')window.AMTracking?.view(ids[i]);
+  if(isInvestmentPage())window.AMTracking?.view(ids[i]);
 }
 titles.forEach((title,i)=>{
   const tab=document.createElement('button');
@@ -253,7 +254,7 @@ function update(){
 function route(){
   closeHelp();
   clear();
-  if(location.hash!=='#pelaburan')return;
+  if(!isInvestmentPage())return;
   try{
     const time=Number(sessionStorage.getItem('am.transfer.time'));
     if(!time)return;

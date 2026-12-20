@@ -1,0 +1,46 @@
+<dialog id="am-lead" aria-labelledby="am-title">
+
+<div class="am-layout">
+<div class="am-portrait"><img src="/assets/retirement/muiz-welcome.webp" alt="Abdul Mu’iz"><div class="am-bio"><b>abdulmuiz.my</b><small>GROW &nbsp; ◆ &nbsp; SECURE &nbsp; ◆ &nbsp; PROTECT</small></div></div>
+<div class="am-info">
+<div class="am-tag">LAPORAN PERSARAAN · PERCUMA</div>
+
+<h2 id="am-title">Laporan anda sudah siap</h2>
+<div id="am-lead-request">
+<p class="am-intro">Lengkapkan maklumat di bawah untuk <span id="am-act">memuat turun</span> laporan PDF percuma anda.</p>
+<form id="am-form" novalidate autocomplete="on">
+<label for="am-nama">Nama penuh <b aria-hidden="true">*</b></label>
+<input id="am-nama" name="name" type="text" autocomplete="name" maxlength="56" placeholder="Nama anda" required>
+<label for="am-tel">No. WhatsApp <b aria-hidden="true">*</b></label>
+<div class="am-phone">
+<button type="button" id="am-cc" aria-haspopup="listbox" aria-expanded="false" aria-label="Kod negara">+60</button>
+<input id="am-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" placeholder="012-345 6789" required>
+</div>
+<div id="am-ccbox" hidden>
+<input id="am-ccq" type="search" autocomplete="off" placeholder="Taip nama negara, cth. Mal" aria-label="Cari negara">
+<ul id="am-cclist" role="listbox" aria-label="Senarai negara"></ul>
+</div>
+<label for="am-emel">E-mel <small>(pilihan)</small></label>
+<input id="am-emel" name="email" type="email" autocomplete="email" maxlength="120" placeholder="nama@contoh.com">
+<input id="am-web" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="am-trap">
+<label class="am-check"><input type="checkbox" id="am-setuju" required><span>Saya bersetuju Abdul Mu'iz menyimpan nama dan nombor saya untuk menghubungi saya tentang laporan ini, mengikut <a href="/notis-pdpa/" target="_blank" rel="noopener">Notis Privasi</a>.</span></label>
+<p id="am-err" role="alert"></p>
+<button class="am-gold" type="submit" id="am-submit">Muat turun PDF percuma →</button>
+</form>
+<small class="am-notice">Hanya nama, nombor dan e-mel anda disimpan. PDF dan angka kewangan kekal pada peranti anda.</small>
+</div>
+
+<div id="am-done" hidden>
+<h2 tabindex="-1">Terima kasih!</h2>
+<p id="am-done-msg">Muat turun PDF anda telah dimulakan. Jika fail tidak muncul, gunakan butang di bawah.</p>
+<a id="am-retry" class="am-gold">Muat turun semula ↓</a>
+<h2>Laporan ini membantu?</h2>
+<p>Jom ikuti saya untuk tip praktikal tentang persaraan, pelaburan dan perlindungan keluarga.</p>
+<a class="am-net" href="https://www.facebook.com/MuizAstute/" target="_blank" rel="noopener noreferrer">Ikuti di Facebook ↗</a>
+<a class="am-net" href="https://www.instagram.com/muiz.astutemr/" target="_blank" rel="noopener noreferrer">Ikuti di Instagram ↗</a>
+<a class="am-net" href="https://www.tiktok.com/@muiz.astute_marketingrep" target="_blank" rel="noopener noreferrer">Ikuti di TikTok ↗</a>
+</div>
+</div></div>
+<button class="am-exit" type="button" aria-label="Tutup">×</button>
+</dialog>
+<script type="module" src="/js/retirement-leads.js"></script>

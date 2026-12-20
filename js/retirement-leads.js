@@ -98,7 +98,7 @@ form.addEventListener('submit',async e=>{
   if(api){
     try{
       const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),6000);
-      const r=await fetch(api,{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json'},body:JSON.stringify({nama,telefon:tel.nombor,emel,setuju:true,sumber:SUMBER[pre],halaman:location.pathname+'#'+(location.hash.slice(1)||SUBJEK[pre].toLowerCase()),laman_web:$('am-web').value,masa:Date.now()-dibuka})});
+      const r=await fetch(api,{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json'},body:JSON.stringify({nama,telefon:tel.nombor,emel,setuju:true,sumber:SUMBER[pre],halaman:location.pathname,laman_web:$('am-web').value,masa:Date.now()-dibuka})});
       clearTimeout(t);
       if(r.status===400){submitting=false;const d=await r.json().catch(()=>({}));err.textContent=d.ralat||'Maklumat tidak sah. Sila semak semula.';$('am-submit').disabled=false;$('am-submit').textContent=TINDAKAN[action][1];return}
       // The Worker returns created:true only after a new D1 row exists.
