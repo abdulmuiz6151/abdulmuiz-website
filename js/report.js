@@ -19,15 +19,16 @@ export function sheet(){
   box(0,0,595,842,'#ffffff');
   // Notis hak cipta pada setiap halaman PDF (diluluskan Mu'iz, 18 Dis 2026).
   const copyright=()=>text('\u00a9 '+new Date().getFullYear()+' Abdul Mu\u2019iz Abu Bakar \u00b7 abdulmuiz.my \u00b7 Hak cipta terpelihara. Alat proprietari. Dilarang menyalin atau menerbitkan semula tanpa kebenaran bertulis.',297.5-262.5,831,6.5,'#5a6680',false,525,false,true);
-  function finish(link){
+  function discard(){canvas.width=canvas.height=1}
+  function finish(link,linkArea){
     copyright();
     const jpeg=canvas.toDataURL('image/jpeg',.92).split(',')[1];
     lines.forEach(l=>l.draw());
     const preview=canvas.toDataURL('image/jpeg',.94);
     canvas.width=canvas.height=1;
-    return {jpeg,preview,link,content:lines.map(l=>l.pdf).join('\n')};
+    return {jpeg,preview,link,linkArea,content:lines.map(l=>l.pdf).join('\n')};
   }
-  return {c,text,box,finish};
+  return {c,text,box,finish,discard};
 }
 function pdf(pages){
   const chunks=[],offsets=[0];let length=0;
@@ -41,10 +42,10 @@ function pdf(pages){
   obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
   obj(2,'<< /Type /Pages /Count '+pages.length+' /Kids ['+pages.map((_,i)=>(5+i*3)+' 0 R').join(' ')+'] >>');
   ['Helvetica','Helvetica-Bold'].forEach((font,i)=>obj(3+i,'<< /Type /Font /Subtype /Type1 /BaseFont /'+font+' >>'));
-  pages.forEach(({jpeg,content,link},i)=>{
+  pages.forEach(({jpeg,content,link,linkArea},i)=>{
     const id=5+i*3,bytes=Uint8Array.from(atob(jpeg),v=>v.charCodeAt(0));
     const commands='q 595 0 0 842 0 0 cm /Art Do Q\n'+content;
-    const annotation=link&&/^https:\/\/wa\.me\/\d+$/.test(link)?' /Annots [<< /Type /Annot /Subtype /Link /Rect [35 162 560 285] /Border [0 0 0] /A << /S /URI /URI ('+link+') >> >>]':'';
+    const annotation=link&&/^https:\/\/wa\.me\/\d+(\?text=[\w%.~-]+)?$/.test(link)?' /Annots [<< /Type /Annot /Subtype /Link /Rect [35 '+(842-linkArea[1])+' 560 '+(842-linkArea[0])+'] /Border [0 0 0] /A << /S /URI /URI ('+link+') >> >>]':'';
     obj(id,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> /XObject << /Art '+(id+1)+' 0 R >> >> /Contents '+(id+2)+' 0 R'+annotation+' >>');
     obj(id+1,'<< /Type /XObject /Subtype /Image /Width 1785 /Height 2526 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+bytes.length+' >>',bytes);
     obj(id+2,'<< /Length '+commands.length+' >>',commands);
