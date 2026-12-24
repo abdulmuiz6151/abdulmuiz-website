@@ -1,27 +1,20 @@
 import {snapshots,drawSnapshot} from './report-snapshots.js';
-import {sheet} from './report.js';
+import {framePage,finishClosing,frameAssets,renderPages,reportDates} from './report-frame.js';
 const navy='#05254a',gold='#ffc540',ink='#173752',pale='#edf5ff';
+const labels=[[/^Paparan/,'PAPARAN'],[/^Ringkasan/,'RINGKASAN'],[/^Unjuran|^Pertumbuhan|^Harga/,'GRAF'],[/^Jadual/,'JADUAL'],[/^Langkah/,'TINDAKAN']];
 export async function report(m,name,notice){
   const captures=snapshots(true);
-  const date=new Date().toISOString().slice(0,10);
-  const logo=new Image();logo.src='/assets/v2/am.webp';await logo.decode();
-  const sig=new Image();sig.src='/assets/brand/tandatangan-putih.webp';await sig.decode();
+  const {iso,display}=reportDates();
+  const assets=await frameAssets();
+  const pages=await renderPages(async total=>{
   const pages=[];
   let page,y;
   function start(title){
-    if(page)pages.push(page.finish());
-    page=sheet();
-    const {box,text,c}=page;
-    box(0,0,595,72,navy);box(0,72,595,3,gold);
-    c.drawImage(logo,32,15,54,42);
-    text('abdulmuiz.my',96,35,18,'#ffffff',true);
-    text('YOUR FINANCIAL KNOWLEDGE HUB',96,51,8,gold,true);
-    text(date,560,40,11,'#ffffff',false,135,true);
+    if(page)pages.push(total?page.finish():page.discard());
+    page=framePage({logo:assets.logo,code:'CAL-03',label:(labels.find(([r])=>r.test(title))||[0,'ANALISIS'])[1],date:display,number:pages.length+1,total});
+    const {text}=page;
     text(title,35,116,22,navy,true,525);
     text(m.title+'  /  '+(name||'Laporan peribadi'),35,139,11,ink,false,525);
-    box(35,788,525,2,gold);
-    text('CAL-03   /   abdulmuiz.my',35,813,10,ink,true);
-    text('Halaman '+(pages.length+1),559,813,10,ink,true,130,true);
     y=162;
   }
   function line(s,bold=false){
@@ -39,7 +32,7 @@ export async function report(m,name,notice){
   }
   for(const capture of captures){
     start('Paparan kalkulator / '+capture.title);
-    await drawSnapshot(capture,page);
+    if(total)await drawSnapshot(capture,page);
   }
   start('Ringkasan pelaburan');
   for(const [a,b,c,d] of m.metrics){
@@ -75,12 +68,11 @@ export async function report(m,name,notice){
     }
   }
   start('Langkah seterusnya');
-  line(m.take,true);line('Semak tempoh, kemampuan pelaburan dan risiko sebelum membuat keputusan.');
-  line(notice);
-  page.box(35,557,525,123,navy);page.c.drawImage(sig,428,626,128,46);
-  page.text('Jom kita walkthrough hasil analisis ini bersama.',53,593,17,gold,true,486);
-  page.text('Sesi 45 minit bersama Abdul Muiz   /   Mohon sesi melalui WhatsApp',53,621,12,'#ffffff');
-  page.text('011-1211 8547    |    abdulmuiz.astute@gmail.com',53,651,13,'#ffffff',true);
-  pages.push(page.finish('https://wa.me/601112118547?text=%28abdulmuiz.my%29%20Assalamualaikum%20Mu%27iz%2C%20saya%20sudah%20baca%20laporan%20PDF%20dari%20kalkulator%20abdulmuiz.my%20dan%20ingin%20berbincang.'));
-  return {pages,filename:'abdulmuiz.my-'+m.id+'-'+date+'.pdf'};
+  const tasks=[['Sahkan kelayakan sebenar','Semak baki dan had pindahan semasa anda di i-Akaun KWSP sebelum membuat sebarang keputusan.'],
+    ['Semak tempoh dan risiko','Nilai tempoh, kemampuan pelaburan dan risiko. Nilai dana boleh naik dan turun.'],
+    ['Kemas kini setiap tahun','Gunakan gaji, baki KWSP dan nilai dana terkini apabila menyemak semula pelan ini.']];
+  pages.push(total?finishClosing(page,{...assets,tasks,notice,pitch:['Bawa laporan ini untuk menyemak kelayakan pindahan,','andaian pulangan dan perancangan persaraan anda.']}):page.discard());
+  return pages;
+  });
+  return {pages,filename:'abdulmuiz.my-'+m.id+'-'+iso+'.pdf'};
 }

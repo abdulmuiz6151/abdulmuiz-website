@@ -1,18 +1,17 @@
-import {sheet} from './report.js';
+import {framePage,finishClosing,frameAssets,renderPages,reportDates} from './report-frame.js';
 import {formatRM as rm,formatPct as pct,describe} from './protection-engine.js';
 export async function report(m,name,notice){
- const navy='#05254a',gold='#ffc540',ink='#173752',pale='#edf5ff',white='#ffffff';
- const logo=new Image();logo.src='/assets/v2/am.webp';await logo.decode();
-  const sig=new Image();sig.src='/assets/brand/tandatangan-putih.webp';await sig.decode();
- const date=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kuala_Lumpur'});
+ const navy='#05254a',gold='#ffc540',ink='#173752',pale='#edf5ff';
+ const labels=[[/^Ringkasan/,'RINGKASAN'],[/^Andaian/,'ANALISIS'],[/^Langkah/,'TINDAKAN']];
+ const {iso,display}=reportDates(),assets=await frameAssets();
+ const pages=await renderPages(async total=>{
  const pages=[];let page,y;
  function start(title){
-  if(page)pages.push(page.finish());page=sheet();
-  page.box(0,0,595,72,navy);page.box(0,72,595,3,gold);page.c.drawImage(logo,32,15,54,42);
-  page.text('abdulmuiz.my',96,35,18,white,true);page.text('YOUR FINANCIAL KNOWLEDGE HUB',96,51,8,gold,true);
-  page.text(date,560,40,11,white,false,135,true);page.text(title,35,114,22,navy,true,525);
+  if(page)pages.push(total?page.finish():page.discard());
+  page=framePage({logo:assets.logo,code:'CAL-04',label:(labels.find(([r])=>r.test(title))||[0,'SAMBUNGAN'])[1],date:display,number:pages.length+1,total});
+  page.text(title,35,114,22,navy,true,525);
   page.text(name||'Laporan peribadi',35,139,12,ink,false,525);
-  page.box(35,788,525,2,gold);page.text('CAL-04   /   abdulmuiz.my',35,813,10,ink,true);page.text('Halaman '+(pages.length+1),559,813,10,ink,true,130,true);y=160;
+  y=160;
  }
  function line(text,bold=false){
   page.c.font=(bold?'bold ':'')+'12px Arial';
@@ -51,14 +50,10 @@ export async function report(m,name,notice){
  for(const s of describe(m))line(s,true);
  line('Elakkan kira hutang yang sama dua kali. Anggaran tidak memasukkan inflasi, kos rawatan tambahan atau kenaikan perbelanjaan.');
  start('Langkah seterusnya');
- for(const [label,r] of [['Hibah Takaful',m.hibah],['Critical Illness',m.illness],['Dana kecemasan',m.emergency]]){
-   line(label,true);
-   line(r.gap ? (r===m.emergency?'Semak kemampuan menyimpan baki '+rm(r.gap)+' secara berperingkat.':'Semak manfaat dalam sijil sedia ada dan bincangkan jurang anggaran '+rm(r.gap)+' mengikut kemampuan keluarga.') : 'Tiada jurang berdasarkan input semasa. Semak semula apabila keperluan keluarga berubah.');
- }
- line(notice);line('Semak manfaat sedia ada dan syarat polisi atau sijil takaful; bincangkan keadaan keluarga dan kemampuan anda.');
- page.box(35,557,525,123,navy);page.c.drawImage(sig,428,626,128,46);page.text('Jom kita walkthrough hasil analisis ini bersama.',53,593,17,gold,true,486);
- page.text('Sesi 45 minit bersama Abdul Muiz / Mohon sesi melalui WhatsApp',53,621,12,white,false,488);
- page.text('011-1211 8547 | abdulmuiz.astute@gmail.com',53,651,13,white,true);
- pages.push(page.finish('https://wa.me/601112118547?text=%28abdulmuiz.my%29%20Assalamualaikum%20Mu%27iz%2C%20saya%20sudah%20baca%20laporan%20PDF%20dari%20kalkulator%20abdulmuiz.my%20dan%20ingin%20berbincang.'));
- return {pages,filename:'abdulmuiz.my-perlindungan-'+date+'.pdf'};
+ const tasks=[['Hibah Takaful',m.hibah],['Critical Illness',m.illness],['Dana kecemasan',m.emergency]].map(([label,r])=>[label,
+   r.gap?(r===m.emergency?'Semak kemampuan menyimpan baki '+rm(r.gap)+' secara berperingkat.':'Semak manfaat dalam sijil sedia ada dan bincangkan jurang anggaran '+rm(r.gap)+' mengikut kemampuan keluarga.'):'Tiada jurang berdasarkan input semasa. Semak semula apabila keperluan keluarga berubah.']);
+ pages.push(total?finishClosing(page,{...assets,tasks,notice,pitch:['Bawa laporan ini untuk menyemak manfaat sedia ada, syarat','sijil takaful dan kemampuan keluarga anda.']}):page.discard());
+ return pages;
+ });
+ return {pages,filename:'abdulmuiz.my-perlindungan-'+iso+'.pdf'};
 }
