@@ -93,7 +93,7 @@ exclude: [vendor, node_modules, review, README.md, CNAME, Gemfile, Gemfile.lock,
 
 # Google Analytics 4: isi Measurement ID (G-XXXXXXXXXX). Kosong = tiada analitik.
 google_analytics: "G-6XN1Z5RL3B"
-cf_web_analytics_token: "726af496114e4729ac7dccfcd530e7bc" # Cloudflare Web Analytics (cookieless), site abdulmuiz.my
+cf_web_analytics_token: "0d17a897f0594c31927927483bb26dce" # Cloudflare Web Analytics (cookieless), host site abdulmuiz.my
 
 # Ruangan komen artikel (percuma, Cloudflare Worker dalam folder cloudflare/komen).
 # Isi alamat Worker, cth "https://komen.abdulmuiz.my". Kosong = kotak soalan WhatsApp sahaja.
