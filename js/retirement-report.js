@@ -1,17 +1,19 @@
 import {framePage,finishClosing,frameAssets,loadPhoto,reportDates} from './report-frame.js';
+const EN=typeof document!=='undefined'&&document.documentElement.lang==='en';
+
 const navy='#062244',blue='#095196',gold='#ffce50',muted='#405873',pale='#edf4fa',white='#ffffff',green='#076246',red='#a93122';
-const cash=n=>n===null?'Tiada':'RM'+n.toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2});
+const cash=n=>n===null?(EN?'None':'Tiada'):'RM'+n.toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2});
 const pct=n=>Number((n*100).toPrecision(6))+'%';
 export function nextSteps(x,y){
  const short=y.gap>=.005;
  const lump=y.gap/Math.pow(1+x.r,y.n);
  const percent=y.target?Number((100*y.gap/y.target).toFixed(1)):0;
- const heading=short?'Anggaran kekurangan '+cash(y.gap)+' ('+(percent||'<0.1')+'% daripada sasaran)':'Sasaran dipenuhi. Anggaran lebihan '+cash(y.surplus);
- const items=!short?['Kekalkan pelan semasa dan semak semula baki dana serta perbelanjaan setiap tahun.']:
- !y.n?['Anda sudah mencapai umur persaraan. Semak dana tambahan yang tersedia sekarang.','Semak semula bajet perbelanjaan dan baki hutang sebelum membuat pengeluaran.']:
- ['Tambah '+cash(y.extra)+' setahun selama '+y.years+' tahun. Jumlah baharu ialah '+cash(y.revised)+' setahun.',
- Number.isSafeInteger(Math.round(lump*100))?'Atau tambah '+cash(lump)+' sekali gus hari ini dan kekalkan pelaburan berkala asal '+cash(x.C)+' setahun.':'Amaun sekali gus melebihi julat pengiraan. Semak kadar pulangan.',
- 'Pilihan lain ialah mengurangkan belanja sasaran, melanjutkan tempoh pelaburan berkala atau menangguhkan persaraan.'];
+ const heading=short?(EN?'Estimated shortfall ':'Anggaran kekurangan ')+cash(y.gap)+' ('+(percent||'<0.1')+(EN?'% of target)':'% daripada sasaran)'):(EN?'Target met. Estimated surplus ':'Sasaran dipenuhi. Anggaran lebihan ')+cash(y.surplus);
+ const items=!short?[(EN?'Keep the current plan and review your fund balance and spending every year.':'Kekalkan pelan semasa dan semak semula baki dana serta perbelanjaan setiap tahun.')]:
+ !y.n?[(EN?'You have reached retirement age. Check the extra funds available now.':'Anda sudah mencapai umur persaraan. Semak dana tambahan yang tersedia sekarang.'),(EN?'Review your spending budget and debt balance before making withdrawals.':'Semak semula bajet perbelanjaan dan baki hutang sebelum membuat pengeluaran.')]:
+ [(EN?'Add ':'Tambah ')+cash(y.extra)+(EN?' a year for ':' setahun selama ')+y.years+(EN?' years. The new total is ':' tahun. Jumlah baharu ialah ')+cash(y.revised)+(EN?' a year.':' setahun.'),
+ Number.isSafeInteger(Math.round(lump*100))?(EN?'Or add ':'Atau tambah ')+cash(lump)+(EN?' as a lump sum today and keep the original regular investment of ':' sekali gus hari ini dan kekalkan pelaburan berkala asal ')+cash(x.C)+(EN?' a year.':' setahun.'):(EN?'The lump sum is outside the calculation range. Check the return rate.':'Amaun sekali gus melebihi julat pengiraan. Semak kadar pulangan.'),
+ (EN?'Other options are to lower target spending, extend the regular investment period or delay retirement.':'Pilihan lain ialah mengurangkan belanja sasaran, melanjutkan tempoh pelaburan berkala atau menangguhkan persaraan.')];
  const rows=y.rows.filter((r,i)=>i===y.n||i>0&&i%Math.max(1,Math.ceil(y.n/8))===0);
  const target=Math.max(0,y.target-y.other);
  const max=Math.max(1,target,...rows.map(r=>r.value));
@@ -43,11 +45,11 @@ async function capturePlan(part){
    while(breakdown.nextElementSibling)breakdown.nextElementSibling.remove();
    [...breakdown.children].slice(4).forEach(node=>node.remove());
  }else if(part===1){
-   form.querySelector('h2').textContent='Dana lain dan andaian';
+   form.querySelector('h2').textContent=(EN?'Other funds and assumptions':'Dana lain dan andaian');
    fields[1].replaceChildren(fields[1].firstElementChild,...otherFields);
-   fields[1].firstElementChild.textContent='B · Dana persaraan lain';
+   fields[1].firstElementChild.textContent=(EN?'B · Other retirement funds':'B · Dana persaraan lain');
    form.querySelector('.rp-content').replaceChildren(fields[1],fields[2],fields[3]);
-   results.querySelector('h2').textContent='Baki dana dan kecukupan';
+   results.querySelector('h2').textContent=(EN?'Fund balance and adequacy':'Baki dana dan kecukupan');
    while(breakdown.previousElementSibling)breakdown.previousElementSibling.remove();
    [...breakdown.children].slice(0,4).forEach(node=>node.remove());
    results.replaceChildren(results.firstElementChild,results.querySelector('.rp-steps'));
@@ -99,7 +101,7 @@ async function capturePlan(part){
 export async function retirementReport(x,y,name,review){
  const [assets,hero]=await Promise.all([frameAssets(),loadPhoto('/assets/retirement/sunset.webp')]);
  const pages=[],{iso,display:date}=reportDates();
- const gap=y.gap>=.005,years=y.years,per={1:'tahun',2:'6 bulan',4:'suku tahun',12:'bulan'}[x.k];
+ const gap=y.gap>=.005,years=y.years,per={1:(EN?'year':'tahun'),2:(EN?'6 months':'6 bulan'),4:(EN?'quarter':'suku tahun'),12:(EN?'month':'bulan')}[x.k];
  let c,t,b,end,current;
  const perPage=25,total=9+Math.ceil(y.rows.length/perPage);
  function page(label,title){
@@ -119,24 +121,24 @@ export async function retirementReport(x,y,name,review){
   b(36,top,523,100,bg);t(label,52,top+24,11,fg,true);
   t(amount,52,top+58,27,fg,true,485);t(detail,52,top+82,11,fg,false,487);
  }
- page('RINGKASAN');
+ page((EN?'SUMMARY':'RINGKASAN'));
  b(0,73,595,191,navy);c.drawImage(hero,308,73,287,191);
  const wash=c.createLinearGradient(305,0,457,0);wash.addColorStop(0,navy);wash.addColorStop(1,'rgba(6,34,68,0)');b(305,73,152,191,wash);
- t('PELAN PERSARAAN',36,111,11,gold,true);
- t('Persaraan anda',36,154,32,white,true);
- t('pada umur '+x.R+' tahun',36,189,27,white,true);
- t(name||'Laporan peribadi',36,233,15,gold,true,298,false,true);
- t(review?'Semakan tahunan':'Perancangan baharu',36,294,12,muted,true);
- t('Umur sekarang  '+x.A+' tahun',558,294,12,muted,true,245,true);
- focus(314,'01    SASARAN KESELURUHAN',cash(y.target),'Kos hidup '+cash(y.living)+' + hutang '+cash(x.D),'#fff1c6',navy);
- focus(424,'02    DANA DIJANGKA TERKUMPUL',cash(y.gross),'Pelaburan '+cash(y.investment)+' + dana lain '+cash(y.other),pale,navy);
- focus(534,gap?'03    JURANG PERSARAAN':'03    SASARAN TERCAPAI',cash(gap?y.gap:y.surplus),gap?'Jumlah yang masih diperlukan pada umur '+x.R+' tahun, termasuk penyelesaian hutang.':'Anggaran lebihan selepas memenuhi sasaran kos hidup dan hutang.',gap?'#ffebe4':'#dff6eb',gap?red:green);
- head(672,'Selepas bayaran hutang');
- t('Baki '+cash(y.net)+' untuk perbelanjaan selama '+y.m+' tahun.',36,699,14,navy,true);
- t(y.unpaid?'Hutang belum berbayar '+cash(y.unpaid)+'.':y.adequacy===null?'Tiada sasaran kos hidup dimasukkan.':'Baki ini meliputi '+Number(y.adequacy.toFixed(1))+'% daripada sasaran kos hidup.',36,721,12,muted);
- t('Semua nilai ialah anggaran berdasarkan andaian anda. Pulangan sebenar boleh berubah.',36,761,10,muted);
+ t((EN?'RETIREMENT PLAN':'PELAN PERSARAAN'),36,111,11,gold,true);
+ t((EN?'Your retirement':'Persaraan anda'),36,154,32,white,true);
+ t((EN?'at age ':'pada umur ')+x.R+(EN?'':' tahun'),36,189,27,white,true);
+ t(name||(EN?'Personal report':'Laporan peribadi'),36,233,15,gold,true,298,false,true);
+ t(review?(EN?'Annual review':'Semakan tahunan'):(EN?'New plan':'Perancangan baharu'),36,294,12,muted,true);
+ t((EN?'Current age  ':'Umur sekarang  ')+x.A+(EN?'':' tahun'),558,294,12,muted,true,245,true);
+ focus(314,(EN?'01    OVERALL TARGET':'01    SASARAN KESELURUHAN'),cash(y.target),(EN?'Living costs ':'Kos hidup ')+cash(y.living)+(EN?' + debts ':' + hutang ')+cash(x.D),'#fff1c6',navy);
+ focus(424,(EN?'02    EXPECTED ACCUMULATED FUND':'02    DANA DIJANGKA TERKUMPUL'),cash(y.gross),(EN?'Investments ':'Pelaburan ')+cash(y.investment)+(EN?' + other funds ':' + dana lain ')+cash(y.other),pale,navy);
+ focus(534,gap?(EN?'03    RETIREMENT GAP':'03    JURANG PERSARAAN'):(EN?'03    TARGET REACHED':'03    SASARAN TERCAPAI'),cash(gap?y.gap:y.surplus),gap?(EN?'Amount still needed at age ':'Jumlah yang masih diperlukan pada umur ')+x.R+(EN?' years, including debt settlement.':' tahun, termasuk penyelesaian hutang.'):(EN?'Estimated surplus after meeting the living-cost and debt target.':'Anggaran lebihan selepas memenuhi sasaran kos hidup dan hutang.'),gap?'#ffebe4':'#dff6eb',gap?red:green);
+ head(672,(EN?'After paying debts':'Selepas bayaran hutang'));
+ t((EN?'Balance ':'Baki ')+cash(y.net)+(EN?' for spending over ':' untuk perbelanjaan selama ')+y.m+(EN?' years.':' tahun.'),36,699,14,navy,true);
+ t(y.unpaid?(EN?'Unpaid debts ':'Hutang belum berbayar ')+cash(y.unpaid)+'.':y.adequacy===null?(EN?'No living-cost target entered.':'Tiada sasaran kos hidup dimasukkan.'):(EN?'This balance covers ':'Baki ini meliputi ')+Number(y.adequacy.toFixed(1))+(EN?'% of the living-cost target.':'% daripada sasaran kos hidup.'),36,721,12,muted);
+ t((EN?'All values are estimates based on your assumptions. Actual returns can vary.':'Semua nilai ialah anggaran berdasarkan andaian anda. Pulangan sebenar boleh berubah.'),36,761,10,muted);
  pages.push(end());
- for(const [part,label] of ['PROFIL DAN PELABURAN','HUTANG DAN KECUKUPAN','SENARIO DAN RUJUKAN','STRATEGI DAN KECUKUPAN'].entries()){
+ for(const [part,label] of [(EN?'PROFILE AND INVESTMENTS':'PROFIL DAN PELABURAN'),(EN?'DEBTS AND ADEQUACY':'HUTANG DAN KECUKUPAN'),(EN?'SCENARIOS AND REFERENCES':'SENARIO DAN RUJUKAN'),(EN?'STRATEGY AND ADEQUACY':'STRATEGI DAN KECUKUPAN')].entries()){
    page(label);
    const {canvas,width,height}=await capturePlan(part);
    const scale=Math.min(565/width,694/height);
@@ -144,28 +146,28 @@ export async function retirementReport(x,y,name,review){
    canvas.width=1;
    pages.push(end());
  }
- page('PILIHAN',gap?'Cara mencapai sasaran':'Semakan pelan');
+ page((EN?'OPTIONS':'PILIHAN'),gap?(EN?'How to reach the target':'Cara mencapai sasaran'):(EN?'Plan check':'Semakan pelan'));
  const steps=nextSteps(x,y);
  t(steps.heading,36,161,16,gap?red:green,true);
- t('Pada kadar andaian yang sama',36,192,12,muted,true);
+ t((EN?'At the same assumed rate':'Pada kadar andaian yang sama'),36,192,12,muted,true);
  steps.items.forEach((item,i)=>{
    b(36,210+i*50,523,43,pale);
    t(String(i+1),46,236+i*50,14,blue,true);
    t(item,67,236+i*50,11,navy,false,480);
  });
- head(392,'Nilai pelaburan utama mengikut umur');
- t('Biru menunjukkan baki modal dan emas menunjukkan keuntungan.',36,417,11,muted);
- t('Garis merah menunjukkan sasaran selepas menolak dana lain ('+cash(steps.target)+').',36,435,11,muted);
+ head(392,(EN?'Main investment value by age':'Nilai pelaburan utama mengikut umur'));
+ t((EN?'Blue shows capital and gold shows gains.':'Biru menunjukkan baki modal dan emas menunjukkan keuntungan.'),36,417,11,muted);
+ t((EN?'The red line shows the target after deducting other funds (':'Garis merah menunjukkan sasaran selepas menolak dana lain (')+cash(steps.target)+').',36,435,11,muted);
  steps.rows.forEach((row,i)=>{
    const top=462+36*i,w=332/steps.max;
-   t('Umur '+row.age,36,top+11,10,muted,true);
+   t((EN?'Age ':'Umur ')+row.age,36,top+11,10,muted,true);
    b(96,top,332,13,pale);b(96,top,row.value*w,13,'#d6a536');b(96,top,Math.min(row.value,row.capital)*w,13,navy);
    b(96+steps.target*w,top-2,1.5,17,red);t(cash(row.value),558,top+11,10,navy,true,119,true);
  });
  pages.push(end());
- page('ANALISIS','Pertumbuhan pelaburan');
- t('Pelaburan utama dari umur '+x.A+' hingga '+x.R+' tahun. Dana lain dan hutang dikira berasingan.',36,150,11,muted);
- const lines=[['capital','Modal asal','#975500'],['value','Nilai pelan asal',blue],['adjustedCapital','Modal disemak','#893980'],['adjustedValue','Nilai pelan disemak',green]];
+ page((EN?'ANALYSIS':'ANALISIS'),(EN?'Investment growth':'Pertumbuhan pelaburan'));
+ t((EN?'Main investment from age ':'Pelaburan utama dari umur ')+x.A+(EN?' to ':' hingga ')+x.R+(EN?' years. Other funds and debts are calculated separately.':' tahun. Dana lain dan hutang dikira berasingan.'),36,150,11,muted);
+ const lines=[['capital',(EN?'Original capital':'Modal asal'),'#975500'],['value',(EN?'Original plan value':'Nilai pelan asal'),blue],['adjustedCapital',(EN?'Revised capital':'Modal disemak'),'#893980'],['adjustedValue',(EN?'Revised plan value':'Nilai pelan disemak'),green]];
  const max=Math.max(1,...y.rows.flatMap(row=>lines.map(([key])=>row[key])));
  for(let i=0;i<=4;i++){
   const h=185+i*45;b(133,h,419,.6,'#bfd1df');t('RM'+Math.round(max*(4-i)/4).toLocaleString('en-MY'),123,h+3,9,muted,false,90,true);
@@ -178,24 +180,24 @@ export async function retirementReport(x,y,name,review){
   t(title,left+22,412,9,color,true,103);
  });
  c.setLineDash([]);
- if(!y.n)t('Anda bersara sekarang. Tiada tempoh unjuran.',153,272,13,navy,true);
+ if(!y.n)t((EN?'You are retiring now. No projection period.':'Anda bersara sekarang. Tiada tempoh unjuran.'),153,272,13,navy,true);
  for(let j=0;j<=Math.min(4,y.n);j++)t(String(x.A+Math.round(y.n*j/Math.max(1,Math.min(4,y.n)))),128+417*j/Math.max(1,Math.min(4,y.n)),382,10,muted);
- t('Umur',45,382,10,muted);
- t('Modal ialah wang yang dimasukkan. Nilai pelaburan termasuk pulangan sebelum pelarasan inflasi.',36,442,10,muted);
- head(482,'Andaian dan kos hidup');
+ t((EN?'Age':'Umur'),45,382,10,muted);
+ t((EN?'Capital is the money put in. Investment value includes returns before inflation adjustment.':'Modal ialah wang yang dimasukkan. Nilai pelaburan termasuk pulangan sebelum pelarasan inflasi.'),36,442,10,muted);
+ head(482,(EN?'Assumptions and living costs':'Andaian dan kos hidup'));
  rows(498,[
- ['Pulangan tahunan sebelum / selepas bersara',pct(x.r)+' / '+pct(x.q)],['Inflasi tahunan',pct(x.i)],
- ['Belanja sebulan hari ini',cash(x.E)],['Belanja bulan pertama persaraan',cash(y.monthly)],
- ['Tempoh persaraan',y.m+' tahun (umur '+x.R+' hingga '+x.L+')'],
- [x.otherRate===null?'Dana lain pada umur '+x.R:'Dana lain hari ini / pulangan setahun',cash(x.O)+(x.otherRate===null?'':' / '+pct(x.otherRate))],
- ['Dana lain ketika bersara',cash(y.other)],['Anggaran hutang ketika bersara',cash(x.D)]]);
+ [(EN?'Annual return before / after retirement':'Pulangan tahunan sebelum / selepas bersara'),pct(x.r)+' / '+pct(x.q)],[(EN?'Annual inflation':'Inflasi tahunan'),pct(x.i)],
+ [(EN?'Monthly spending today':'Belanja sebulan hari ini'),cash(x.E)],[(EN?'Spending in first month of retirement':'Belanja bulan pertama persaraan'),cash(y.monthly)],
+ [(EN?'Retirement period':'Tempoh persaraan'),y.m+(EN?' years (age ':' tahun (umur ')+x.R+(EN?' to ':' hingga ')+x.L+')'],
+ [x.otherRate===null?(EN?'Other funds at age ':'Dana lain pada umur ')+x.R:(EN?'Other funds today / yearly return':'Dana lain hari ini / pulangan setahun'),cash(x.O)+(x.otherRate===null?'':' / '+pct(x.otherRate))],
+ [(EN?'Other funds at retirement':'Dana lain ketika bersara'),cash(y.other)],[(EN?'Estimated debts at retirement':'Anggaran hutang ketika bersara'),cash(x.D)]]);
  pages.push(end());
  for(let start=0;start<y.rows.length;start+=perPage){
-  page('JADUAL','Unjuran pelaburan tahunan');
-  t('Pelaburan utama sebelum dana lain dan hutang. Nilai termasuk anggaran pulangan.',36,151,11,muted);
+  page((EN?'TABLE':'JADUAL'),(EN?'Yearly investment projection':'Unjuran pelaburan tahunan'));
+  t((EN?'Main investment before other funds and debts. Values include estimated returns.':'Pelaburan utama sebelum dana lain dan hutang. Nilai termasuk anggaran pulangan.'),36,151,11,muted);
   b(32,174,531,30,navy);
   const cols=[63,182,304,425,553];
-  ['Umur','Modal semasa','Nilai semasa','Modal disemak','Nilai disemak'].forEach((v,j)=>t(v,cols[j],193,10,white,true,115,true));
+  [(EN?'Age':'Umur'),(EN?'Current capital':'Modal semasa'),(EN?'Current value':'Nilai semasa'),(EN?'Revised capital':'Modal disemak'),(EN?'Revised value':'Nilai disemak')].forEach((v,j)=>t(v,cols[j],193,10,white,true,115,true));
   y.rows.slice(start,start+perPage).forEach((row,i)=>{
    const top=204+i*22;
    if(i%2===0)b(32,top,531,22,pale);
@@ -203,22 +205,22 @@ export async function retirementReport(x,y,name,review){
   });
   pages.push(end());
  }
- page('STRATEGI','Pelan pelaburan anda');
- t('Pelaburan berkala setiap '+per+' selama '+years+' tahun. Tempoh sebelum bersara ialah '+y.n+' tahun.',36,150,11,muted);
- focus(175,!y.n?'KEKURANGAN SEGERA':'TAMBAHAN SETIAP '+per.toUpperCase(),cash(y.n?y.extraPer:y.gap),!y.n?'Tiada tempoh berbaki untuk membuat pelaburan berkala.':gap?'Tambahan kepada pelan asal untuk menutup jurang '+cash(y.gap)+'.':'Unjuran semasa sudah mencapai sasaran.',navy,white);
- head(313,'Pelan asal');
- rows(329,[[review?'Nilai pasaran semasa':'Pelaburan permulaan',cash(x.P)],['Pelaburan berkala setahun',cash(y.n?x.C:0)],['Jumlah pelaburan berkala sepanjang tempoh',cash(years*x.C)],['Jumlah modal termasuk pelaburan berkala',cash(x.P+years*x.C)],['Nilai pelaburan pada umur '+x.R,cash(y.investment)]]);
- head(529,'Pelan disemak');
- rows(545,[['Tambahan setahun',y.n?cash(y.extra):'Tidak terpakai'],['Jumlah baharu setahun',y.n?cash(y.revised):'Tidak terpakai'],['Jumlah baharu setiap '+per,y.n?cash(y.revisedPer):'Tidak terpakai'],['Unjuran termasuk dana lain',cash(y.revisedGross)]]);
- t(years===y.n&&years?'Pelaburan berkala diteruskan sehingga umur '+x.R+' tahun.':years?'Pelaburan berkala tamat pada umur '+(x.A+years)+'. Baki kekal dilaburkan sehingga umur '+x.R+'.':'Semak baki dana selepas hutang sebelum merancang pengeluaran.',36,709,12,navy,true);
- t('Jumlah baharu sudah termasuk pelan asal. Amaun transaksi dibundarkan kepada sen terdekat.',36,734,10,muted);
- t('Unjuran menggunakan pelaburan berkala akhir tempoh dan kadar pulangan tahunan yang anda masukkan.',36,752,10,muted);
+ page((EN?'STRATEGY':'STRATEGI'),(EN?'Your investment plan':'Pelan pelaburan anda'));
+ t((EN?'Regular investment every ':'Pelaburan berkala setiap ')+per+' selama '+years+(EN?' years. The period before retirement is ':' tahun. Tempoh sebelum bersara ialah ')+y.n+(EN?' years.':' tahun.'),36,150,11,muted);
+ focus(175,!y.n?(EN?'IMMEDIATE SHORTFALL':'KEKURANGAN SEGERA'):(EN?'TOP-UP EVERY ':'TAMBAHAN SETIAP ')+per.toUpperCase(),cash(y.n?y.extraPer:y.gap),!y.n?(EN?'No time left to make regular investments.':'Tiada tempoh berbaki untuk membuat pelaburan berkala.'):gap?(EN?'Top-up to the original plan to close the gap of ':'Tambahan kepada pelan asal untuk menutup jurang ')+cash(y.gap)+'.':(EN?'The current projection already reaches the target.':'Unjuran semasa sudah mencapai sasaran.'),navy,white);
+ head(313,(EN?'Original plan':'Pelan asal'));
+ rows(329,[[review?(EN?'Current market value':'Nilai pasaran semasa'):(EN?'Initial investment':'Pelaburan permulaan'),cash(x.P)],[(EN?'Regular investment per year':'Pelaburan berkala setahun'),cash(y.n?x.C:0)],[(EN?'Total regular investment over the period':'Jumlah pelaburan berkala sepanjang tempoh'),cash(years*x.C)],[(EN?'Total capital including regular investments':'Jumlah modal termasuk pelaburan berkala'),cash(x.P+years*x.C)],[(EN?'Investment value at age ':'Nilai pelaburan pada umur ')+x.R,cash(y.investment)]]);
+ head(529,(EN?'Revised plan':'Pelan disemak'));
+ rows(545,[[(EN?'Top-up per year':'Tambahan setahun'),y.n?cash(y.extra):(EN?'Not applicable':'Tidak terpakai')],[(EN?'New total per year':'Jumlah baharu setahun'),y.n?cash(y.revised):(EN?'Not applicable':'Tidak terpakai')],[(EN?'New total every ':'Jumlah baharu setiap ')+per,y.n?cash(y.revisedPer):(EN?'Not applicable':'Tidak terpakai')],[(EN?'Projection including other funds':'Unjuran termasuk dana lain'),cash(y.revisedGross)]]);
+ t(years===y.n&&years?(EN?'Regular investments continue until age ':'Pelaburan berkala diteruskan sehingga umur ')+x.R+(EN?' years.':' tahun.'):years?(EN?'Regular investments end at age ':'Pelaburan berkala tamat pada umur ')+(x.A+years)+(EN?'. The balance stays invested until age ':'. Baki kekal dilaburkan sehingga umur ')+x.R+'.':(EN?'Check the fund balance after debts before planning withdrawals.':'Semak baki dana selepas hutang sebelum merancang pengeluaran.'),36,709,12,navy,true);
+ t((EN?'The new total already includes the original plan. Transaction amounts are rounded to the nearest sen.':'Jumlah baharu sudah termasuk pelan asal. Amaun transaksi dibundarkan kepada sen terdekat.'),36,734,10,muted);
+ t((EN?'The projection uses end-of-period regular investments and the annual return rate you entered.':'Unjuran menggunakan pelaburan berkala akhir tempoh dan kadar pulangan tahunan yang anda masukkan.'),36,752,10,muted);
  pages.push(end());
- page('TINDAKAN','Langkah seterusnya');
- const tasks=[['Semak bajet bulanan','Bandingkan anggaran '+cash(y.monthly)+' pada bulan pertama persaraan dengan keperluan anda.'],
- [y.n?'Semak kemampuan melabur':'Semak keperluan tunai',y.n?'Nilai sama ada '+cash(y.revisedPer)+' setiap '+per+' sesuai dengan aliran tunai anda.':'Semak hutang dan wang yang tersedia untuk perbelanjaan harian.'],
- ['Kemas kini setiap tahun','Gunakan nilai pasaran terkini dan baki tempoh pelaburan berkala apabila menyemak pelan ini.']];
+ page((EN?'ACTION':'TINDAKAN'),(EN?'Next steps':'Langkah seterusnya'));
+ const tasks=[[(EN?'Review your monthly budget':'Semak bajet bulanan'),(EN?'Compare the estimate of ':'Bandingkan anggaran ')+cash(y.monthly)+(EN?' in the first month of retirement with your needs.':' pada bulan pertama persaraan dengan keperluan anda.')],
+ [y.n?(EN?'Check your ability to invest':'Semak kemampuan melabur'):(EN?'Check your cash needs':'Semak keperluan tunai'),y.n?(EN?'Consider whether ':'Nilai sama ada ')+cash(y.revisedPer)+(EN?' every ':' setiap ')+per+(EN?' suits your cash flow.':' sesuai dengan aliran tunai anda.'):(EN?'Check your debts and the money available for daily spending.':'Semak hutang dan wang yang tersedia untuk perbelanjaan harian.')],
+ [(EN?'Update every year':'Kemas kini setiap tahun'),(EN?'Use the latest market value and the remaining regular investment period when reviewing this plan.':'Gunakan nilai pasaran terkini dan baki tempoh pelaburan berkala apabila menyemak pelan ini.')]];
  pages.push(finishClosing(current,{...assets,tasks,notice:document.getElementById('rp-notice').textContent,
-  pitch:['Bawa laporan ini untuk menyemak pilihan pelaburan berkala,','andaian pulangan dan keperluan keluarga anda.']}));
- return {pages,filename:'abdulmuiz.my-Persaraan-'+iso+'.pdf'};
+  pitch:[(EN?'Bring this report to review your regular investment options,':'Bawa laporan ini untuk menyemak pilihan pelaburan berkala,'),(EN?'return assumptions and your family\'s needs.':'andaian pulangan dan keperluan keluarga anda.')]}));
+ return {pages,filename:(EN?'abdulmuiz.my-Retirement-':'abdulmuiz.my-Persaraan-')+iso+'.pdf'};
 }

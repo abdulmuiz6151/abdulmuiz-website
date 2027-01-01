@@ -1,0 +1,49 @@
+---
+layout: default
+title: "Financial Calculators: Retirement, Investment Growth, EPF & Protection"
+description: "Calculate your retirement target, estimated investment growth (lump sum, monthly or yearly), EPF investment eligibility by age and your financial protection gap. For educational purposes."
+permalink: /en/calculators/
+bm: /kalkulator/
+---
+<link rel="stylesheet" href="/css/cal00.css">
+<div class="calhub">
+  <section class="ch-hero">
+    <div class="ch-inner">
+      <img src="/assets/photos/muiz-hero-cutout.webp" width="719" height="1090" alt="Abdul Muiz" fetchpriority="high">
+      <h1 lang="en">Financial Calculator Hub</h1>
+      <div class="ch-pitch" lang="en">Plan Smarter. Invest Better.<br><em>Protect Your Future.</em></div>
+      <p>Four interactive financial calculators to help you plan retirement, optimise your investments, make the most of EPF and protect your loved ones.</p>
+      <div class="ch-pillars" lang="en">
+        {% assign subtitles = 'Your Wealth|Your Future|Your Family' | split: '|' %}
+        {% for item in site.data.pillars %}<div>{% include cal-symbol.html name=item.key %}<span><b>{{ item.key | capitalize }}</b>{{ subtitles[forloop.index0] }}</span></div>{% endfor %}
+      </div>
+    </div>
+  </section>
+  <section class="ch-list ch-inner">
+    <h2>Choose Your Financial Calculator</h2>
+    <div class="ch-grid">
+      {% for c in site.data.cal00_en %}
+      <article>
+        <img width="623" height="623" src="/assets/cal00/{{ c.image }}.webp" alt="{{ c.alt }}">
+        <h3>{% include cal-symbol.html name=c.icon %}{{ c.title | escape }}</h3>
+        <p>{{ c.text }}</p>
+        {% if c.note %}<small>{{ c.note }}</small>{% endif %}
+        {% if c.link %}<a href="{{ c.url }}" data-select="{{ c.link }}">{{ c.action }} <span aria-hidden="true">→</span></a>
+        {% else %}<span class="ch-soon">{{ c.action }} · Coming soon</span>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+<section class="calhub ch-benefits">
+  <h2>Why Use Our Calculators</h2>
+  <ul class="ch-inner">
+    <li>{% include cal-symbol.html name="desktop" %}Easy to Use</li>
+    <li>{% include cal-symbol.html name="chart" %}Clear &amp; Practical Analysis</li>
+    <li>{% include cal-symbol.html name="pdf" %}Personal Report (PDF)<small>Retirement, investment, EPF &amp; protection</small></li>
+    <li>{% include cal-symbol.html name="mobile" %}Mobile Friendly</li>
+    <li>{% include cal-symbol.html name="protect" %}Financial Sharing Sessions</li>
+  </ul>
+</section>
+{% include am-cta-001-en.html %}
+<script defer src="/js/cal00.js"></script>

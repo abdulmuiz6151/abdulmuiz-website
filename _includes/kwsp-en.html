@@ -1,0 +1,33 @@
+<section id="kwsp-planner" tabindex="-1" aria-label="EPF Investment Calculator">
+  <div class="rp-hero">
+    <img src="/assets/photos/muiz-hero-cutout.webp" alt="Abdul Muiz" class="rp-owner" width="719" height="1090">
+    <img src="/assets/v2/kl.webp" alt="" class="rp-sunset">
+    <svg class="kw-trend" viewBox="0 0 400 180" aria-hidden="true">
+      <path d="M10 164 Q115 160 202 118 T372 20 M347 22 L372 20 366 46" fill="none" stroke="#ffdb63" stroke-linecap="round" stroke-width="5"/>
+    </svg>
+    <div class="rp-message"><h1><span>EPF</span> Investment Calculator</h1><div>Optimise the Potential of Your Retirement Savings</div></div>
+    <div class="rp-icons">{% assign highlights = 'Check Eligibility|Investment Potential|Investment Roadmap|Long-Term Strategy' | split: '|' %}{% assign shapes = 'date,grow,chart,bank' | split: ',' %}{% for item in highlights %}{% assign icon = shapes[forloop.index0] %}<span>{% include cal-symbol.html name=icon %}{{ item }}</span>{% endfor %}</div>
+  </div>
+  <div class="rp-wrap">
+    <header class="rp-info"><h2>Simulate EPF contributions, regular investment eligibility and fund growth until retirement.</h2></header>
+    <form id="kw-form" autocomplete="off" novalidate>
+      <div id="kw-inputs"></div>
+      <div class="kw-buttons"><button type="submit" class="kw-gold">Calculate &amp; Analyse</button><button type="reset">Reset</button></div>
+      <p id="kw-error" tabindex="-1" role="alert"></p>
+    </form>
+    <div id="kw-results" tabindex="-1"></div>
+    <details class="rp-box rp-reports" open>
+      <summary>EPF investment report · full PDF</summary>
+      <div class="rp-content">
+        <p>Summary, charts, investment strategy and next steps. The report is generated on your device.</p>
+        <label>Your name (required)<input id="kw-person" type="text" maxlength="56" placeholder="Your name"></label>
+        <button type="button" id="kw-generate" class="kw-gold">Generate PDF report</button>
+        <div id="kw-feedback" role="status"></div>
+        <div id="kw-ready" hidden><div id="kw-pages"></div><div class="rp-actions"><a id="kw-save">Download PDF</a><button type="button" id="kw-print">Print</button><button type="button" id="kw-share">Share PDF</button></div><small id="kw-guide"></small></div>
+      </div>
+    </details>
+    <p class="rp-disclaimer" id="kw-notice">Disclaimer: This calculator is for educational purposes only. Results are mathematical calculations based on the assumptions you enter, not a guarantee of returns, a projection for any product or financial advice. Investments can go up and down, and past performance does not guarantee future performance. EPF eligibility conditions are subject to the EPF rules in force. The 1 January 2027 table is used as a fixed assumption and future eligibility may be lower or higher. Confirm your actual eligibility in i-Akaun.</p><p class="rp-disclaimer"><a href="https://www.kwsp.gov.my/en/member/savings/i-invest">i-Invest conditions</a> · <a href="https://www.kwsp.gov.my/en/member/contribution/mandatory-contribution">EPF mandatory contributions</a></p><p class="rp-disclaimer"><a href="/en/calculators/">Back to all calculators</a></p>
+    {% include hak-cipta.html %}
+  </div>
+</section>
+<script type="module" src="/js/kwsp.js"></script>

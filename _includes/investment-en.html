@@ -1,0 +1,39 @@
+<section id="investment" tabindex="-1" aria-label="Investment Growth and Strategy Calculator">
+  <div class="rp-hero">
+    <img src="/assets/photos/muiz-hero-cutout.webp" alt="Abdul Muiz" class="rp-owner" width="719" height="1090">
+    <img src="/assets/cal00/growth.webp" alt="Investment value growth" class="rp-sunset">
+    <div class="rp-message">
+      <h1>Investment Growth &amp; Strategy Calculator</h1>
+      <div lang="en">Invest Today. <em>Grow with Confidence.</em></div>
+    </div>
+    <div class="rp-icons">
+      {% assign highlights = 'Capital Growth|Regular Investing|Strategy Comparison|Return Analysis' | split: '|' %}
+      {% assign shapes = 'grow,date,bank,chart' | split: ',' %}
+      {% for item in highlights %}{% assign icon = shapes[forloop.index0] %}<span>{% include cal-symbol.html name=icon %}{{ item }}</span>{% endfor %}
+    </div>
+  </div>
+  <div class="rp-wrap">
+
+<header class="rp-info"><h2>How Can Your Investments Grow?</h2>
+<p>Explore how time, regular investing and charges affect the value of your money. Change the assumptions to see the difference.</p></header>
+<div id="iv-tabs" role="tablist" aria-label="Investment simulators"></div>
+<div id="iv-panels"></div>
+    <details class="rp-box rp-reports" open>
+      <summary>Investment report · full PDF</summary>
+      <div class="rp-content">
+        <p>Summary, charts, investment strategy and next steps. The report is generated on your device.</p>
+        <label>Your name (required)<input id="iv-person" type="text" autocomplete="off" maxlength="56" placeholder="Your name"></label>
+        <button type="button" id="iv-generate">Generate PDF report</button>
+        <div id="iv-feedback" role="status"></div>
+        <div id="iv-ready" hidden>
+          <div id="iv-pages"></div>
+          <div class="rp-actions"><a id="iv-save">Download PDF</a><button type="button" id="iv-print">Print</button><button type="button" id="iv-share">Share PDF</button></div>
+          <small id="iv-guide"></small>
+        </div>
+      </div>
+    </details>
+    <p class="rp-disclaimer"><span id="iv-notice">Disclaimer: This calculator is for educational purposes only. Results are mathematical calculations based on the assumptions you enter, not a guarantee of returns, a projection for any product or financial advice. Investments can go up and down, and past performance does not guarantee future performance. EPF eligibility conditions are subject to the EPF rules in force.</span> <a href="/en/calculators/">Back to all calculators</a></p>
+    {% include hak-cipta.html %}
+  </div>
+</section>
+<script type="module" src="/js/investment.js"></script>

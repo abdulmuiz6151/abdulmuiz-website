@@ -8,7 +8,7 @@
   }
   if (legacyRoute()) return;
   if (hub) window.addEventListener('hashchange',legacyRoute);
-  document.querySelector('#nav .drop:has(a[href="/kalkulator/pelaburan-kwsp/"]) summary')?.setAttribute('aria-current','page');
+  document.querySelector('#nav .drop:has(a[href="/kalkulator/pelaburan-kwsp/"]) summary, #nav .drop:has(a[href="/en/calculators/epf-investment/"]) summary')?.setAttribute('aria-current','page');
   document.querySelectorAll('[data-select]').forEach(a => a.addEventListener('click', () => {
     window.AMTracking?.calc('calculator_select',a.dataset.select === 'pelaburan' ? 'compound' : a.dataset.select);
   }));

@@ -75,7 +75,7 @@ Purely as an illustration of compounding: if that RM65,280 were left to grow at 
 
 ## Calculate your own eligibility
 
-You do not need to calculate by hand. Use the [EPF Investment Eligibility Calculator](/kalkulator/#kwsp). Enter your age and Retirement Account balance, and the calculator shows the estimated eligible amount along with the formula.
+You do not need to calculate by hand. Use the [EPF Investment Eligibility Calculator](/en/calculators/epf-investment/). Enter your age and Retirement Account balance, and the calculator shows the estimated eligible amount along with the formula.
 
 You can check your Retirement Account balance in the KWSP i-Akaun app.
 

@@ -41,8 +41,8 @@ Remember, investing involves risk and returns are not guaranteed. The key is to 
 
 ## Next steps
 
-1. Calculate your target with the [Retirement Calculator](/kalkulator/#persaraan)
-2. Check how much of your EPF savings can be invested with the [EPF Eligibility Calculator](/kalkulator/#kwsp)
+1. Calculate your target with the [Retirement Calculator](/en/calculators/retirement/)
+2. Check how much of your EPF savings can be invested with the [EPF Eligibility Calculator](/en/calculators/epf-investment/)
 3. If needed, discuss a strategy with me. A sharing session takes about 45 minutes, face to face or online.
 
 **Plan your retirement starting today.** Don't let a failure to plan force you to change your lifestyle after you retire.

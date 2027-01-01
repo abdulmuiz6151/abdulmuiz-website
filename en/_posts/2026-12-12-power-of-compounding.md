@@ -44,7 +44,7 @@ Imagine two people who each save RM200 a month at the same assumed rate, 5% a ye
 
 Aisyah puts in RM84,000 of her own money, and Badrul RM48,000. But because of compounding, Aisyah's estimated final value is around **RM222,000**, compared with around **RM81,000** for Badrul, roughly 2.7 times more. Those extra 15 years make the big difference.
 
-You can test this example yourself with the [Investment Growth Calculator](/kalkulator/#pelaburan).
+You can test this example yourself with the [Investment Growth Calculator](/en/calculators/investment-growth/).
 
 ## Three factors that affect the result
 
@@ -60,4 +60,4 @@ You can test this example yourself with the [Investment Growth Calculator](/kalk
 
 ## Conclusion
 
-Compounding rewards those who start early and stay consistent. The most important factors you can control are **when you start** and **how consistent you are**. Try the [Retirement Calculator](/kalkulator/#persaraan) to see an estimate of your retirement target.
+Compounding rewards those who start early and stay consistent. The most important factors you can control are **when you start** and **how consistent you are**. Try the [Retirement Calculator](/en/calculators/retirement/) to see an estimate of your retirement target.

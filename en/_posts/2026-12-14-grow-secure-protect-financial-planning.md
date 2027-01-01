@@ -57,4 +57,4 @@ Investments without protection can be wiped out in an emergency, because assets 
 
 Every family is different. Some need to start with basic protection, others are ready to invest. I can help you see the full picture and set your priorities step by step.
 
-Start with the free tools on the [calculator page](/kalkulator/) to estimate your retirement needs and EPF investment eligibility.
+Start with the free tools on the [calculator page](/en/calculators/) to estimate your retirement needs and EPF investment eligibility.

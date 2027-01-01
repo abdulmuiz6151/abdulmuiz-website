@@ -1,6 +1,8 @@
 // Bingkai dan halaman penutup standard untuk SEMUA laporan PDF kalkulator.
 // Ubah di sini sahaja supaya setiap laporan kekal seragam (diminta Mu'iz, 18 Dis 2026).
 import {sheet} from './report.js';
+const EN=typeof document!=='undefined'&&document.documentElement.lang==='en';
+
 const qr=`1111111001000010001111111
 1000001011011001101000001
 1011101001110011001011101
@@ -27,9 +29,9 @@ const qr=`1111111001000010001111111
 1000001010100001110111001
 1111111011000100011111111`.split('\n');
 const navy='#062244',blue='#095196',gold='#ffce50',muted='#405873',white='#ffffff';
-const whatsapp='https://wa.me/601112118547?text=%28abdulmuiz.my%29%20Assalamualaikum%20Mu%27iz%2C%20saya%20sudah%20baca%20laporan%20PDF%20dari%20kalkulator%20abdulmuiz.my%20dan%20ingin%20berbincang.';
+const whatsapp=(EN?'https://wa.me/601112118547?text=%28abdulmuiz.my%20EN%29%20Hi%20Mu%27iz%2C%20I%20have%20read%20the%20PDF%20report%20from%20the%20abdulmuiz.my%20calculator%20and%20would%20like%20to%20discuss%20it.':'https://wa.me/601112118547?text=%28abdulmuiz.my%29%20Assalamualaikum%20Mu%27iz%2C%20saya%20sudah%20baca%20laporan%20PDF%20dari%20kalkulator%20abdulmuiz.my%20dan%20ingin%20berbincang.');
 // Teks sama seperti pop-up hak cipta (js/penafian-popup.js).
-const copyright=()=>'\u00a9 '+new Date().getFullYear()+' Abdul Mu\u2019iz Abu Bakar \u00b7 abdulmuiz.my. Hak cipta terpelihara. Kalkulator dan format laporan ini ialah alat proprietari milik Abdul Mu\'iz Abu Bakar, disediakan untuk memudahkan klien dan bakal klien. Mana-mana bahagiannya tidak boleh disalin, diterbitkan semula atau digunakan tanpa kebenaran bertulis daripada Abdul Mu\'iz Abu Bakar.';
+const copyright=()=>'\u00a9 '+new Date().getFullYear()+(EN?' Abdul Mu’iz Abu Bakar · abdulmuiz.my. All rights reserved. This calculator and report format are a proprietary tool owned by Abdul Mu\'iz Abu Bakar, provided for the convenience of clients and prospective clients. No part of it may be copied, republished or used without written permission from Abdul Mu\'iz Abu Bakar.':' Abdul Mu\u2019iz Abu Bakar \u00b7 abdulmuiz.my. Hak cipta terpelihara. Kalkulator dan format laporan ini ialah alat proprietari milik Abdul Mu\'iz Abu Bakar, disediakan untuk memudahkan klien dan bakal klien. Mana-mana bahagiannya tidak boleh disalin, diterbitkan semula atau digunakan tanpa kebenaran bertulis daripada Abdul Mu\'iz Abu Bakar.');
 
 export async function loadPhoto(src){
   const img=new Image();img.src=src;await img.decode();return img;
@@ -49,7 +51,7 @@ export function framePage({logo,code,label,date,number,total}){
   c.drawImage(logo,34,13,54,43);
   t('abdulmuiz.my',99,34,17,white,true);t('YOUR FINANCIAL KNOWLEDGE HUB',99,48,8,gold,true);
   t(code+'    /    '+label,558,39,10,white,true,260,true);
-  b(36,790,523,1,'#bdcedd');t('SULIT     /     '+date,36,812,9,muted,true);
+  b(36,790,523,1,'#bdcedd');t((EN?'CONFIDENTIAL     /     ':'SULIT     /     ')+date,36,812,9,muted,true);
   t('abdulmuiz.my',270,812,9,blue,true);
   t(String(number).padStart(2,'0')+'   /   '+String(total).padStart(2,'0'),558,812,10,navy,true,80,true);
   return page;
@@ -74,23 +76,23 @@ export function finishClosing(page,{owner,sig,tasks,pitch,notice}){
   });
   const top=332,qrTop=top+180;
   b(36,top,523,180,navy);c.drawImage(owner,414,top+5,115,175);
-  t('SESI PERKONGSIAN   /   45 MINIT',55,top+33,10,gold,true);
-  t('Bincang bersama Muiz',55,top+69,24,white,true);
+  t((EN?'SHARING SESSION   /   45 MINUTES':'SESI PERKONGSIAN   /   45 MINIT'),55,top+33,10,gold,true);
+  t((EN?'Discuss with Muiz':'Bincang bersama Muiz'),55,top+69,24,white,true);
   pitch.forEach((row,i)=>t(row,55,top+97+i*18,12,white,false,350));
   c.drawImage(sig,42,top+130,123,44);
   t('/    011-1211 8547',172,top+152,13,gold,true);
   b(36,qrTop,523,113,'#fff1c6');b(48,qrTop+7,99,99,white);
   qr.forEach((row,i)=>[...row].forEach((v,j)=>{if(v==='1')b(60+j*3,qrTop+19+i*3,3,3,navy)}));
-  t('Tempah sesi melalui WhatsApp',164,qrTop+44,17,navy,true);
-  t('Imbas kod QR atau tekan di sini untuk membuka perbualan.',164,qrTop+67,11,navy);
-  t('Laporan anda tidak dihantar secara automatik.',164,qrTop+86,10,muted);
+  t((EN?'Book a session on WhatsApp':'Tempah sesi melalui WhatsApp'),164,qrTop+44,17,navy,true);
+  t((EN?'Scan the QR code or tap here to open the chat.':'Imbas kod QR atau tekan di sini untuk membuka perbualan.'),164,qrTop+67,11,navy);
+  t((EN?'Your report is not sent automatically.':'Laporan anda tidak dihantar secara automatik.'),164,qrTop+86,10,muted);
   let y=qrTop+129;
-  for(const [title,body] of [['PENAFIAN',notice.trim().replace(/^Penafian:\s*/,'')],['HAK CIPTA',copyright()]]){
+  for(const [title,body] of [[(EN?'DISCLAIMER':'PENAFIAN'),notice.trim().replace(/^(Penafian|Disclaimer):\s*/,'')],[(EN?'COPYRIGHT':'HAK CIPTA'),copyright()]]){
     t(title,36,y,9,navy,true);y+=11;
     for(const row of wrap(c,body,9,523)){t(row,36,y,9,muted,false,523);y+=11}
     y+=5;
   }
-  t('Maklumat sulit. Semak penerima sebelum berkongsi laporan.',36,Math.max(y+2,780),9,navy,true);
+  t((EN?'Confidential information. Check the recipient before sharing the report.':'Maklumat sulit. Semak penerima sebelum berkongsi laporan.'),36,Math.max(y+2,780),9,navy,true);
   return page.finish(whatsapp,[top,qrTop+113]);
 }
 // Lukis dua kali: kiraan halaman dahulu, kemudian laporan sebenar dengan "03 / 10".

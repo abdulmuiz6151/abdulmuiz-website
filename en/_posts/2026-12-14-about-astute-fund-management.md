@@ -40,7 +40,7 @@ Investors can choose between **Shariah-compliant** and **conventional** funds, a
 
 ## Investing through EPF
 
-Some funds can be invested in through the **EPF Members Investment Scheme**, subject to eligibility. This means eligible members can use part of their Retirement Account savings to invest. Check your eligible amount with the [EPF Investment Eligibility Calculator](/kalkulator/#kwsp).
+Some funds can be invested in through the **EPF Members Investment Scheme**, subject to eligibility. This means eligible members can use part of their Retirement Account savings to invest. Check your eligible amount with the [EPF Investment Eligibility Calculator](/en/calculators/epf-investment/).
 
 ## Why it matters to know your fund manager
 

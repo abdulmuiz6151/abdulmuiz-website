@@ -57,7 +57,7 @@ If your estimated savings are lower than the target, there is a **gap** to close
 
 ## Use the calculator for a quick estimate
 
-All the steps above can be calculated automatically with the [Retirement Calculator](/kalkulator/#persaraan). Enter your age, retirement age, monthly spending, inflation rate and existing savings, and the calculator shows:
+All the steps above can be calculated automatically with the [Retirement Calculator](/en/calculators/retirement/). Enter your age, retirement age, monthly spending, inflation rate and existing savings, and the calculator shows:
 
 - Your estimated retirement target (after inflation)
 - The estimated value of your savings at retirement age
