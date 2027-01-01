@@ -1,0 +1,89 @@
+<section class="wa-wrap" id="hubungi">
+  <div class="wrap">
+    <div class="wa">
+      <svg class="wa-ico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#fff"/><path fill="#25d366" d="M32 10a21 21 0 0 0-18 32l-3 11 11-3a21 21 0 1 0 10-40z"/><path fill="#fff" d="M25 21c-1 0-2 1-2 3 0 3 2 7 6 11s8 6 11 6c2 0 3-1 3-2v-3l-5-2-2 2c-2-1-6-4-7-7l2-2-2-5z"/></svg>
+      <div><h2>Talk to Me on WhatsApp</h2>
+      <p>Have a question about investing, protection or retirement planning? Get in touch, with no obligation. <a href="#borang" data-lead-intent="appointment">Request a 45-minute session or a call back.</a></p></div>
+      <a class="wa-btn" href="{% include wa.html tag="Umum · Footer EN" msg="I have a question and would like to talk to you." %}" target="_blank" rel="noopener">Chat Now on WhatsApp <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<details class="contact-panel"><summary>Want a call back or a 45-minute session? Open the contact form</summary>
+<section class="sec tint form-sec" id="borang">
+  <div class="wrap form-grid">
+    <div>
+      <h2>Prefer me to contact you?</h2>
+      <p>Fill in this form so I receive your enquiry, then continue to WhatsApp if you like. Any extra message is sent only through WhatsApp.</p>
+      <ul class="ticks"><li>Answers in plain language</li><li>No pressure to buy</li><li>Your details stay confidential</li></ul>
+    </div>
+    <form class="lead" id="leadForm" data-wa="{{ site.contact.whatsapp }}" method="post" novalidate>
+      
+      <input type="checkbox" name="botcheck" class="hp" hidden aria-hidden="true" tabindex="-1" autocomplete="off">
+      <label>Name<input name="nama" required maxlength="60" autocomplete="name"></label>
+      <label>Malaysian WhatsApp number (+60)<input name="telefon" type="tel" required inputmode="tel" autocomplete="tel" placeholder="01X-XXX XXXX"></label>
+      <label>Email (optional)<input name="emel" type="email" maxlength="120" autocomplete="email"></label>
+      <label>Purpose<select name="tujuan"><option value="inquiry">Question / call back</option><option value="appointment">Request a 45-minute discussion session</option></select></label>
+      <label>Topic
+        <select name="topik" required>
+          <option value="" disabled selected>Choose a topic</option>
+          <option value="grow">Unit trust investment / Private Mandate</option>
+          <option value="secure">i-Lindung KWSP</option>
+          <option value="protect">Takaful (AIA Public Takaful)</option>
+          <option value="retirement">Retirement planning</option>
+          <option value="kwsp">EPF i-Invest investment</option>
+          <option value="vip">VIP Portfolio Review</option>
+          <option value="recruitment">Join the team</option>
+          <option value="other">Other</option>
+        </select>
+      </label>
+      <label>State (optional)<select name="negeri"><option value="">Not stated</option>{% for area in site.service_area %}<option value="{{ area | escape }}">{{ area | escape }}</option>{% endfor %}<option value="Lain-lain">Other</option></select></label>
+      <label>Message for WhatsApp (optional)<textarea name="mesej" rows="3" maxlength="500" placeholder="Please avoid account numbers, IC numbers or confidential details."></textarea></label>
+      <label class="consent"><input type="checkbox" name="pdpa" required><span>I agree that my contact details and enquiry source may be kept for follow-up, in line with the <a href="/en/pdpa-notice/">PDPA Notice</a>.</span></label>
+      <button type="submit" class="send">Send request</button>
+      <button class="send" type="button" id="leadWhatsapp" hidden style="display:none">Continue to WhatsApp →</button>
+      <noscript><p>JavaScript is needed to send the form. You can still use the Chat Now on WhatsApp button above.</p></noscript>
+      <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+</details>
+<script type="module" src="{{ '/js/contact-leads.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<footer class="foot">
+  <svg class="foot-swoosh" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="goldf" x1="0" x2="1"><stop offset="0" stop-color="#9a6f10"/><stop offset=".45" stop-color="#f7dc87"/><stop offset="1" stop-color="#b8860b"/></linearGradient></defs><path d="M0 0 C300 70 900 70 1200 0" fill="none" stroke="url(#goldf)" stroke-width="6"/></svg>
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <img src="{{ '/assets/logo-am-3d.webp' | relative_url }}" alt="" width="360" height="283" loading="lazy">
+      <b>ABDUL MU'IZ</b><span>YOUR FINANCIAL KNOWLEDGE HUB</span>
+    </div>
+    <div>
+      <h2 class="fh">Quick Links</h2>
+      <ul class="links">
+        <li><a href="/en/about/">About Me</a></li><li><a href="/en/services/">Services</a></li>
+        <li><a href="/kalkulator/">Calculators</a></li><li><a href="/en/financial-insights/">Financial Insights</a></li><li><a href="/galeri/">Gallery</a></li>
+        <li><a href="/en/#hubungi">Contact</a></li><li><a href="/en/join/">Join Us</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="fh">Follow Me</h2>
+      {% include socials.html %}
+    </div>
+    <div>
+      <h2 class="fh">Contact Me</h2>
+      <p class="ct"><span>WhatsApp</span><a href="{% include wa.html tag="Umum · Footer EN" msg="I have a question and would like to talk to you." %}" target="_blank" rel="noopener">Chat now</a></p>
+      <p class="ct"><a href="tel:+{{ site.contact.whatsapp }}">{{ site.contact.whatsapp_display }}</a></p><p class="ct">Setia Fontains, Penang</p>
+      <p class="ct"><strong>Focus areas:</strong> Northern Region (Penang, Perak, Kedah, Perlis) and the Klang Valley (Kuala Lumpur, Putrajaya, Selangor).</p>
+      <p class="ct"><span>Email</span><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></p>
+    </div>
+  </div>
+  <div class="wrap fine">
+    <nav class="legal" aria-label="Legal links">
+      <a href="/en/pdpa-notice/">PDPA Notice</a><a href="/en/disclaimer/">Disclaimer</a><a href="/en/affiliate-disclosure/">Affiliate Disclosure</a>
+    </nav>
+    <p><strong>A personal website by a marketing representative.</strong> abdulmuiz.my is the personal website of Abdul Mu'iz Abu Bakar and is not the official website of any company. All opinions, views, articles and calculator results on this site are the author's personal views and do not represent the official position of the companies the author represents. For accurate and up-to-date information, please refer to the companies' official websites:</p>
+    <ul class="official">{% for l in site.official_links %}<li><a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.name }} ↗</a></li>{% endfor %}</ul>
+    <p>The content on this site is for general information and education only and is not financial, investment, tax or legal advice. Please refer to the official product documents before making any decision. Some links on this site are affiliate links. Takaful products are subject to terms, conditions and underwriting.</p>
+    <div class="copy"><span>© {{ site.time | date: "%Y" }} Abdul Mu'iz. All rights reserved.</span><span class="g">Grow • Secure • Protect</span></div>
+  </div>
+</footer>

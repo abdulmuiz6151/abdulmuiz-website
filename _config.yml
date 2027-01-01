@@ -80,6 +80,11 @@ defaults:
     values: { image: /assets/og-default.jpg }   # gambar kongsi lalai (1200x630) untuk Google/Facebook/WhatsApp
   - scope: { path: "", type: posts }
     values: { layout: post }
+  # Versi English: semua fail dalam folder en/ (alamat /en/...). Medan `bm:` = alamat pasangan BM.
+  - scope: { path: "en" }
+    values: { lang: en, locale: en_MY }
+  - scope: { path: "en", type: posts }
+    values: { layout: post, lang: en, locale: en_MY, permalink: "/en/financial-insights/:title/" }
 
 plugins:
   - jekyll-seo-tag

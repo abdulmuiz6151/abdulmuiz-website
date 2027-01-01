@@ -1,0 +1,169 @@
+---
+layout: default
+title: "AIA Takaful Agent | Hibah, Medical Card & Critical Illness"
+description: "Contact Abdul Muiz, AIA PUBLIC Takaful Life Planner, for hibah, medical card and family protection information in Northern Malaysia and the Klang Valley."
+css: protect
+service_name: "AIA PUBLIC Takaful protection information"
+service_type: "AIA PUBLIC Takaful Life Planner service"
+bm: /perkhidmatan/protect/
+---
+{% capture wa %}{% include wa.html tag="AIA Takaful · Protect EN" msg="I would like to know about AIA takaful protection." %}{% endcapture %}
+{% capture wa_semak %}{% include wa.html tag="AIA Takaful · Semakan Percuma EN" msg="I would like a free review of my existing protection (takaful/insurance)." %}{% endcapture %}
+{% assign d = site.data.aia_produk %}{% assign e = site.data.aia_produk_en %}
+
+<section class="pt-hero">
+  <div class="pt-hero-bg" aria-hidden="true"><i class="bk b1"></i><i class="bk b2"></i><i class="bk b3"></i></div>
+  <div class="wrap">
+    <nav class="crumbs light" aria-label="Breadcrumb"><a href="/en/">Home</a> <span>/</span> <a href="/en/services/">Services</a> <span>/</span> <span>PROTECT</span></nav>
+    <div class="pt-hero-in">
+      <div class="pt-hero-txt">
+        <p class="pt-kick"><b>PROTECT</b> Your Family</p>
+        <p class="pt-brand">AIA PUBLIC Takaful</p>
+        <h1>Protect your family <em>before you need to</em></h1>
+        <p class="pt-sub">Hibah, medical cards, critical illness and savings. I help you understand them, review what you already have, and choose a takaful plan that fits your family budget.</p>
+        <div class="pt-btns"><a class="btn-gold" href="{{ wa_semak }}" target="_blank" rel="noopener">Free protection review</a><a class="btn-ghost" href="#pelan">See plans ↓</a></div>
+      </div>
+      <div class="pt-visual">
+        <div class="pt-halo" aria-hidden="true"></div>
+        <img class="pt-me" src="{{ '/assets/photos/muiz-hero-cutout.webp' | relative_url }}" width="719" height="1090" alt="Abdul Mu'iz Abu Bakar" fetchpriority="high">
+        <aside class="pt-rep" aria-label="Life Planner status">
+          <p class="who"><b>Abdul Mu'iz Abu Bakar</b>Life Planner · AIA PUBLIC Takaful Bhd.</p>
+          <p class="disc"><b>Not an official AIA website.</b> This is my personal page as a Life Planner and shares general information only. Official information: <a href="https://www.aia.com.my/en/about-aia/aia-subsidiaries/about-aia-public-takaful-bhd.html" target="_blank" rel="noopener">AIA PUBLIC Takaful website</a></p>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="pt-pillars">
+  <div class="wrap">
+    <ul>
+      {% for k in d.kategori limit: 4 %}
+      <li style="--c:{{ k.warna }}"><a href="#asas-{{ k.id }}">{% include pt-ikon.html n=k.ikon %}<b>{{ e.kategori[k.id].nama }}</b><span>{{ e.kategori[k.id].intro }}</span></a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+
+<section class="sec">
+  <div class="wrap narrow">
+    <div class="head"><h2>Why does protection matter?</h2></div>
+    <p>Your income is your family's biggest asset. If death, disability or critical illness strikes, daily expenses, the home loan and your children's education still have to go on. Hospital costs also rise every year. Takaful protection helps make sure your family does not carry the financial burden alone at the hardest time.</p>
+    <div class="ben-row red">
+      <div><b>Income</b><span>replaces income for your family if disaster strikes</span></div>
+      <div><b>Medical costs</b><span>pays hospital and surgery bills</span></div>
+      <div><b>Peace of mind</b><span>based on mutual help and Shariah-compliant</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec tint" id="keperluan">
+  <div class="wrap">
+    <div class="head"><h2>4 basics of protection: when do they pay?</h2></div>
+    <p class="pt-intro">Each type of protection has a different job. Many people think a medical card is enough, but it does not replace your income if you cannot work.</p>
+    <div class="pt-asas">
+      <article class="pt-as rv" id="asas-hayat" style="--c:#c9352c">
+        {% include pt-ikon.html n="hibah" %}
+        <h3>Hibah / Life Takaful</h3>
+        <dl><dt>When does it pay?</dt><dd>Death or total &amp; permanent disability (TPD). A cash lump sum to your nominee.</dd>
+        <dt>Why do you need it?</dt><dd>Replaces income for your family: home loan, daily expenses, children's education. Through hibah, the benefit goes straight to your nominee without waiting for the faraid process.</dd></dl>
+        <a href="#pelan" data-tab="hayat">See hibah plans →</a>
+      </article>
+      <article class="pt-as rv" id="asas-perubatan" style="--c:#2f6fd0">
+        {% include pt-ikon.html n="medical" %}
+        <h3>Medical Card</h3>
+        <dl><dt>When does it pay?</dt><dd>When you are hospitalised or have surgery. Bills are paid directly to panel hospitals, within plan limits.</dd>
+        <dt>Why do you need it?</dt><dd>Private treatment costs rise every year. One hospital stay can reach tens of thousands of ringgit and wipe out your savings.</dd></dl>
+        <a href="#pelan" data-tab="perubatan">See medical plans →</a>
+      </article>
+      <article class="pt-as rv" id="asas-kritikal" style="--c:#8e44ad">
+        {% include pt-ikon.html n="kritikal" %}
+        <h3>Critical Illness</h3>
+        <dl><dt>When does it pay?</dt><dd>When diagnosed with a covered critical illness, such as cancer, stroke or heart attack. A cash lump sum to you.</dd>
+        <dt>Why do you need it?</dt><dd>You are still alive but may not be able to work for months. This money supports your family, outpatient medicine and recovery.</dd></dl>
+        <a href="#pelan" data-tab="kritikal">See critical illness plans →</a>
+      </article>
+      <article class="pt-as rv" id="asas-simpanan" style="--c:#0f9b8e">
+        {% include pt-ikon.html n="simpanan" %}
+        <h3>Savings &amp; Investment</h3>
+        <dl><dt>When does it pay?</dt><dd>According to the plan schedule (for example regular cash payments or at maturity), together with life cover.</dd>
+        <dt>Why do you need it?</dt><dd>Disciplined savings for long-term goals such as children's education, Hajj or legacy. Investment returns are not guaranteed.</dd></dl>
+        <a href="#pelan" data-tab="simpanan">See savings plans →</a>
+      </article>
+    </div>
+    <p class="pt-lain">There are also special plans for <a href="#pelan" data-tab="lain"><b>women &amp; accidents</b></a> and the <a href="#pelan" data-tab="hnw"><b>High Net Worth</b></a> series.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap narrow">
+    <div class="head"><h2>Free protection review</h2></div>
+    <p>Already have an insurance policy or takaful certificate, but not sure it is enough? I can review it for free, with no obligation.</p>
+    <ol class="steps">
+      <li><b>Share your details</b><span>Tell me about your current cover and dependants on WhatsApp.</span></li>
+      <li><b>Needs analysis</b><span>We work out your life, medical and critical illness needs together.</span></li>
+      <li><b>Spot the gaps</b><span>See what is already enough and what is still missing.</span></li>
+      <li><b>Clear options</b><span>Plan choices that fit your budget, with benefits and exclusions explained.</span></li>
+    </ol>
+    <div class="svc-btns center"><a class="btn-wa big" href="{{ wa_semak }}" target="_blank" rel="noopener">Request a free review →</a><a class="btn-ghost dark" href="{{ '/kalkulator/perlindungan-kewangan/' | relative_url }}">Calculate first yourself: Protection Calculator</a></div>
+  </div>
+</section>
+
+<section class="sec pt-pelan-sec" id="pelan">
+  <div class="wrap">
+    <div class="head"><h2>Takaful Protection Solutions for You &amp; Your Family</h2></div>
+    <p class="pt-intro">Choose a category to see a summary of each plan. Tap <b>Full details</b> for exact information from the takaful provider's official website.</p>
+    <div class="pt-tabs" role="tablist" aria-label="Plan categories" hidden>
+      {% for k in d.kategori %}<button type="button" role="tab" data-tab="{{ k.id }}" style="--c:{{ k.warna }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">{% include pt-ikon.html n=k.ikon %}{{ e.kategori[k.id].nama }}</button>{% endfor %}
+    </div>
+    {% for k in d.kategori %}
+    <div class="pt-grp" data-grp="{{ k.id }}" role="tabpanel" style="--c:{{ k.warna }}">
+      <h3 class="pt-grp-h">{{ e.kategori[k.id].nama }}</h3>
+      <p class="pt-grp-in">{{ e.kategori[k.id].intro }}</p>
+      <div class="pt-cards">
+        {% assign senarai = d.produk | where: "kat", k.id %}
+        {% for p in senarai %}{% unless p.papar == false %}
+        {% capture m %}I would like to know about the {{ p.nama }} plan.{% endcapture %}{% capture wa_p %}{% include wa.html tag="AIA Takaful · Pelan EN" msg=m %}{% endcapture %}{% assign pe = e.produk[p.nama] %}
+        {% assign url = p.laman | default: p.brosur %}
+        <article class="pt-card">
+          {% include pt-ikon.html n=k.ikon %}
+          <span class="pt-cat">{{ e.kategori[k.id].nama }}</span>
+          <h4 class="pt-name">{{ p.nama }}</h4>
+          <p class="pt-desc">{{ pe.desc | default: p.desc }}</p>
+          <ul>{% assign poin = pe.poin | default: p.poin %}{% for x in poin %}<li>{{ x }}</li>{% endfor %}</ul>
+          {% if p.nota %}<p class="pt-nota">{{ pe.nota | default: p.nota }}</p>{% endif %}
+          <a class="pt-ask" href="{{ wa_p | strip }}" target="_blank" rel="noopener">Ask me on WhatsApp</a>
+          <a class="pt-ribbon" href="{{ url }}" target="_blank" rel="noopener" data-pelan="{{ p.nama }}">Full details<span>{% if p.laman %}aia.com.my{% else %}AIA brochure{% endif %} ↗</span></a>
+        </article>
+        {% endunless %}{% endfor %}
+      </div>
+      {% if k.id == "perubatan" %}<p class="pt-tip">Want a medical card and life cover in one certificate? The <b>A-Plus Health360-i</b> rider can be added to <b>A-Life Idaman</b>.</p>{% endif %}
+    </div>
+    {% endfor %}
+    <p class="sc-small pt-small">The summaries above are for general reference only and are not a complete list. Benefits, limits, exclusions and contributions depend on the plan, your age and your choices, and are subject to underwriting. The "Full details" button takes you to the <a href="https://www.aia.com.my/" target="_blank" rel="noopener">official AIA website</a> for the latest information and brochures; all Product Disclosure Sheets are on the <a href="https://www.aia.com.my/en/our-products/policy-disclosure-sheet.html" target="_blank" rel="noopener">AIA PDS page</a>.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap narrow">
+    <div class="head"><h2>Frequently asked questions</h2></div>
+    <div class="faq">
+      <details><summary>How is takaful different from conventional insurance?</summary><p>Takaful is based on mutual help (ta'awun). Participants contribute to a shared fund managed according to Shariah, free of riba (interest), gharar (uncertainty) and maisir (gambling).</p></details>
+      <details><summary>I already have a medical card. Do I need hibah and critical illness too?</summary><p>A medical card pays hospital bills, but it does not replace your income. Hibah protects your family if you pass away or become disabled, while a critical illness plan gives you cash while you are ill and unable to work.</p></details>
+      <details><summary>How much cover do I need?</summary><p>It depends on your income, dependants, debts and existing savings. Try the <a href="{{ '/kalkulator/perlindungan-kewangan/' | relative_url }}">Protection Calculator</a> or ask for a free review for a clearer estimate.</p></details>
+      <details><summary>I already have cover from my employer. Do I still need more?</summary><p>Employer cover usually ends when you change or leave your job, and the amount may be limited. It is good as an extra, but check whether it is enough for your family.</p></details>
+      <details><summary>Can I apply if I have a medical history?</summary><p>You can apply, but the application is subject to underwriting. Declare your health history honestly so future claims are not a problem.</p></details>
+      <details><summary>What is the free-look period?</summary><p>A period after you receive the certificate, usually 15 days, during which you can cancel the plan and get your contribution back, subject to terms.</p></details>
+    </div>
+    <p><a class="more" href="{{ '/ilmu-kewangan/takaful-istilah-asas/' | relative_url }}">Read (in Malay): basic takaful terms you should know →</a></p>
+    <aside class="post-cta protect">
+      <h2>Protect your family today</h2>
+      <p>WhatsApp me for a free protection review or to ask about AIA PUBLIC Takaful plans. No obligation.</p>
+      <p>Looking for a takaful agent in Northern Malaysia or the Klang Valley? Get an estimate with the <a href="/kalkulator/perlindungan-kewangan/">financial protection calculator</a> and contact me for a discussion.</p>
+      <a class="btn-wa" href="{{ wa }}" target="_blank" rel="noopener">WhatsApp {{ site.contact.whatsapp_display }}</a>
+    </aside>
+    <aside class="post-note"><strong>Disclaimer:</strong> This page is prepared by Abdul Mu'iz Abu Bakar, a Life Planner with AIA PUBLIC Takaful Bhd., for general information. It is not an official website or communication of AIA PUBLIC Takaful Bhd. and is not financial advice. All takaful plans are subject to terms, conditions, exclusions and underwriting. For savings and investment-linked plans, returns are not guaranteed and illustrations are not guarantees. Please read the brochure, Product Disclosure Sheet and takaful certificate before joining any plan.</aside>
+  </div>
+</section>
+
+<script src="{{ '/js/protect.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
