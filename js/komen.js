@@ -1,5 +1,6 @@
 /* Ruangan komen artikel: baca komen yang diluluskan dan hantar komen baru ke Cloudflare Worker. */
 (function () {
+  var EN = document.documentElement.lang === 'en';
   var box = document.querySelector('.komen');
   if (!box) return;
   var api = box.dataset.api.replace(/\/$/, '') + '/api/komen';
@@ -12,12 +13,12 @@
   var penulis = box.dataset.penulis || "Abdul Mu'iz";
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-  function tarikh(ms) { return new Date(ms).toLocaleDateString('ms-MY', { day: 'numeric', month: 'long', year: 'numeric' }); }
+  function tarikh(ms) { return new Date(ms).toLocaleDateString(EN ? 'en-MY' : 'ms-MY', { day: 'numeric', month: 'long', year: 'numeric' }); }
   function huruf(nama) { return (nama.trim()[0] || '?').toUpperCase(); }
 
   function papar(list) {
     senarai.textContent = '';
-    if (!list.length) { senarai.appendChild(el('p', 'muted small', 'Belum ada komen. Jadilah yang pertama berkongsi pendapat!')); return; }
+    if (!list.length) { senarai.appendChild(el('p', 'muted small', (EN ? 'No comments yet. Be the first to share your thoughts!' : 'Belum ada komen. Jadilah yang pertama berkongsi pendapat!'))); return; }
     n.textContent = '(' + list.length + ')'; n.hidden = false;
     list.forEach(function (k) {
       var c = el('article', 'komen-item');
@@ -39,26 +40,26 @@
   fetch(api + '?halaman=' + encodeURIComponent(halaman))
     .then(function (r) { return r.json(); })
     .then(function (d) { papar(d.komen || []); })
-    .catch(function () { senarai.textContent = ''; senarai.appendChild(el('p', 'muted small', 'Komen tidak dapat dimuatkan sekarang.')); });
+    .catch(function () { senarai.textContent = ''; senarai.appendChild(el('p', 'muted small', (EN ? 'Comments cannot be loaded right now.' : 'Komen tidak dapat dimuatkan sekarang.'))); });
 
   function say(msg, ok) { status.textContent = msg; status.hidden = false; status.className = 'komen-status ' + (ok ? 'ok' : 'err'); }
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var nama = form.nama.value.trim(), teks = form.teks.value.trim();
-    if (nama.length < 2) return say('Sila tulis nama anda.');
-    if (teks.length < 3) return say('Sila tulis komen anda.');
-    var btn = form.querySelector('button'); btn.disabled = true; btn.textContent = 'Menghantar…';
+    if (nama.length < 2) return say(EN ? 'Please write your name.' : 'Sila tulis nama anda.');
+    if (teks.length < 3) return say(EN ? 'Please write your comment.' : 'Sila tulis komen anda.');
+    var btn = form.querySelector('button'); btn.disabled = true; btn.textContent = EN ? 'Sending…' : 'Menghantar…';
     fetch(api, {
       method: 'POST', headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ halaman: halaman, tajuk: box.dataset.tajuk, nama: nama, teks: teks, laman_web: form.laman_web.value, masa: Date.now() - mula })
     }).then(function (r) { return r.json(); }).then(function (d) {
       if (!d.ok) throw new Error(d.ralat || 'Gagal');
       form.teks.value = '';
-      say('Terima kasih, ' + nama + '! Komen anda telah diterima dan akan dipaparkan selepas disemak.', true);
+      say(EN ? 'Thank you, ' + nama + '! Your comment has been received and will appear after review.' : 'Terima kasih, ' + nama + '! Komen anda telah diterima dan akan dipaparkan selepas disemak.', true);
       if (window.gtag) gtag('event', 'komen_hantar', { item_id: halaman });
     }).catch(function (err) {
-      say(err.message && err.message !== 'Failed to fetch' ? err.message : 'Maaf, komen tidak dapat dihantar. Cuba lagi atau WhatsApp saya.');
-    }).finally(function () { btn.disabled = false; btn.textContent = 'Hantar komen'; });
+      say(err.message && err.message !== 'Failed to fetch' ? err.message : (EN ? 'Sorry, your comment could not be sent. Try again or WhatsApp me.' : 'Maaf, komen tidak dapat dihantar. Cuba lagi atau WhatsApp saya.'));
+    }).finally(function () { btn.disabled = false; btn.textContent = EN ? 'Post comment' : 'Hantar komen'; });
   });
 })();

@@ -330,8 +330,9 @@ document.querySelectorAll('.share').forEach(function (box) {
         return;
       }
       copy(title + '\n' + link).then(function () {
-        say(app ? 'Pautan disalin. Buka ' + app + ', kemudian tampal (paste) pautan dalam Story, bio atau mesej anda.'
-                : 'Pautan artikel telah disalin. Tampal (paste) di mana-mana untuk kongsi.');
+        var en = document.documentElement.lang === 'en';
+        say(app ? (en ? 'Link copied. Open ' + app + ', then paste the link in your Story, bio or message.' : 'Pautan disalin. Buka ' + app + ', kemudian tampal (paste) pautan dalam Story, bio atau mesej anda.')
+                : (en ? 'Article link copied. Paste it anywhere to share.' : 'Pautan artikel telah disalin. Tampal (paste) di mana-mana untuk kongsi.'));
       });
     });
   });

@@ -1,0 +1,25 @@
+# English end-of-article CTA boxes (same keys as cta.yml)
+astute:
+  tag: "Astute · Artikel EN"
+  tajuk: "Interested in unit trusts?"
+  teks: "I am a marketing representative of Astute Fund Management. If you would like to know more about the funds offered, conventional or Islamic, contact me for a no-obligation chat."
+  butang: "Ask about unit trusts"
+  topik: "unit trusts"
+ilindung:
+  tag: "i-Lindung · Artikel EN"
+  tajuk: "Want to know about i-Lindung KWSP?"
+  teks: "I am an i-Lindung KWSP affiliate partner. If you want to understand the protection you can subscribe to directly through your EPF account, contact me and I can walk you through the steps."
+  butang: "Ask about i-Lindung"
+  topik: "i-Lindung KWSP"
+aia:
+  tag: "AIA Takaful · Artikel EN"
+  tajuk: "Need takaful protection?"
+  teks: "I am an AIA Public Takaful Life Planner. If you want to review your current cover or understand life and medical takaful options, contact me for a discussion session."
+  butang: "Ask about takaful"
+  topik: "takaful"
+persaraan:
+  tag: "Persaraan · Artikel EN"
+  tajuk: "Want to plan your retirement?"
+  teks: "Try the retirement calculator first for a rough estimate. If you want to discuss next steps, whether through EPF, unit trusts or a mix, contact me."
+  butang: "Discuss retirement planning"
+  topik: "retirement planning"

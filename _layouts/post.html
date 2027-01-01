@@ -1,34 +1,35 @@
 ---
 layout: default
 ---
+{% if page.lang == "en" %}{% assign en = true %}{% case page.category %}{% when "Pelaburan" %}{% assign catn = "Investing" %}{% when "Persaraan" %}{% assign catn = "Retirement" %}{% when "Perlindungan" %}{% assign catn = "Protection" %}{% else %}{% assign catn = page.category %}{% endcase %}{% else %}{% assign en = false %}{% assign catn = page.category %}{% endif %}
 {% case page.category %}{% when "Pelaburan" %}{% assign c = "grow" %}{% when "Perlindungan" %}{% assign c = "protect" %}{% else %}{% assign c = "secure" %}{% endcase %}
 <article class="post">
   <header class="post-hero">
     <div class="wrap narrow">
-      <nav class="crumbs" aria-label="Laluan"><a href="{{ '/' | relative_url }}">Utama</a> <span>/</span> <a href="{{ '/ilmu-kewangan/' | relative_url }}">Ilmu Kewangan</a> <span>/</span> <span>{{ page.category }}</span></nav>
-      <span class="tag {{ c }} inline">{{ page.category }}</span>
+      {% if en %}<nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">Home</a> <span>/</span> <a href="/en/financial-insights/">Financial Insights</a> <span>/</span> <span>{{ catn }}</span></nav>{% else %}<nav class="crumbs" aria-label="Laluan"><a href="{{ '/' | relative_url }}">Utama</a> <span>/</span> <a href="{{ '/ilmu-kewangan/' | relative_url }}">Ilmu Kewangan</a> <span>/</span> <span>{{ page.category }}</span></nav>{% endif %}
+      <span class="tag {{ c }} inline">{{ catn }}</span>
       <h1>{{ page.title }}</h1>
       <p class="post-lead">{{ page.description }}</p>
-      <p class="byline">Oleh <b>{{ site.author.name }}</b> · <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d/%-m/%Y" }}</time> · {% assign w = content | number_of_words %}{{ w | divided_by: 200 | at_least: 1 }} min bacaan</p>
+      <p class="byline">{% if en %}By{% else %}Oleh{% endif %} <b>{{ site.author.name }}</b> · <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d/%-m/%Y" }}</time> · {% assign w = content | number_of_words %}{{ w | divided_by: 200 | at_least: 1 }}{% if en %} min read{% else %} min bacaan{% endif %}</p>
       {% include share.html compact=true %}
     </div>
   </header>
   <div class="wrap narrow post-body">
-    {% if page.poster %}<figure class="post-poster"><img src="{{ page.poster | relative_url }}" alt="Poster: {{ page.title | escape }}" loading="eager"><figcaption>Poster asal oleh {{ site.author.name }}</figcaption></figure>{% elsif page.thumb %}<figure class="post-fig"><img src="{{ page.thumb | relative_url }}" alt="Ilustrasi: {{ page.title | escape }}" width="900" height="510"></figure>{% endif %}
+    {% if page.poster %}<figure class="post-poster"><img src="{{ page.poster | relative_url }}" alt="Poster: {{ page.title | escape }}" loading="eager"><figcaption>{% if en %}Original poster by{% else %}Poster asal oleh{% endif %} {{ site.author.name }}</figcaption></figure>{% elsif page.thumb %}<figure class="post-fig"><img src="{{ page.thumb | relative_url }}" alt="{% if en %}Illustration{% else %}Ilustrasi{% endif %}: {{ page.title | escape }}" width="900" height="510"></figure>{% endif %}
     {{ content }}
     {% include share.html %}
-    {% assign k = page.cta | default: "persaraan" %}{% assign cta = site.data.cta[k] %}
+    {% assign k = page.cta | default: "persaraan" %}{% if en %}{% assign cta = site.data.cta_en[k] %}{% else %}{% assign cta = site.data.cta[k] %}{% endif %}
     <aside class="post-cta {{ c }}">
       <h2>{{ cta.tajuk }}</h2>
       <p>{{ cta.teks }}</p>
-      <a class="btn-wa" {% capture _m %}saya baru baca artikel "{{ page.title }}" dan ingin bertanya tentang {{ cta.topik }}.{% endcapture %}href="{% include wa.html tag=cta.tag msg=_m %}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.4-.7-2.9-1.2-4.7-4.1-4.8-4.3-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg>{{ cta.butang }}</a>
-      <p class="cta-sub">atau hubungi <a href="tel:+{{ site.contact.whatsapp }}">{{ site.contact.whatsapp_display }}</a></p>
+      <a class="btn-wa" {% capture _m %}{% if en %}I just read the article "{{ page.title }}" and would like to ask about {{ cta.topik }}.{% else %}saya baru baca artikel "{{ page.title }}" dan ingin bertanya tentang {{ cta.topik }}.{% endif %}{% endcapture %}href="{% include wa.html tag=cta.tag msg=_m %}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.4-.7-2.9-1.2-4.7-4.1-4.8-4.3-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg>{{ cta.butang }}</a>
+      <p class="cta-sub">{% if en %}or call{% else %}atau hubungi{% endif %} <a href="tel:+{{ site.contact.whatsapp }}">{{ site.contact.whatsapp_display }}</a></p>
     </aside>
     <aside class="author">
       <img src="{{ '/assets/photos/muiz-suit-half-body-sq.jpg' | relative_url }}" alt="Abdul Mu'iz Abu Bakar" width="96" height="96" loading="lazy">
-      <div><span class="au-k">Ditulis oleh</span><img class="au-sig au-sig-l" src="{{ '/assets/brand/tandatangan-hitam.webp' | relative_url }}" alt="{{ site.author.name }}" width="1200" height="429" loading="lazy"><img class="au-sig au-sig-d" src="{{ '/assets/brand/tandatangan-putih.webp' | relative_url }}" alt="" width="1200" height="429" loading="lazy"><p class="au-r">Wakil Pemasaran, Astute Fund Management · Rakan Affiliate i-Lindung KWSP · Life Planner, AIA Public Takaful</p><p class="au-c">WhatsApp: <a href="{% include wa.html tag="Umum · Kotak Penulis" msg="saya baru baca artikel anda di abdulmuiz.my dan ingin bertanya." %}" target="_blank" rel="noopener">{{ site.contact.whatsapp_display }}</a></p></div>
+      <div><span class="au-k">{% if en %}Written by{% else %}Ditulis oleh{% endif %}</span><img class="au-sig au-sig-l" src="{{ '/assets/brand/tandatangan-hitam.webp' | relative_url }}" alt="{{ site.author.name }}" width="1200" height="429" loading="lazy"><img class="au-sig au-sig-d" src="{{ '/assets/brand/tandatangan-putih.webp' | relative_url }}" alt="" width="1200" height="429" loading="lazy"><p class="au-r">{% if en %}Marketing Representative, Astute Fund Management · i-Lindung KWSP Affiliate Partner · Life Planner, AIA Public Takaful{% else %}Wakil Pemasaran, Astute Fund Management · Rakan Affiliate i-Lindung KWSP · Life Planner, AIA Public Takaful{% endif %}</p><p class="au-c">WhatsApp: <a href="{% if en %}{% include wa.html tag="Umum · Kotak Penulis EN" msg="I just read your article on abdulmuiz.my and would like to ask a question." %}{% else %}{% include wa.html tag="Umum · Kotak Penulis" msg="saya baru baca artikel anda di abdulmuiz.my dan ingin bertanya." %}{% endif %}" target="_blank" rel="noopener">{{ site.contact.whatsapp_display }}</a></p></div>
     </aside>
-    <aside class="post-note"><strong>Penafian:</strong> Artikel ini ditulis oleh {{ site.author.name }} untuk tujuan pendidikan dan maklumat umum sahaja. Segala pendapat dan pandangan di dalamnya ialah pandangan peribadi penulis, bukan maklumat atau pendirian rasmi mana-mana syarikat, dan bukan nasihat kewangan atau pelaburan. Untuk maklumat rasmi, sila rujuk laman web rasmi syarikat dan dokumen produk (seperti prospektus, Lembaran Penerangan Produk atau sijil takaful) sebelum membuat keputusan.</aside>
+    {% if en %}<aside class="post-note"><strong>Disclaimer:</strong> This article is written by {{ site.author.name }} for education and general information only. All opinions and views in it are the author's personal views, not official information or the position of any company, and are not financial or investment advice. For official information, please refer to the company's official website and product documents (such as the prospectus, Product Highlights Sheet or takaful certificate) before making a decision.{% if page.bm %} This is an English version of <a href="{{ page.bm }}">the original article in Bahasa Melayu</a>.{% endif %}</aside>{% else %}<aside class="post-note"><strong>Penafian:</strong> Artikel ini ditulis oleh {{ site.author.name }} untuk tujuan pendidikan dan maklumat umum sahaja. Segala pendapat dan pandangan di dalamnya ialah pandangan peribadi penulis, bukan maklumat atau pendirian rasmi mana-mana syarikat, dan bukan nasihat kewangan atau pelaburan. Untuk maklumat rasmi, sila rujuk laman web rasmi syarikat dan dokumen produk (seperti prospektus, Lembaran Penerangan Produk atau sijil takaful) sebelum membuat keputusan.</aside>{% endif %}
     {% if site.comments.api and site.comments.api != "" %}
     {% include komen.html %}
     {% else %}
@@ -47,7 +48,7 @@ layout: default
   {% if rel.size > 0 %}
   <section class="sec tint">
     <div class="wrap">
-      <div class="head"><h2>Artikel lain</h2><a class="more" href="{{ '/ilmu-kewangan/' | relative_url }}">Lihat semua artikel →</a></div>
+      {% if en %}<div class="head"><h2>More articles</h2><a class="more" href="/en/financial-insights/">See all articles →</a></div>{% else %}<div class="head"><h2>Artikel lain</h2><a class="more" href="{{ '/ilmu-kewangan/' | relative_url }}">Lihat semua artikel →</a></div>{% endif %}
       <div class="articles">{% for p in rel %}{% include post-card.html post=p %}{% endfor %}</div>
     </div>
   </section>
@@ -55,7 +56,8 @@ layout: default
 </article>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
- {"@type":"ListItem","position":1,"name":"Utama","item":"{{ site.url }}/"},
- {"@type":"ListItem","position":2,"name":"Ilmu Kewangan","item":"{{ site.url }}/ilmu-kewangan/"},
+{% if en %} {"@type":"ListItem","position":1,"name":"Home","item":"{{ site.url }}/en/"},
+ {"@type":"ListItem","position":2,"name":"Financial Insights","item":"{{ site.url }}/en/financial-insights/"},{% else %} {"@type":"ListItem","position":1,"name":"Utama","item":"{{ site.url }}/"},
+ {"@type":"ListItem","position":2,"name":"Ilmu Kewangan","item":"{{ site.url }}/ilmu-kewangan/"},{% endif %}
  {"@type":"ListItem","position":3,"name":{{ page.title | jsonify }},"item":"{{ page.url | absolute_url }}"}]}
 </script>
