@@ -1,35 +1,38 @@
-<a class="skip" href="#isi">Langkau ke kandungan</a>
+<a class="skip" href="#isi">{% if lang_en %}Skip to content{% else %}Langkau ke kandungan{% endif %}</a>
 <div class="strip">
   <div class="wrap strip-in">
     <p class="gsp">Grow <i>♦</i> Secure <i>♦</i> Protect <span>│　{{ site.tagline }}</span></p>
-    <div class="follow"><span>Ikuti saya:</span>{% include socials.html %}</div>
+    <div class="lang-sw" role="group" aria-label="Bahasa / Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>{% if lang_en %}<a href="{{ lang_alt }}" lang="ms" hreflang="ms" data-lang="ms">BM</a><a class="on" aria-current="true" lang="en">EN</a>{% else %}<a class="on" aria-current="true" lang="ms">BM</a><a href="{{ lang_alt }}" lang="en" hreflang="en" data-lang="en">EN</a>{% endif %}</div>
+    <div class="follow"><span>{% if lang_en %}Follow me:{% else %}Ikuti saya:{% endif %}</span>{% include socials.html %}</div>
   </div>
 </div>
 <header class="top">
   <div class="wrap bar">
-    <a class="brand" href="{{ '/' | relative_url }}" aria-label="abdulmuiz.my, laman utama">
+    <a class="brand" href="{% if lang_en %}/en/{% else %}/{% endif %}" aria-label="abdulmuiz.my, {% if lang_en %}home{% else %}laman utama{% endif %}">
       <span class="badge"><img src="{{ '/assets/v2/am.webp' | relative_url }}" alt="" width="360" height="283"></span>
       <span class="word"><b>abdulmuiz.my</b><small>YOUR FINANCIAL KNOWLEDGE HUB</small></span>
     </a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
     {% assign u = page.url %}
-    <nav id="nav" aria-label="Menu utama">
-      <a href="/" {% if u == "/" %}class="on" aria-current="page"{% endif %}>Utama</a>
-      <a href="/#tentang">Tentang Saya</a>
-      {% for group in site.data.navigation %}
+    {% if lang_en %}{% assign home = "/en/" %}{% assign navs = site.data.navigation_en %}{% else %}{% assign home = "/" %}{% assign navs = site.data.navigation %}{% endif %}
+    <nav id="nav" aria-label="{% if lang_en %}Main menu{% else %}Menu utama{% endif %}">
+      <a href="{{ home }}" {% if u == home %}class="on" aria-current="page"{% endif %}>{% if lang_en %}Home{% else %}Utama{% endif %}</a>
+      <a href="{{ home }}#tentang">{% if lang_en %}About Me{% else %}Tentang Saya{% endif %}</a>
+      {% for group in navs %}
       <details class="drop"><summary>{{ group.title }}</summary>
         <div>{% for item in group.links %}<a href="{{ item[1] }}">{{ item[0] }}</a>{% endfor %}</div>
       </details>
       {% endfor %}
-      <a href="/#hubungi">Hubungi</a>
+      <a href="{{ home }}#hubungi">{% if lang_en %}Contact{% else %}Hubungi{% endif %}</a>
       <a class="vip-btn{% if u contains '/vip/' %} on{% endif %}" href="{{ '/vip/' | relative_url }}"{% if u contains '/vip/' %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 8.5 7.5 12 12 5l4.5 7L21 8.5 19 18H5zM5 19.5h14V21H5z"/></svg><span>VIP Access</span></a>
     </nav>
-    <button class="finder" aria-label="Cari artikel" aria-controls="searchBox" type="button"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg></button>
-    <a class="gold book" href="{% include wa.html tag="Temu Janji · Menu" msg="saya ingin set temu janji sesi perbincangan kewangan 45 minit dengan anda." %}">Tempah Sesi</a>
+    <button class="finder" aria-label="{% if lang_en %}Search articles{% else %}Cari artikel{% endif %}" aria-controls="searchBox" type="button"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg></button>
+    {% if lang_en %}<a class="gold book" href="{% include wa.html tag="Temu Janji · Menu EN" msg="I would like to book a 45-minute financial discussion session with you." %}">Book a Session</a>{% else %}<a class="gold book" href="{% include wa.html tag="Temu Janji · Menu" msg="saya ingin set temu janji sesi perbincangan kewangan 45 minit dengan anda." %}">Tempah Sesi</a>{% endif %}
   </div>
 </header>
-<dialog id="searchBox" aria-label="Cari artikel">
-  <form method="dialog"><button aria-label="Tutup">×</button></form>
-  <label>Cari artikel<input type="search" autofocus></label>
-  <div aria-live="polite">{% for post in site.posts %}<a href="{{ post.url }}">{{ post.title | escape }}</a>{% endfor %}<p hidden>Tiada artikel ditemui.</p></div>
+{% if lang_en %}{% assign _sp = site.posts | where: "lang", "en" %}{% if _sp.size == 0 %}{% assign _sp = site.posts %}{% endif %}{% else %}{% assign _sp = site.posts | where_exp: "p", "p.lang != 'en'" %}{% endif %}
+<dialog id="searchBox" aria-label="{% if lang_en %}Search articles{% else %}Cari artikel{% endif %}">
+  <form method="dialog"><button aria-label="{% if lang_en %}Close{% else %}Tutup{% endif %}">×</button></form>
+  <label>{% if lang_en %}Search articles{% else %}Cari artikel{% endif %}<input type="search" autofocus></label>
+  <div aria-live="polite">{% for post in _sp %}<a href="{{ post.url }}">{{ post.title | escape }}</a>{% endfor %}<p hidden>{% if lang_en %}No articles found.{% else %}Tiada artikel ditemui.{% endif %}</p></div>
 </dialog>

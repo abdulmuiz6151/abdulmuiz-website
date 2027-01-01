@@ -5,15 +5,15 @@
   Muncul selepas 25 saat, telefon sahaja, tidak serentak dengan pop-up sambutan.
   Ditutup = senyap 14 hari. Untuk uji: ?app=1 (Android) atau ?app=ios.
 {% endcomment %}
-<div class="pa" id="pasang-app" hidden role="dialog" aria-label="Tambah laman ke skrin telefon">
+<div class="pa" id="pasang-app" hidden role="dialog" aria-label="{% if page.lang == "en" %}Add this site to your phone home screen{% else %}Tambah laman ke skrin telefon{% endif %}">
   <img class="pa-ikon" src="{{ '/assets/app/ikon-192.png' | relative_url }}" alt="" width="44" height="44">
   <div class="pa-teks">
-    <strong>Simpan abdulmuiz.my di telefon</strong>
-    <span class="pa-and">Jadi ikon di skrin utama. Sekali tekan, terus buka.</span>
-    <span class="pa-ios" hidden>Tekan <svg viewBox="0 0 24 24" width="15" height="15" aria-label="butang Kongsi"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3m0 0L8 7m4-4 4 4M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg> Kongsi di bawah, kemudian pilih <b>Add to Home Screen</b>.</span>
+    <strong>{% if page.lang == "en" %}Save abdulmuiz.my to your phone{% else %}Simpan abdulmuiz.my di telefon{% endif %}</strong>
+    <span class="pa-and">{% if page.lang == "en" %}It becomes an icon on your home screen. One tap and it opens.{% else %}Jadi ikon di skrin utama. Sekali tekan, terus buka.{% endif %}</span>
+    <span class="pa-ios" hidden>{% if page.lang == "en" %}Tap <svg{% else %}Tekan <svg{% endif %} viewBox="0 0 24 24" width="15" height="15" {% if page.lang == "en" %}aria-label="Share button"{% else %}aria-label="butang Kongsi"{% endif %}><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3m0 0L8 7m4-4 4 4M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/>{% if page.lang == "en" %}</svg> Share below, then choose <b>Add to Home Screen</b>.{% else %}</svg> Kongsi di bawah, kemudian pilih <b>Add to Home Screen</b>.{% endif %}</span>
   </div>
-  <button type="button" class="pa-btn">Tambah</button>
-  <button type="button" class="pa-x" aria-label="Tutup">×</button>
+  <button type="button" class="pa-btn"{% if page.lang == "en" %}>Add</button>{% else %}>Tambah</button>{% endif %}
+  <button type="button" {% if page.lang == "en" %}class="pa-x" aria-label="Close"{% else %}class="pa-x" aria-label="Tutup"{% endif %}>×</button>
 </div>
 <style>
 .pa{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:900;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;background:#0b1f4b;color:#fff;border:1.5px solid #d4a63a;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35);font:14px/1.35 Inter,sans-serif;transform:translateY(140%);transition:transform .35s ease;max-width:520px;margin:0 auto}

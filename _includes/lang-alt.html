@@ -1,0 +1,16 @@
+{%- comment -%}
+  Cari pasangan bahasa halaman ini (BM <-> English).
+  Halaman English ada medan `bm:` = alamat halaman BM yang sama.
+  Keluaran: lang_en (true/false), lang_alt (alamat bahasa lain), lang_pair (true jika pasangan wujud).
+{%- endcomment -%}
+{%- assign lang_en = false -%}{%- if page.lang == "en" -%}{%- assign lang_en = true -%}{%- endif -%}
+{%- assign lang_pair = false -%}
+{%- if lang_en -%}
+  {%- assign lang_alt = "/" -%}
+  {%- if page.bm -%}{%- assign lang_alt = page.bm -%}{%- assign lang_pair = true -%}{%- endif -%}
+{%- else -%}
+  {%- assign lang_alt = "/en/" -%}
+  {%- assign _m = site.pages | where: "bm", page.url | first -%}
+  {%- unless _m -%}{%- assign _m = site.posts | where: "bm", page.url | first -%}{%- endunless -%}
+  {%- if _m -%}{%- assign lang_alt = _m.url -%}{%- assign lang_pair = true -%}{%- endif -%}
+{%- endif -%}

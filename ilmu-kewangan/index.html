@@ -12,13 +12,13 @@ description: "Koleksi artikel ilmu kewangan dalam Bahasa Melayu: asas pelaburan 
 </section>
 <section class="sec">
   <div class="wrap">
-    {% assign cats = site.posts | map: "category" | uniq %}
+    {% assign bm_posts = site.posts | where_exp: "p", "p.lang != 'en'" %}{% assign cats = bm_posts | map: "category" | uniq %}
     <div class="filters" role="group" aria-label="Tapis mengikut topik">
       <button type="button" aria-pressed="true" data-f="">Semua</button>
       {% for c in cats %}<button type="button" aria-pressed="false" data-f="{{ c }}">{{ c }}</button>{% endfor %}
     </div>
     <div class="articles grid-all" id="postList">
-      {% for p in site.posts %}{% include post-card.html post=p %}{% endfor %}
+      {% for p in bm_posts %}{% include post-card.html post=p %}{% endfor %}
     </div>
   </div>
 </section>

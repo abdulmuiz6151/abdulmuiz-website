@@ -1,5 +1,7 @@
 /* Halaman GROW: tab "Cara melabur" + carta harga sejarah dana Astute */
 (function () {
+  var EN = document.documentElement.lang === 'en';
+  function TX(bm, en) { return EN ? en : bm; }
   // ---------- tab ----------
   document.querySelectorAll('[data-gw-tabs]').forEach(function (box) {
     var btns = box.querySelectorAll('[role=tab]');
@@ -41,8 +43,9 @@
   var DAY = 864e5;
   var COL = { AMGT: '#1146b5', AQF: '#7b3fbf', ADA: '#138a3d', 'ADAS-I': '#0f8f8a', 'ADAF-I': '#5b8f1c', ADF: '#c4161c', 'ADAK-A': '#b9861b', 'ADAK-B': '#d4a63a', AAEJF: '#d9631e', ADMF: '#0b1f4b', KLCI: '#6b7280' };
   var JENIS = { AMGT: 'Ekuiti · Konvensional', AQF: 'Ekuiti · Konvensional', ADF: 'Ekuiti · Konvensional', AAEJF: 'Ekuiti serantau · Konvensional', ADMF: 'Dana borong · Konvensional', ADA: 'Patuh Syariah', 'ADAS-I': 'Ekuiti · Patuh Syariah', 'ADAF-I': 'Ekuiti · Patuh Syariah', 'ADAK-A': 'Pasaran wang · Patuh Syariah', 'ADAK-B': 'Pasaran wang · Patuh Syariah' };
+  if (EN) JENIS = { AMGT: 'Equity · Conventional', AQF: 'Equity · Conventional', ADF: 'Equity · Conventional', AAEJF: 'Regional equity · Conventional', ADMF: 'Wholesale fund · Conventional', ADA: 'Shariah-compliant', 'ADAS-I': 'Equity · Shariah-compliant', 'ADAF-I': 'Equity · Shariah-compliant', 'ADAK-A': 'Money market · Shariah-compliant', 'ADAK-B': 'Money market · Shariah-compliant' };
   var SYARIAH = { ADA: 1, 'ADAS-I': 1, 'ADAF-I': 1, 'ADAK-A': 1, 'ADAK-B': 1 };
-  var BULAN = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogo', 'Sep', 'Okt', 'Nov', 'Dis'];
+  var BULAN = EN ? ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] : ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogo', 'Sep', 'Okt', 'Nov', 'Dis'];
   var PER = { '1B': 31, '6B': 183, '1T': 366, '3T': 1096, '5T': 1827, 'Semua': 1e9 };
   var data = {}, pilih = [root.dataset.mula || 'AMGT'], klci = true, per = '1T';
   var svg = root.querySelector('svg'), tip = root.querySelector('.tip');
@@ -60,10 +63,10 @@
   function butang(k, nama) {
     var b = document.createElement('button');
     b.type = 'button'; b.dataset.k = k; b.title = nama;
-    var pendek = k === 'KLCI' ? 'Pasaran saham Malaysia' : nama.replace(/^Astute\s+/, '').replace(/\s*\(Kelas ([AB])\)/, ' $1');
+    var pendek = k === 'KLCI' ? TX('Pasaran saham Malaysia', 'Malaysian stock market') : nama.replace(/^Astute\s+/, '').replace(/\s*\((?:Kelas|Class) ([AB])\)/, ' $1');
     if (SYARIAH[k]) b.classList.add('syariah');
     b.innerHTML = '<span class="cb" aria-hidden="true"></span><span class="k" style="background:' + COL[k] + '"></span><span class="nm"><b>' + k + '</b><small>' + pendek + '</small></span>';
-    b.setAttribute('aria-label', k + ', ' + nama + (SYARIAH[k] ? ', patuh Syariah' : ''));
+    b.setAttribute('aria-label', k + ', ' + nama + (SYARIAH[k] ? TX(', patuh Syariah', ', Shariah-compliant') : ''));
     b.addEventListener('click', function () {
       if (k === 'KLCI') klci = !klci;
       else {
@@ -82,14 +85,14 @@
     var j = a[0];
     Object.keys(j.dana).forEach(function (k) { var s = decode(j.dana[k], 10000); s.nama = j.dana[k].nama; data[k] = s; });
     Object.keys(COL).forEach(function (k) { if (data[k]) butang(k, data[k].nama); });
-    if (a[1] && a[1].t) { var s = decode(a[1], 100); s.nama = 'Indeks FBM KLCI (pasaran saham Malaysia)'; data.KLCI = s; butang('KLCI', s.nama); }
+    if (a[1] && a[1].t) { var s = decode(a[1], 100); s.nama = TX('Indeks FBM KLCI (pasaran saham Malaysia)', 'FBM KLCI index (Malaysian stock market)'); data.KLCI = s; butang('KLCI', s.nama); }
     else klci = false;
     root.querySelector('[data-kemaskini]').textContent = tgl(Math.floor(Date.parse(j.dikemaskini) / DAY));
     pilih = pilih.filter(function (k) { return data[k]; });
     if (!pilih.length) pilih = [Object.keys(j.dana)[0]];
     draw();
   }).catch(function () {
-    root.querySelector('.gw-plot').innerHTML = '<p class="gw-ch-note">Carta tidak dapat dimuatkan sekarang. Sila rujuk <a href="https://www.astutefm.com.my/resources/fundinfo/historical_fund_prices" target="_blank" rel="noopener">harga sejarah di laman rasmi Astute</a>.</p>';
+    root.querySelector('.gw-plot').innerHTML = (EN ? '<p class="gw-ch-note">The chart cannot be loaded right now. Please see the <a href="https://www.astutefm.com.my/resources/fundinfo/historical_fund_prices" target="_blank" rel="noopener">historical prices on the official Astute website</a>.</p>' : '<p class="gw-ch-note">Carta tidak dapat dimuatkan sekarang. Sila rujuk <a href="https://www.astutefm.com.my/resources/fundinfo/historical_fund_prices" target="_blank" rel="noopener">harga sejarah di laman rasmi Astute</a>.</p>');
   });
 
   root.querySelectorAll('.gw-per button').forEach(function (b) {
@@ -173,19 +176,19 @@
     var f0 = data[pilih[0]];
     if (mod === 'rm') {
       root.querySelector('[data-nama]').textContent = f0.nama + ' (' + pilih[0] + ')';
-      root.querySelector('[data-jenis]').textContent = (JENIS[pilih[0]] || '') + ' · harga sehingga ' + tgl(t1);
+      root.querySelector('[data-jenis]').textContent = (JENIS[pilih[0]] || '') + TX(' · harga sehingga ', ' · prices up to ') + tgl(t1);
     } else {
-      root.querySelector('[data-nama]').textContent = 'Perbandingan: ' + siri.map(function (s) { return s.k; }).join(', ').replace(/, ([^,]*)$/, ' & $1');
-      root.querySelector('[data-jenis]').textContent = 'Perubahan harga sejak ' + tgl(t0) + ' · sehingga ' + tgl(t1);
+      root.querySelector('[data-nama]').textContent = TX('Perbandingan: ', 'Comparison: ') + siri.map(function (s) { return s.k; }).join(', ').replace(/, ([^,]*)$/, ' & $1');
+      root.querySelector('[data-jenis]').textContent = TX('Perubahan harga sejak ', 'Price change since ') + tgl(t0) + TX(' · sehingga ', ' · up to ') + tgl(t1);
     }
     var ul = root.querySelector('.gw-kpi'); ul.innerHTML = '';
     if (mod === 'rm') {
       var s0 = siri[0], v = s0.v, hiV = Math.max.apply(null, v), loV = Math.min.apply(null, v);
-      [['Harga terkini', rm(v[v.length - 1]), tgl(s0.d[s0.d.length - 1])], ['Awal tempoh', rm(v[0]), tgl(s0.d[0])], ['Tertinggi', rm(hiV), tgl(s0.d[v.indexOf(hiV)])], ['Terendah', rm(loV), tgl(s0.d[v.indexOf(loV)])]]
+      [[TX('Harga terkini', 'Latest price'), rm(v[v.length - 1]), tgl(s0.d[s0.d.length - 1])], [TX('Awal tempoh', 'Start of period'), rm(v[0]), tgl(s0.d[0])], [TX('Tertinggi', 'Highest'), rm(hiV), tgl(s0.d[v.indexOf(hiV)])], [TX('Terendah', 'Lowest'), rm(loV), tgl(s0.d[v.indexOf(loV)])]]
         .forEach(function (r) { ul.insertAdjacentHTML('beforeend', '<li><span>' + r[0] + '</span><b>' + r[1] + '</b><small>' + r[2] + '</small></li>'); });
     } else {
       siri.forEach(function (s) {
-        var a0 = s.v[0], a1 = s.v[s.v.length - 1], f = s.idx ? function (x) { return x.toFixed(2) + ' mata'; } : rm;
+        var a0 = s.v[0], a1 = s.v[s.v.length - 1], f = s.idx ? function (x) { return x.toFixed(2) + TX(' mata', ' pts'); } : rm;
         ul.insertAdjacentHTML('beforeend', '<li><span><i class="k" style="background:' + s.c + '"></i>' + s.k + '</span><b>' + pct(s.y[s.y.length - 1]) + '</b><small>' + f(a0) + ' → ' + f(a1) + '</small></li>');
       });
     }

@@ -1,0 +1,15 @@
+- key: grow
+  name: Investing & Asset Growth
+  text: Build and grow your assets consistently and with discipline.
+  link: Explore Investing
+  path: M5 31 16 19 22 24 34 8 M23 8H34V19
+- key: secure
+  name: i-Lindung & Emergency Funds
+  text: Put financial protection in place for the unexpected.
+  link: Explore i-Lindung
+  path: M20 4Q27 10 34 10Q34 28 20 36Q6 28 6 10Q14 10 20 4Z
+- key: protect
+  name: Takaful & Family Protection
+  text: Protect your loved ones and your family's financial future.
+  link: Explore Takaful
+  path: M20 4Q27 10 34 10Q34 28 20 36Q6 28 6 10Q14 10 20 4Z M14 19L19 24 27 15

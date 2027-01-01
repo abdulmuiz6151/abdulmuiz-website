@@ -43,7 +43,7 @@ layout: default
     </section>
     {% endif %}
   </div>
-  {% assign rel = site.posts | where_exp: "x", "x.url != page.url" | slice: 0, 3 %}
+  {% if page.lang == "en" %}{% assign rel = site.posts | where: "lang", "en" %}{% else %}{% assign rel = site.posts | where_exp: "x", "x.lang != 'en'" %}{% endif %}{% assign rel = rel | where_exp: "x", "x.url != page.url" | slice: 0, 3 %}
   {% if rel.size > 0 %}
   <section class="sec tint">
     <div class="wrap">

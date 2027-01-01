@@ -1,0 +1,60 @@
+# English text for /en/services/protect/. Links, order and visibility come from aia_produk.yml.
+# Key = product name exactly as in aia_produk.yml.
+kategori:
+  hayat: { nama: "Life & Hibah", intro: "Cash to your nominee on death or total permanent disability." }
+  perubatan: { nama: "Medical Card", intro: "Hospital and surgery bills paid, subject to plan limits." }
+  kritikal: { nama: "Critical Illness", intro: "A lump sum when diagnosed with a covered critical illness." }
+  simpanan: { nama: "Savings & Investment", intro: "Long-term savings with protection. Investment returns are not guaranteed." }
+  lain: { nama: "Women & Accident", intro: "Special plans for women, and cover when accidents happen." }
+  hnw: { nama: "High Net Worth", intro: "An exclusive series for high-net-worth individuals: large cover and legacy planning across generations." }
+produk:
+  "A-Life Idaman":
+    desc: "A complete takaful solution in one product. Add a range of riders to widen your cover."
+    poin: ["Main basic plan: death &amp; total permanent disability (TPD)", "Death benefit can be paid as hibah to your nominee", "Medical card rider (A-Plus Health360-i) and critical illness riders can be added"]
+  "A-Life Kasih Famili":
+    desc: "A family takaful plan so your family can keep living life fully, even when the unexpected happens."
+    poin: ["Simple term cover", "Death &amp; TPD to protect family income", "Suitable as affordable basic life cover"]
+  "A-Life Sejuta Makna":
+    desc: "A family takaful plan that gives meaningful protection for every precious moment."
+    poin: ["High sum covered for your family", "Estate Management benefit", "Suitable for hibah and legacy planning"]
+  "A-Life Sejahtera":
+    desc: "Protects your financial future and loved ones, while helping others as a lasting act of charity."
+    poin: ["Death, TPD and critical illness in one plan", "Recovery bonus for stroke, cancer and heart attack", "Suitable as basic family protection"]
+  "A-Life Legasi Beyond":
+    desc: "A lasting legacy starts with a comprehensive protection plan."
+    poin: ["Investment-linked takaful plan for legacy planning", "Extra cover of up to 6 times for certain events", "For large sums covered"]
+    nota: "Investment value is not guaranteed."
+  "A-Life MediFlex-i":
+    desc: "Flexible medical cover to start your health journey."
+    poin: ["Standalone medical card, renewable yearly up to age 100", "No lifetime limit", "Plan choices by budget and room rate"]
+  "A-Life Cancer360-i":
+    desc: "A comprehensive cancer takaful plan, from early stage to advanced stage."
+    poin: ["Cancer-specific, cover up to age 80", "Pays for early-stage and advanced-stage cancer", "Health questions focus on cancer history only"]
+  "A-Life Kritikal Protector":
+    desc: "A critical illness takaful plan that protects your finances so you can focus on recovery."
+    poin: ["Lump sum when diagnosed with a covered critical illness", "Riders can be added to widen the list of illnesses", "Replaces income during treatment and recovery"]
+  "A-Life Kritikal Flex":
+    desc: "Flexible critical illness cover, from early stage to advanced stage."
+    poin: ["Basic plan for advanced-stage critical illness", "Add early &amp; intermediate-stage riders for wider cover", "Caregiver benefit during illness"]
+  "A-EnrichGold-i":
+    desc: "A short-payment takaful savings plan with guaranteed cash payments and potential investment profit."
+    poin: ["Short contribution period", "Regular cash payments throughout the plan", "Death &amp; TPD cover"]
+    nota: "Investment profit is not guaranteed."
+  "A-Enrich Rezeki":
+    desc: "A short-payment savings plan combined with protection and investment elements."
+    poin: ["Pay for 5 or 10 years only", "20-year plan term", "Takaful cover throughout the plan"]
+    nota: "Investment returns are not guaranteed."
+  "A-Enrich Impian":
+    desc: "A regular-contribution savings plan with cash benefits and takaful cover (death &amp; TPD)."
+    poin: ["Disciplined savings for life goals", "Example goals: a home, Hajj, children's education", "Death &amp; TPD cover"]
+    nota: "Investment returns are not guaranteed."
+  "A-Life Lady-i":
+    desc: "A comprehensive plan made for women, tailored to your needs."
+    poin: ["Cover for female cancers and pregnancy complications", "Cash benefits for key moments like marriage and childbirth", "For women aged 16 to 45"]
+  "A-Life Pelindung":
+    desc: "A regular-contribution family takaful plan for accident cover for 20 years or up to age 85."
+    poin: ["Accidental death &amp; TPD", "Low monthly contribution", "Suitable for people often on the road or working outdoors"]
+  "AIA Infinite Khazanah":
+    desc: "An investment-linked takaful plan for high-net-worth individuals: death and terminal illness cover, in Ringgit or a major foreign currency."
+    poin: ["For high-value cover", "Currency choice: Ringgit or a major foreign currency", "Legacy planning across generations"]
+    nota: "Investment value is not guaranteed."

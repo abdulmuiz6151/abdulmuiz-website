@@ -82,7 +82,7 @@ description: "Terokai unit trust, pelaburan KWSP, persaraan, i-Lindung dan takaf
       </div>
     </div>
     <div id="postList" class="articles">
-      {% for post in site.posts %}
+      {% assign bm_posts = site.posts | where_exp: "p", "p.lang != 'en'" %}{% for post in bm_posts %}
         {% assign cat = post.category %}
         {% case cat %}{% when 'Pelaburan' %}{% assign cover = 'invest' %}{% when 'Persaraan' %}{% assign cover = 'beach' %}{% else %}{% assign cover = 'family' %}{% endcase %}
         {% if forloop.index == 2 and cat == 'Pelaburan' %}{% assign cover = 'kl' %}{% endif %}

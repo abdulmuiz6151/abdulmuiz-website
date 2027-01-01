@@ -1,0 +1,109 @@
+---
+layout: default
+title: "Unit Trusts, Retirement & Takaful | Northern Malaysia & Klang Valley"
+description: "Explore unit trusts, EPF investing, retirement planning, i-Lindung and takaful with Abdul Muiz. Serving Northern Malaysia and the Klang Valley."
+bm: /
+---
+<section class="skyline">
+  <div class="wrap stage">
+    <div class="pitch">
+      <p class="kicker">Financial planning &amp; financial education</p>
+      <h1>Grow &amp; Protect<br><em>Your Future</em> With Me</h1>
+      <p>Practical financial knowledge, strategies and solutions<br> for you, your family and a more secure future.</p>
+      <div class="actions">
+        <a class="gold" href="{% include wa.html tag="Temu Janji · Laman Utama EN" msg="I would like to book a 45-minute financial discussion session with you." %}">Book a 45-Minute Discussion　→</a>
+        <a class="outline" href="#tentang">Meet Muiz　↓</a>
+      </div>
+      <div class="shortcuts"><a href="#kalkulator">▥　Calculators</a><a href="#ilmu">▤　Financial Articles</a><a href="/galeri/">▧　Gallery</a></div>
+    </div>
+    <img class="portrait" src="/assets/photos/muiz-hero-cutout.webp" alt="Abdul Muiz" fetchpriority="high">
+    <div class="credentials"><img class="sig-img" src="/assets/brand/tandatangan-putih.webp" alt="Abdul Mu'iz" width="1200" height="429" fetchpriority="high">{% include roles.html %}</div>
+  </div>
+</section>
+<div class="wrap landing">
+  <section class="pillars" id="perkhidmatan" aria-label="Services">
+    {% for s in site.data.pillars_en %}
+    <a class="vcard {{ s.key }}" href="/en/services/{{ s.key }}/">
+      <img src="/assets/v2/{{ s.key }}.webp" alt="">
+      <div><svg viewBox="0 0 40 40" aria-hidden="true"><path d="{{ s.path }}"/></svg><h2>{{ s.key | upcase }}</h2>
+      <strong>{{ s.name }}</strong></div>
+      <p>{{ s.text }}</p><b>{{ s.link }}　→</b>
+    </a>
+    {% endfor %}
+  </section>
+  <section id="kalkulator" class="calculators" aria-label="Financial calculators">
+    <div><h2>Your Financial<br>Calculators</h2>
+      <p>Make estimates, plan your strategy and see your financial projections.</p>
+      <a class="gold" href="/kalkulator/">Explore All Calculators →</a>
+    </div>
+    <article><h3>{% include cal-symbol.html name="grow" %}Retirement Calculator</h3><p>Estimate how much you will need for retirement.</p>
+      <strong id="summaryValue">RM720,000</strong><small id="example">Example RM3,000 × 12 × 20 years</small>
+      <a class="gold" href="/kalkulator/persaraan/">Calculate Now　→</a>
+    </article>
+    <article><h3>{% include cal-symbol.html name="chart" %}Investment Growth</h3><p>Project your investment value by period and assumed rate.</p>
+      <div class="spark" aria-hidden="true">{% for i in (1..10) %}<i style="height:{{ i | times:i }}%"></i>{% endfor %}</div>
+      <a class="gold" href="/kalkulator/pertumbuhan-pelaburan/">Project Growth　→</a>
+    </article>
+    <article><h3>{% include cal-symbol.html name="bank" %}EPF Investment Eligibility</h3><p>Check your estimated eligibility under EPF i-Invest.</p>
+      <strong class="epf">KWSP <small>i-Invest</small></strong>
+      <a class="gold" href="/kalkulator/pelaburan-kwsp/">Check Eligibility　→</a>
+    </article>
+    <article class="calc-protection"><h3>{% include cal-symbol.html name="secure" %}Financial Protection Needs</h3><p>Check your family's gaps in Hibah, critical illness cover and emergency funds.</p>
+      <div class="protection-mark" aria-hidden="true">{% include cal-symbol.html name="secure" %}</div>
+      <a class="gold" href="/kalkulator/perlindungan-kewangan/">Check Protection　→</a>
+    </article>
+  </section>
+  <section class="intro" id="tentang">
+    {% assign video = site.intro_video_url | strip %}
+    {% assign protocol = video | slice: 0, 8 %}
+    {% if protocol == "https://" %}
+    <a class="intro-video" href="{{ video | escape }}" target="_blank" rel="noopener noreferrer">
+      <img src="/assets/v2/about.webp" loading="lazy" alt="Abdul Muiz Abu Bakar">
+      <span><b aria-hidden="true">▶</b> Watch the intro video ↗</span>
+    </a>
+    {% else %}
+    <img src="/assets/v2/about.webp" loading="lazy" alt="Abdul Muiz Abu Bakar">
+    {% endif %}
+    <div><b class="eyebrow">ABOUT ME</b><h2>Meet Muiz</h2>
+      <p>I'm Abdul Muiz. I share knowledge on investing, retirement and family protection for people in Malaysia's Northern Region and the Klang Valley.</p>
+      <div class="topics"><span>Financial<br>Education</span><span>Financial<br>Planning</span><span>Family<br>Protection</span><span>Wealth<br>Building</span></div>
+      <a class="gold" href="/en/about/">Read More　→</a>
+    </div>
+    <aside><h3>45-Minute<br>Discussion Session</h3>
+      <ul><li>Understand your financial situation</li><li>Explore suitable options</li><li>Map out your next steps</li></ul>
+      <a class="gold" href="{% include wa.html tag="Temu Janji · Laman Utama EN" msg="I would like to book a 45-minute financial discussion session with you." %}">Book Now　→</a>
+    </aside>
+  </section>
+  <section id="ilmu">
+    <div class="vhead"><div><b>FINANCIAL INSIGHTS</b><h2>Latest Articles</h2></div>
+      <a href="/en/financial-insights/">View all →</a>
+      <div class="filters" role="group" aria-label="Article categories">
+        {% assign cats = 'Semua Artikel,Pelaburan,Persaraan,Perlindungan' | split: ',' %}{% assign cats_en = 'All Articles,Investing,Retirement,Protection' | split: ',' %}
+        {% for cat in cats %}<button data-f="{% unless forloop.first %}{{ cat }}{% endunless %}" aria-pressed="{{ forloop.first }}">{{ cats_en[forloop.index0] }}</button>{% endfor %}
+      </div>
+    </div>
+    {% assign en_posts = site.posts | where: "lang", "en" %}{% if en_posts.size == 0 %}{% assign en_posts = site.posts %}<p class="lang-note">English articles are on the way. Meanwhile, here are my latest articles in Bahasa Melayu.</p>{% endif %}
+    <div id="postList" class="articles">
+      {% for post in en_posts %}
+        {% assign cat = post.category %}
+        {% case cat %}{% when 'Pelaburan' %}{% assign cover = 'invest' %}{% when 'Persaraan' %}{% assign cover = 'beach' %}{% else %}{% assign cover = 'family' %}{% endcase %}
+        {% if forloop.index == 2 and cat == 'Pelaburan' %}{% assign cover = 'kl' %}{% endif %}
+        <article class="art" data-cat="{{ cat }}" {% if forloop.index > 3 %}hidden{% endif %}>
+          <a href="{{ post.url }}"><div class="cover"><img src="/assets/v2/{{ cover }}.webp" loading="lazy" alt=""><b>{% case cat %}{% when "Pelaburan" %}Investing{% when "Persaraan" %}Retirement{% when "Perlindungan" %}Protection{% else %}{{ cat }}{% endcase %}</b></div>
+          <h3>{{ post.title | escape }}</h3><p class="meta">{{ post.date | date: "%d/%m/%Y" }}　·　{{ post.content | number_of_words | divided_by:200 | at_least:1 }} min read　→</p></a>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+  <section>
+    <div class="vhead"><h2>Follow My Latest Updates</h2>{% include socials.html %}</div>
+    <div class="channels">
+      <a href="{{ site.social_links.facebook }}">Facebook<br>Muiz's activities ↗</a>
+      <a href="{{ site.social_links.instagram }}">Instagram<br>Financial tips ↗</a>
+      <a href="{{ site.social_links.tiktok }}">TikTok<br>Short videos ↗</a>
+      <a href="/en/financial-insights/">Investing<br>Reads →</a>
+    </div>
+    <details id="feedPanel"><summary>See social feeds and videos</summary>{% include social-feed.html %}</details>
+  </section>
+</div>
+{% include sambutan-en.html %}

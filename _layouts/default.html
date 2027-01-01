@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ site.lang }}">
+{% include lang-alt.html %}<html lang="{{ page.lang | default: site.lang }}">
 <head>
 {% include head.html %}
 </head>
@@ -8,7 +8,7 @@
 <main id="isi">
 {{ content }}
 </main>
-{% include footer.html %}
+{% if page.lang == "en" %}{% include footer-en.html %}{% else %}{% include footer.html %}{% endif %}
 {% include pasang-app.html %}
 {% include ikuti-sosial.html %}
 <script src="{{ '/js/main.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

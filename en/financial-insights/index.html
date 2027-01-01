@@ -1,0 +1,31 @@
+---
+layout: default
+title: "Financial Insights: Articles on Investing, Takaful & Retirement"
+description: "Plain-language articles on unit trust investing, takaful and family protection, EPF and retirement planning in Malaysia, by Abdul Mu'iz Abu Bakar."
+bm: /ilmu-kewangan/
+---
+<section class="blog-hero">
+  <div class="wrap">
+    <nav class="crumbs light" aria-label="Breadcrumb"><a href="/en/">Home</a> <span>/</span> <span>Financial Insights</span></nav>
+    <h1>Financial Insights</h1>
+    <p>Short, easy-to-read articles on investing, protection and retirement. For education, so you can make your own decisions with more confidence.</p>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    {% assign en_posts = site.posts | where: "lang", "en" %}
+    {% if en_posts.size > 0 %}
+    <div class="articles grid-all" id="postList">
+      {% for p in en_posts %}{% include post-card.html post=p %}{% endfor %}
+    </div>
+    {% endif %}
+    {% if en_posts.size < 25 %}
+    <h2 class="lang-more">{% if en_posts.size > 0 %}More articles in Bahasa Melayu{% else %}Articles in Bahasa Melayu{% endif %}</h2>
+    <p class="lang-note">English versions are being added. Meanwhile, these articles are available in Bahasa Melayu. Your browser can translate them for you.</p>
+    {% assign bm_posts = site.posts | where_exp: "p", "p.lang != 'en'" %}
+    <div class="articles grid-all">
+      {% for p in bm_posts %}{% assign has_en = en_posts | where: "bm", p.url | first %}{% unless has_en %}{% include post-card.html post=p %}{% endunless %}{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>

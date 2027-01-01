@@ -3,9 +3,9 @@ layout: default
 ---
 <section class="blog-hero">
   <div class="wrap narrow">
-    <nav class="crumbs light" aria-label="Laluan"><a href="{{ '/' | relative_url }}">Utama</a> <span>/</span> <span>{{ page.title }}</span></nav>
+    <nav class="crumbs light" aria-label="{% if page.lang == 'en' %}Breadcrumb{% else %}Laluan{% endif %}"><a href="{% if page.lang == 'en' %}/en/{% else %}/{% endif %}">{% if page.lang == 'en' %}Home{% else %}Utama{% endif %}</a> <span>/</span> <span>{{ page.title }}</span></nav>
     <h1>{{ page.title }}</h1>
-    {% if page.updated %}<p>Kemas kini terakhir: {{ page.updated }}</p>{% endif %}
+    {% if page.updated %}<p>{% if page.lang == 'en' %}Last updated{% else %}Kemas kini terakhir{% endif %}: {{ page.updated }}</p>{% endif %}
   </div>
 </section>
 <div class="wrap narrow post-body legal-body">
