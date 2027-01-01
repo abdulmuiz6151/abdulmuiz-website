@@ -93,4 +93,4 @@ Before investing, make sure you understand the charges involved. They are all st
 
 Unit trusts give ordinary people a chance to invest in many assets professionally, through either conventional or Islamic funds. The key is to understand the objective, risks and charges, and to choose a fund that suits your goal and investment period.
 
-Want to see how regular investing can grow over time? Try the [Investment Growth Calculator](/kalkulator/#pelaburan) for educational purposes.
+Want to see how regular investing can grow over time? Try the [Investment Growth Calculator](/en/calculators/investment-growth/) for educational purposes.

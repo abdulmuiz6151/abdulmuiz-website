@@ -35,7 +35,7 @@ For those who prefer Shariah-compliant investing, there are Islamic funds invest
 
 ### 5. Access through the EPF Members Investment Scheme
 
-Eligible EPF members can invest part of their Retirement Account savings in selected unit trust funds through the EPF Members Investment Scheme, subject to eligibility, terms and conditions. Calculate your eligibility in the [EPF Eligibility Calculator](/kalkulator/#kwsp).
+Eligible EPF members can invest part of their Retirement Account savings in selected unit trust funds through the EPF Members Investment Scheme, subject to eligibility, terms and conditions. Calculate your eligibility in the [EPF Eligibility Calculator](/en/calculators/epf-investment/).
 
 ## Steps to plan your retirement
 

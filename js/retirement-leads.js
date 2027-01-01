@@ -4,6 +4,8 @@
 // pangkalan data leads (Cloudflare D1); angka kalkulator tidak dihantar.
 import {semakTelefon,semakEmel} from './lead-semak.js';
 import {captureCampaign,leadPage} from './lead-attribution.js';
+const EN=typeof document!=='undefined'&&document.documentElement.lang==='en';
+
 const dialog=document.getElementById('am-lead');
 const $=id=>document.getElementById(id);
 const api=document.querySelector('meta[name="am-lead-api"]')?.content;
@@ -18,16 +20,16 @@ const negara=(()=>{
 })();
 const bendera=r=>String.fromCodePoint(...[...r].map(c=>127397+c.charCodeAt(0)));
 const SUMBER={rp:'PDF Kalkulator Persaraan',iv:'PDF Kalkulator Pelaburan',kw:'PDF Kalkulator KWSP',pc:'PDF Kalkulator Perlindungan'};
-const SUBJEK={rp:'persaraan',iv:'pelaburan',kw:'KWSP',pc:'perlindungan'};
-const TINDAKAN={save:['memuat turun','Muat turun PDF percuma →','Muat turun PDF anda telah dimulakan. Jika fail tidak muncul, gunakan butang di bawah.','Muat turun semula ↓'],
-  print:['mencetak','Cetak laporan →','Tetingkap cetak telah dibuka. Jika tiada, tekan butang di bawah.','Cetak semula'],
-  share:['berkongsi','Teruskan →','Tekan butang di bawah untuk berkongsi PDF anda.','Kongsi PDF']};
+const SUBJEK=EN?{rp:'retirement',iv:'investment',kw:'EPF',pc:'protection'}:{rp:'persaraan',iv:'pelaburan',kw:'KWSP',pc:'perlindungan'};
+const TINDAKAN={save:[(EN?'download':'memuat turun'),(EN?'Download free PDF →':'Muat turun PDF percuma →'),(EN?'Your PDF download has started. If the file does not appear, use the button below.':'Muat turun PDF anda telah dimulakan. Jika fail tidak muncul, gunakan butang di bawah.'),(EN?'Download again ↓':'Muat turun semula ↓')],
+  print:[(EN?'print':'mencetak'),(EN?'Print report →':'Cetak laporan →'),(EN?'The print window has opened. If not, press the button below.':'Tetingkap cetak telah dibuka. Jika tiada, tekan butang di bawah.'),(EN?'Print again':'Cetak semula')],
+  share:[(EN?'share':'berkongsi'),(EN?'Continue →':'Teruskan →'),(EN?'Press the button below to share your PDF.':'Tekan butang di bawah untuk berkongsi PDF anda.'),(EN?'Share PDF':'Kongsi PDF')]};
 const form=$('am-form'),err=$('am-err'),cc=$('am-cc'),box=$('am-ccbox'),q=$('am-ccq'),list=$('am-cclist');
 let kod=negara[0],pre,action,btn,dibuka=0,submitting=false;
 const unlocked=new Set();
 
 // ---------- Pilih kod negara (boleh taip untuk cari, cth. "mal") ----------
-function pilihKod(n){kod=n;cc.textContent=bendera(n.r)+' +'+n.k;cc.setAttribute('aria-label','Kod negara: '+n.nama+' +'+n.k);$('am-tel').placeholder=n.r==='MY'?'012-345 6789':'Nombor telefon'}
+function pilihKod(n){kod=n;cc.textContent=bendera(n.r)+' +'+n.k;cc.setAttribute('aria-label',(EN?'Country code: ':'Kod negara: ')+n.nama+' +'+n.k);$('am-tel').placeholder=n.r==='MY'?'012-345 6789':(EN?'Phone number':'Nombor telefon')}
 function lukis(){
   const t=q.value.trim().toLowerCase().replace(/^\+/,'');
   const mula=n=>n.nama.toLowerCase().startsWith(t)||n.en.startsWith(t)||n.k.startsWith(t);
@@ -53,7 +55,7 @@ function bukaBorang(p,a,b){
   if(submitting)return;
   pre=p;action=a;btn=b;
   const [kata,label]=TINDAKAN[a];
-  dialog.querySelector('.am-tag').textContent='LAPORAN '+SUBJEK[p].toUpperCase()+' · PERCUMA';
+  dialog.querySelector('.am-tag').textContent=(EN?'REPORT ':'LAPORAN ')+SUBJEK[p].toUpperCase()+(EN?' · FREE':' · PERCUMA');
   $('am-act').textContent=kata;$('am-submit').textContent=label;
   err.textContent='';$('am-submit').disabled=false;buka(false);
   $('am-done').hidden=true;$('am-title').hidden=$('am-lead-request').hidden=false;
@@ -85,23 +87,23 @@ form.addEventListener('submit',async e=>{
   const emel=$('am-emel').value.trim();
   const salahEmel=emel?semakEmel(emel):'';
   let salah='',fokus;
-  if(nama.length<2||!/\p{L}{2}/u.test(nama)){salah='Sila tulis nama penuh anda.';fokus='am-nama'}
+  if(nama.length<2||!/\p{L}{2}/u.test(nama)){salah=(EN?'Please enter your full name.':'Sila tulis nama penuh anda.');fokus='am-nama'}
   else if(tel.ralat){salah=tel.ralat;fokus='am-tel'}
   else if(salahEmel){salah=salahEmel;fokus='am-emel'}
-  else if(!$('am-setuju').checked){salah='Sila tandakan persetujuan Notis Privasi untuk menerima laporan.';fokus='am-setuju'}
+  else if(!$('am-setuju').checked){salah=(EN?'Please tick your consent to the Privacy Notice to receive the report.':'Sila tandakan persetujuan Notis Privasi untuk menerima laporan.');fokus='am-setuju'}
   if(salah){err.textContent=salah;$(fokus).focus();return}
   submitting=true;
   const reportSave=document.getElementById(pre+'-save');
   const reportId=reportSave?.dataset.analyticsCalculator, reportHref=reportSave?.getAttribute('href');
   const reportAction=action;
-  $('am-submit').disabled=true;$('am-submit').textContent='Sebentar…';
+  $('am-submit').disabled=true;$('am-submit').textContent=(EN?'One moment…':'Sebentar…');
   try{localStorage.setItem('am_lead',JSON.stringify({nama,kod:kod.r,telefon:$('am-tel').value.trim(),emel}))}catch{}
   if(api){
     try{
       const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),6000);
-      const r=await fetch(api,{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json'},body:JSON.stringify({nama,telefon:tel.nombor,emel,setuju:true,sumber:SUMBER[pre],halaman:leadPage(location.pathname,captureCampaign()),laman_web:$('am-web').value,masa:Date.now()-dibuka})});
+      const r=await fetch(api,{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json'},body:JSON.stringify({nama,telefon:tel.nombor,emel,setuju:true,sumber:SUMBER[pre]+(EN?' · EN':''),halaman:leadPage(location.pathname,captureCampaign()),laman_web:$('am-web').value,masa:Date.now()-dibuka})});
       clearTimeout(t);
-      if(r.status===400){submitting=false;const d=await r.json().catch(()=>({}));err.textContent=d.ralat||'Maklumat tidak sah. Sila semak semula.';$('am-submit').disabled=false;$('am-submit').textContent=TINDAKAN[action][1];return}
+      if(r.status===400){submitting=false;const d=await r.json().catch(()=>({}));err.textContent=d.ralat||(EN?'Invalid details. Please check again.':'Maklumat tidak sah. Sila semak semula.');$('am-submit').disabled=false;$('am-submit').textContent=TINDAKAN[action][1];return}
       // The Worker returns created:true only after a new D1 row exists.
       const response=await r.json().catch(()=>null);
       if(r.ok&&response?.created===true)window.AMTracking?.calc('lead_borang',reportId,reportAction);

@@ -1,3 +1,4 @@
+const EN=typeof document!=='undefined'&&document.documentElement.lang==='en';
 // Shared A4 renderer. Artwork is JPEG, body text uses standard PDF fonts.
 export function sheet(){
   const canvas=document.createElement('canvas');
@@ -18,7 +19,7 @@ export function sheet(){
   };
   box(0,0,595,842,'#ffffff');
   // Notis hak cipta pada setiap halaman PDF (diluluskan Mu'iz, 18 Dis 2026).
-  const copyright=()=>text('\u00a9 '+new Date().getFullYear()+' Abdul Mu\u2019iz Abu Bakar \u00b7 abdulmuiz.my \u00b7 Hak cipta terpelihara. Alat proprietari. Dilarang menyalin atau menerbitkan semula tanpa kebenaran bertulis.',297.5-262.5,831,6.5,'#5a6680',false,525,false,true);
+  const copyright=()=>text('\u00a9 '+new Date().getFullYear()+(EN?' Abdul Mu’iz Abu Bakar · abdulmuiz.my · All rights reserved. Proprietary tool. Copying or republishing without written permission is prohibited.':' Abdul Mu\u2019iz Abu Bakar \u00b7 abdulmuiz.my \u00b7 Hak cipta terpelihara. Alat proprietari. Dilarang menyalin atau menerbitkan semula tanpa kebenaran bertulis.'),297.5-262.5,831,6.5,'#5a6680',false,525,false,true);
   function discard(){canvas.width=canvas.height=1}
   function finish(link,linkArea){
     copyright();
@@ -73,10 +74,10 @@ export function bindReport(el,build,getCalculator=()=>window.AMTracking?.active(
   const track=(event,id,action)=>window.AMTracking?.calc(event,id,action);
   el('save').addEventListener('click',()=>{if(el('save').getAttribute('href'))track('laporan_pdf_muat_turun',reportId(),'save')});
   el('generate').onclick=async()=>{
-    if(el('person').value.trim().length<2){el('feedback').textContent='Sila tulis nama anda dahulu.';el('person').focus();return}
+    if(el('person').value.trim().length<2){el('feedback').textContent=(EN?'Please enter your name first.':'Sila tulis nama anda dahulu.');el('person').focus();return}
     reset();const id=version,calculator=getCalculator();
     track('report_request',calculator);
-    el('feedback').textContent='Menjana laporan…';
+    el('feedback').textContent=(EN?'Generating report…':'Menjana laporan…');
     try{
       const {pages,filename}=await build(el('person').value.trim());
       if(id!==version)return;
@@ -85,20 +86,20 @@ export function bindReport(el,build,getCalculator=()=>window.AMTracking?.active(
       el('save').href=url;el('save').download=filename;
       el('save').dataset.analyticsCalculator=calculator;
       for(const [i,page] of pages.entries()){
-        const img=new Image();img.alt='Halaman '+(i+1);img.src=page.preview;el('pages').append(img);
+        const img=new Image();img.alt=(EN?'Page ':'Halaman ')+(i+1);img.src=page.preview;el('pages').append(img);
       }
       let supported=false;
       try{file=new File([blob],filename,{type:blob.type});supported=!!navigator.share&&navigator.canShare({files:[file]})}catch{}
       el('share').hidden=!supported;
-      el('guide').textContent=supported?'Pilih WhatsApp atau e-mel dalam menu kongsi jika tersedia. Semak penerima sebelum menghantar.':'Untuk WhatsApp atau e-mel, muat turun PDF dan lampirkan fail dalam aplikasi anda.';
+      el('guide').textContent=supported?(EN?'Choose WhatsApp or email in the share menu if available. Check the recipient before sending.':'Pilih WhatsApp atau e-mel dalam menu kongsi jika tersedia. Semak penerima sebelum menghantar.'):(EN?'For WhatsApp or email, download the PDF and attach the file in your app.':'Untuk WhatsApp atau e-mel, muat turun PDF dan lampirkan fail dalam aplikasi anda.');
       el('ready').hidden=false;
-      el('feedback').textContent='Laporan siap. Leret untuk melihat semua halaman.';
+      el('feedback').textContent=(EN?'Report ready. Swipe to see all pages.':'Laporan siap. Leret untuk melihat semua halaman.');
       track('laporan_pdf_jana',calculator);
-    }catch{if(id===version)el('feedback').textContent='Laporan gagal dijana. Semak input dan sambungan, kemudian cuba lagi.'}
+    }catch{if(id===version)el('feedback').textContent=(EN?'The report could not be generated. Check your inputs and connection, then try again.':'Laporan gagal dijana. Semak input dan sambungan, kemudian cuba lagi.')}
   };
   el('share').onclick=async()=>{
     const calculator=reportId();
-    try{await navigator.share({files:[file]});track('report_share',calculator,'share')}catch(e){if(e.name!=='AbortError')el('feedback').textContent='Muat turun PDF dan lampirkan secara manual.'}
+    try{await navigator.share({files:[file]});track('report_share',calculator,'share')}catch(e){if(e.name!=='AbortError')el('feedback').textContent=(EN?'Download the PDF and attach it manually.':'Muat turun PDF dan lampirkan secara manual.')}
   };
   el('print').onclick=async()=>{
     const id=version,calculator=reportId(),paper=el('pages').cloneNode(true);paper.id='rp-paper';
@@ -117,7 +118,7 @@ export function bindReport(el,build,getCalculator=()=>window.AMTracking?.active(
       window.addEventListener('afterprint',()=>{paper.remove();document.body.classList.remove('rp-printing')},{once:true});
       window.print();
       track('report_print',calculator,'print');
-    }catch{paper.remove();document.body.classList.remove('rp-printing');el('feedback').textContent='Muat turun PDF untuk mencetak.'}
+    }catch{paper.remove();document.body.classList.remove('rp-printing');el('feedback').textContent=(EN?'Download the PDF to print.':'Muat turun PDF untuk mencetak.')}
   };
   return reset;
 }

@@ -1,0 +1,31 @@
+<link rel="stylesheet" href="/css/am-cta.css">
+<section class="am-invite" aria-label="A session with Abdul Muiz">
+  <div class="am-meet">
+    <img loading="lazy" width="960" height="960" src="/assets/cal00/coffee.webp" alt="Abdul Muiz with a cup of coffee">
+    <div class="am-person">
+      <div class="am-quote">
+        <h2>“Let’s walk through<br>these results together.”</h2>
+        Just 45 relaxed minutes, like a coffee catch-up. We’ll talk through a suitable strategy and your next steps.
+      </div>
+      <img class="am-sign" loading="lazy" src="/assets/brand/tandatangan-putih.webp" alt="Abdul Mu'iz" width="1200" height="429">
+      <ul lang="en">
+        <li>Marketing Representative for Astute Fund Management</li>
+        <li>Marketing Affiliate for i-Lindung KWSP</li>
+        <li>Life Planner for AIA Public Takaful</li>
+      </ul>
+    </div>
+    <div class="am-panel">
+      <h2 lang="en">{% include cal-symbol.html name="date" %} Let’s Catch Up!</h2>
+      <ul><li>Financial Sharing Session</li><li>Just 45 Minutes</li><li>Online / Face to Face</li></ul>
+      <a href="{% include wa.html tag="Temu Janji · Kalkulator EN" msg="I would like to set an appointment for a 45-minute financial discussion session with you." %}" data-am="appointment_click" aria-describedby="am-request">Book an Appointment</a>
+      <small id="am-request">Requests go through WhatsApp for now. We will confirm a time together.</small>
+      <a href="{% include wa.html tag="Kalkulator · WhatsApp EN" msg="I just used the calculator on abdulmuiz.my and have a question." %}" data-am="whatsapp_click">WhatsApp Me<br>{{ site.contact.whatsapp_display }}</a>
+    </div>
+  </div>
+  <address>
+    <a href="tel:+{{ site.contact.whatsapp }}">{{ site.contact.whatsapp_display }}</a>
+    <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>
+    <a href="{{ site.url }}/">www.abdulmuiz.my</a>
+  </address>
+  <div class="am-line">Grow <span>• Secure •</span> Protect</div>
+</section>

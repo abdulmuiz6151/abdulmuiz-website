@@ -1,0 +1,32 @@
+- title: Retirement & Investment Planning
+  image: retirement
+  alt: A retired couple in a park
+  text: Find your retirement fund target and an extra investment strategy for a more comfortable future.
+  link: persaraan
+  url: /en/calculators/retirement/
+  action: Start Analysis
+  icon: grow
+- title: Investment Strategy
+  image: growth
+  alt: Stacked gold coins and a rising arrow
+  text: Simulate investment growth through Compound Growth, Dollar Cost Averaging (DCA) and investment strategy comparisons.
+  link: pelaburan
+  url: /en/calculators/investment-growth/
+  action: Start Simulation
+  icon: chart
+- title: EPF (KWSP) Investment
+  image: epf
+  alt: Illustration of the EPF building
+  text: Check your eligibility and explore the EPF Strategic Investment Roadmap to understand long-term investment potential.
+  link: kwsp
+  url: /en/calculators/epf-investment/
+  action: Check Eligibility
+  icon: bank
+- title: Financial Protection Needs
+  image: family
+  alt: Parents with two children
+  text: Analyse your Hibah, Critical Illness and Emergency Fund needs for you and your family.
+  link: perlindungan
+  url: /en/calculators/financial-protection/
+  action: Check Protection
+  icon: secure

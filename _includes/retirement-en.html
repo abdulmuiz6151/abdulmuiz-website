@@ -1,0 +1,97 @@
+<section id="retirement" tabindex="-1" aria-label="Retirement and Investment Calculator">
+  <div class="rp-hero">
+    <img src="/assets/photos/muiz-hero-cutout.webp" alt="Abdul Muiz" class="rp-owner" width="719" height="1090">
+    <img src="/assets/retirement/sunset.webp" alt="A retired couple enjoying the sunset" class="rp-sunset">
+    <div class="rp-message">
+      <h1>Retirement &amp; Investment Calculator</h1>
+      <div lang="en">Plan Today.<br><em>Retire with Confidence.</em></div>
+      <p>Plan your retirement today for a calmer, more comfortable and more secure financial future.</p>
+    </div>
+    <div class="rp-icons">
+      {% assign highlights = 'Retirement Target|Investment Strategy|Optimise EPF|Protect Family' | split: '|' %}
+      {% assign shapes = 'date,chart,bank,protect' | split: ',' %}
+      {% for item in highlights %}{% assign icon = shapes[forloop.index0] %}<span>{% include cal-symbol.html name=icon %}{{ item }}</span>{% endfor %}
+    </div>
+  </div>
+  <div class="rp-wrap">
+    <header class="rp-info">
+      <h2>Are You Really Ready to Retire?</h2>
+      <p>A comfortable retirement starts with good financial planning. This calculator helps you understand the retirement fund you need, assess whether your investments are enough and identify the financial gap to address before you retire.</p>
+      <h3>What Can You Find Out?</h3>
+      <div class="rp-benefits">
+        {% assign items = 'Retirement Fund Target|Investment Growth Potential|Effect of Inflation|Debt Settlement|Retirement Fund Gap|Investment Strategy' | split: '|' %}
+        {% assign copy = 'Work out the fund for life after retirement.|See the potential value of your savings.|Compare costs today and in the future.|Include loan balances at retirement.|Identify your fund shortfall.|Compare regular investment options.' | split: '|' %}
+        {% assign symbols = 'date,grow,chart,bank,secure,protect' | split: ',' %}
+        {% for item in items %}{% assign icon = symbols[forloop.index0] %}<div>{% include cal-symbol.html name=icon %}<b>{{ item }}</b>{{ copy[forloop.index0] }}</div>{% endfor %}
+      </div>
+      <strong>✓ Free　•　✓ Interactive　•　✓ Personal Analysis</strong>
+      <p>No sign-up needed for the calculation or full analysis. All projections are illustrations, not a guarantee of investment returns.</p>
+    </header>
+    <div class="rp-grid">
+      <form id="rp-form" class="rp-box" autocomplete="off" novalidate>
+        <h2>Your Planning Details</h2>
+        <div class="rp-content">
+          <label>Mode <select id="rp-mode"><option>New Plan</option><option>Annual Review</option></select></label>
+          <details><summary>ⓘ How to enter amounts</summary>You can type amounts or use the slider. For amounts above RM5 million, please type the amount.</details>
+          <fieldset><legend>A · Retirement Profile</legend>
+            <div id="rp-ages"></div>
+            <small>Up to what age do you want your retirement fund to cover your living costs?</small>
+            <label>Planned Retirement Location<select id="rp-city"><option value="">Other Location / Not Sure Yet</option>{% for item in site.data.retirement_v1.cities %}<option>{{ item[0] }}</option>{% endfor %}</select></label>
+            <label>Household Type at Retirement<select id="rp-house"><option value="Individu">Single</option><option value="Pasangan">Couple</option></select></label>
+            <div id="rp-exp"></div>
+            <button type="button" id="rp-adopt" disabled>Use Belanjawanku value</button>
+          </fieldset>
+          <fieldset><legend>B · Investment Plan</legend>
+            <div id="rp-capital"></div>
+            <label>Regular Investment Frequency<select id="rp-k"><option value="12">Monthly</option><option value="4" selected>Quarterly</option><option value="2">Every 6 Months</option><option value="1">Yearly</option></select></label>
+            <div class="rp-pair">Investment Amount per Transaction <output id="rp-per"></output></div>
+            <label>Other retirement funds<select id="rp-basis"><option value="now">Balance today</option><option value="future">Value at retirement</option></select></label>
+            <div id="rp-other"></div>
+            <div id="rp-return">
+              <div class="rp-pair"><label for="rp-otherRate">Estimated annual return of other funds</label><output id="rp-rateValue" for="rp-otherRate">5%</output></div>
+              <input id="rp-otherRate" type="range" min="1" max="15" step="0.1" value="5">
+              <div class="rp-axis"><span>1%</span><span>15%</span></div>
+            </div>
+            <p class="rp-note" id="rp-otherNote"></p>
+            <small>Only enter funds not already counted in capital or regular investments. If you already have an EPF projection, choose “Value at retirement” to avoid counting returns twice.</small>
+          </fieldset>
+          <fieldset><legend>C · Debt Settlement at Retirement</legend>
+            <small>Optional. Enter the balance at retirement, not today’s balance.</small>
+            <div id="rp-debt"></div>
+            <div class="rp-pair">Total Debt Settlement <output id="rp-total"></output></div>
+          </fieldset>
+          <fieldset><legend>D · Financial Assumptions</legend>
+            <div id="rp-rates"></div>
+            <small>Effective yearly rates above −100%. Regular investments at the end of each period. Month-end withdrawals rise with inflation. Actual rates may differ.</small>
+          </fieldset>
+          <div id="rp-error" role="alert"></div>
+          <div class="rp-buttons"><button class="gold" type="submit">Calculate &amp; Analyse</button><button type="reset">Reset</button></div>
+        </div>
+      </form>
+      <div id="rp-results" tabindex="-1"></div>
+    </div>
+    <p id="rp-status" role="status"></p>
+    <div id="rp-lower"></div>
+    <details class="rp-box rp-reports" open>
+      <summary>Retirement report · full PDF</summary>
+      <div class="rp-content">
+        <p>Summary, charts, investment strategy and next steps. The report is generated on your device.</p>
+        <label>Your name (required)<input id="rp-person" type="text" autocomplete="off" maxlength="56" placeholder="Your name"></label>
+        <button type="button" id="rp-generate">Generate PDF report</button>
+        <div id="rp-feedback" role="status"></div>
+        <div id="rp-ready" hidden>
+          <div id="rp-pages"></div>
+          <div class="rp-actions"><a id="rp-save">Download PDF</a><button type="button" id="rp-print">Print</button><button type="button" id="rp-share">Share PDF</button></div>
+          <small id="rp-guide"></small>
+        </div>
+      </div>
+    </details>
+    <div class="rp-cross" id="rp-cross"><div>Find Out How to Reach<strong id="rp-cta"></strong><small id="rp-cta-note"></small></div><button type="button" id="rp-transfer">Explore Your Investment Strategy<br><small>Use the revised plan in CAL-02</small></button></div>
+    <h2 class="rp-next">Strategy &amp; Next Steps</h2>
+    <nav class="rp-links" aria-label="Next steps"><a href="/en/calculators/investment-growth/">Boost Savings &amp; Investments</a><a href="/en/calculators/epf-investment/">Optimise EPF &amp; i-Invest</a><a href="/en/services/protect/">Set Up Financial Protection</a></nav>
+    <p class="rp-disclaimer"><span id="rp-notice">Disclaimer: This calculator is for educational purposes only. Results are mathematical calculations based on the assumptions you enter, not a guarantee of returns, a projection for any product or financial advice. Investments can go up and down, and past performance does not guarantee future performance. EPF eligibility conditions are subject to the EPF rules in force.</span> <a href="/en/calculators/">Back to all calculators</a></p>
+    {% include hak-cipta.html %}
+  </div>
+  <script type="application/json" id="rp-data">{{ site.data.retirement_v1 | jsonify }}</script>
+</section>
+<script type="module" src="/js/retirement.js"></script>

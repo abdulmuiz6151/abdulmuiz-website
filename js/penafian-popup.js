@@ -1,6 +1,7 @@
 // Pop-up penafian + hak cipta sebelum laporan PDF dijana (diminta Mu'iz, 18 Dis 2026).
 // Berdiri sendiri: memintas klik butang "Jana laporan" dan tanya SETIAP KALI (arahan Mu'iz).
 (() => {
+  const EN = document.documentElement.lang === 'en';
   const BUTANG = ['rp-generate', 'iv-generate', 'kw-generate', 'pc-generate'];
   const tahun = new Date().getFullYear();
   let lulus = false;
@@ -25,7 +26,18 @@
   const wrap = document.createElement('div');
   wrap.className = 'amp-pn'; wrap.hidden = true;
   wrap.setAttribute('role', 'dialog'); wrap.setAttribute('aria-modal', 'true'); wrap.setAttribute('aria-labelledby', 'amp-pn-t');
-  wrap.innerHTML = `<div class="amp-pn-box">
+  wrap.innerHTML = EN ? `<div class="amp-pn-box">
+  <h2 id="amp-pn-t">Before you continue</h2>
+  <p class="amp-pn-sub">Please read and confirm the points below before your report is generated.</p>
+  <h3>Disclaimer</h3>
+  <p>This calculator was built for educational purposes, to help you understand your current financial situation. The results are estimates based on the information and assumptions you enter, not professional financial, investment or takaful advice, and not a guarantee of returns.</p>
+  <p>For any financial decision, please consult a relevant adviser or licensed party.</p>
+  <h3>Copyright</h3>
+  <p>&copy; ${tahun} Abdul Mu'iz Abu Bakar &middot; abdulmuiz.my. All rights reserved. This calculator and report format are a proprietary tool owned by Abdul Mu'iz Abu Bakar, provided for the convenience of clients and prospective clients. No part of it may be copied, republished or used without written permission from Abdul Mu'iz Abu Bakar.</p>
+  <div class="amp-pn-btns">
+    <button type="button" class="amp-pn-ya">I understand, generate my report</button>
+    <button type="button" class="amp-pn-tidak">I do not agree</button>
+  </div></div>` : `<div class="amp-pn-box">
   <h2 id="amp-pn-t">Sebelum anda teruskan</h2>
   <p class="amp-pn-sub">Sila baca dan sahkan perkara di bawah sebelum laporan anda dijana.</p>
   <h3>Penafian</h3>
@@ -45,7 +57,7 @@
   function tidak() {
     tutup();
     const fb = butang && document.getElementById(butang.id.replace('-generate', '-feedback'));
-    if (fb) fb.textContent = 'Laporan tidak dijana kerana penafian tidak dipersetujui.';
+    if (fb) fb.textContent = EN ? 'The report was not generated because the disclaimer was not accepted.' : 'Laporan tidak dijana kerana penafian tidak dipersetujui.';
     window.gtag?.('event', 'penafian_tidak_setuju', { butang: butang?.id });
   }
   wrap.querySelector('.amp-pn-ya').addEventListener('click', () => {

@@ -31,7 +31,7 @@ These figures often come as a shock. Many people think RM200,000 or RM300,000 in
 
 For most workers in Malaysia, EPF is their biggest retirement savings. Besides the yearly EPF dividend, eligible members can choose to invest part of their Retirement Account savings through the **EPF Members Investment Scheme**, including online through **KWSP i-Invest**, in approved unit trust funds.
 
-The amount you can invest depends on your balance above the Basic Savings for your age. I explain the calculation in [How to Calculate Your EPF Investment Eligibility](/en/financial-insights/epf-investment-eligibility/), and you can also try it in the [EPF Eligibility Calculator](/kalkulator/#kwsp).
+The amount you can invest depends on your balance above the Basic Savings for your age. I explain the calculation in [How to Calculate Your EPF Investment Eligibility](/en/financial-insights/epf-investment-eligibility/), and you can also try it in the [EPF Eligibility Calculator](/en/calculators/epf-investment/).
 
 ## Simulation: starting at 40
 
@@ -54,7 +54,7 @@ The difference between the RM300,000 capital and RM686,429 comes from **compound
 
 ## What you can do now
 
-1. **Set a monthly income target** for retirement. Use the [Retirement Calculator](/kalkulator/#persaraan) for a rough estimate.
+1. **Set a monthly income target** for retirement. Use the [Retirement Calculator](/en/calculators/retirement/) for a rough estimate.
 2. **Check your EPF balance** and investment eligibility in KWSP i-Akaun.
 3. **Understand your investment options**, whether Shariah-compliant or conventional funds, and your own risk profile.
 4. **Start early and stay consistent**. A small but steady monthly saving is often more effective than a large saving that starts late.

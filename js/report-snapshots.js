@@ -1,3 +1,4 @@
+const EN=typeof document!=='undefined'&&document.documentElement.lang==='en';
 // Capture only the active calculation, synchronously before any image loads.
 // Never copy the report panel, contact dialog or inactive simulator inputs.
 function copyView(source){
@@ -56,12 +57,12 @@ function kwsp(){
   annual.querySelector('details').remove();
   chart.querySelector('details').remove();
   return [
-    ['Profil, caruman dan strategi',...inputs.children],
-    ['Kelayakan dan prestasi',annual],
-    ['Analisis dan rumusan',chart,analysis,rules],
-    ['Nilai graf mengikut tahun',...tables(series,'Nilai graf mengikut tahun (RM)',26)],
-    ['Jadual tahunan penuh',...tables(full,'Caruman, kelayakan dan prestasi',24)],
-    ['Pecahan suku tahunan',...tables(quarters,'Pindahan dan baki mengikut suku',28)]
+    [(EN?'Profile, contributions and strategy':'Profil, caruman dan strategi'),...inputs.children],
+    [(EN?'Eligibility and performance':'Kelayakan dan prestasi'),annual],
+    [(EN?'Analysis and summary':'Analisis dan rumusan'),chart,analysis,rules],
+    [(EN?'Chart values by year':'Nilai graf mengikut tahun'),...tables(series,(EN?'Chart values by year (RM)':'Nilai graf mengikut tahun (RM)'),26)],
+    [(EN?'Full yearly table':'Jadual tahunan penuh'),...tables(full,(EN?'Contributions, eligibility and performance':'Caruman, kelayakan dan prestasi'),24)],
+    [(EN?'Quarterly breakdown':'Pecahan suku tahunan'),...tables(quarters,(EN?'Transfers and balance by quarter':'Pindahan dan baki mengikut suku'),28)]
   ];
 }
 function investment(){
@@ -75,8 +76,8 @@ function investment(){
     const choices=form.querySelector('.iv-grid');
     const cards=[...choices.children];
     choices.remove();
-    groups.push(['Tetapan dan pilihan pelaburan',form,...cards]);
-  }else groups.push(['Pelan pelaburan dan hasil',form,metrics,graphs]);
+    groups.push([(EN?'Settings and investment options':'Tetapan dan pilihan pelaburan'),form,...cards]);
+  }else groups.push([(EN?'Investment plan and results':'Pelan pelaburan dan hasil'),form,metrics,graphs]);
   const content=comparison?[metrics,graphs,notes]:[notes];
   for(const panel of panels){
     const table=panel.querySelector('.iv-scroll');
@@ -84,7 +85,7 @@ function investment(){
       content.push(...tables(table,panel.querySelector('h2').textContent,22));
     }else content.push(panel);
   }
-  groups.push(['Analisis dan jadual',...content,take]);
+  groups.push([(EN?'Analysis and tables':'Analisis dan jadual'),...content,take]);
   return groups;
 }
 function styleFor(kw){

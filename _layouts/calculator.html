@@ -7,7 +7,8 @@ layout: default
 <link rel="stylesheet" href="/css/kwsp.css">
 <link rel="stylesheet" href="/css/protection.css">
 {{ content }}
-{% include calculator-lead.html %}
-{% include am-cta-001.html %}
+{% if page.lang == "en" %}{% include calculator-lead-en.html %}
+{% include am-cta-001-en.html %}{% else %}{% include calculator-lead.html %}
+{% include am-cta-001.html %}{% endif %}
 <script defer src="/js/cal00.js"></script>
 <script defer src="/js/penafian-popup.js"></script>

@@ -49,7 +49,7 @@ After 20 years, your money's buying power falls by about **44.63%**. In other wo
 
 ## What can you do?
 
-1. **Include inflation** when calculating your retirement target. Our [Retirement Calculator](/kalkulator/#persaraan) lets you enter an inflation rate.
+1. **Include inflation** when calculating your retirement target. Our [Retirement Calculator](/en/calculators/retirement/) lets you enter an inflation rate.
 2. **Start early** so compounding works for you longer. Read [The Power of Compounding](/en/financial-insights/power-of-compounding/).
 3. **Consider long-term investing** that suits your risk profile, while understanding that returns are not guaranteed.
 4. **Review your plan every year.**
