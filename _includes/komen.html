@@ -1,16 +1,16 @@
 {% comment %}Ruangan komen awam (Cloudflare Worker, lihat cloudflare/komen/BACA-SAYA.md). Hanya dipakai bila site.comments.api diisi.{% endcomment %}
 <section class="post-comments komen" id="komen" data-api="{{ site.comments.api }}" data-halaman="{{ page.url }}" data-tajuk="{{ page.title | escape }}" data-penulis="{{ site.author.name | escape }}">
-  <h2>Komen <span class="komen-n" hidden></span></h2>
-  <div class="komen-senarai" aria-live="polite"><p class="muted small komen-muat">Memuatkan komen…</p></div>
+  {% if page.lang == "en" %}<h2>Comments <span{% else %}<h2>Komen <span{% endif %} class="komen-n" hidden></span></h2>
+  <div class="komen-senarai" aria-live="polite"><p class="muted small komen-muat"{% if page.lang == "en" %}>Loading comments…<{% else %}>Memuatkan komen…<{% endif %}/p></div>
   <form class="komen-form" novalidate>
-    <h3>Tulis komen</h3>
-    <input name="nama" type="text" placeholder="Nama anda" maxlength="60" required autocomplete="name" aria-label="Nama anda">
-    <textarea name="teks" rows="4" placeholder="Komen, soalan atau pengalaman anda tentang artikel ini…" maxlength="2000" required aria-label="Komen anda"></textarea>
-    <div class="komen-hp" aria-hidden="true"><label>Laman web <input name="laman_web" type="text" tabindex="-1" autocomplete="off"></label></div>
-    <p class="muted small">Nama dan komen anda akan dipaparkan secara awam selepas disemak. Jangan tulis No. KP, nombor telefon, butiran akaun atau maklumat peribadi lain. Lihat <a href="{{ '/notis-pdpa/' | relative_url }}">Notis PDPA</a>.</p>
+    {% if page.lang == "en" %}<h3>Write a comment</h3>{% else %}<h3>Tulis komen</h3>{% endif %}
+    <input name="nama" type="text" {% if page.lang == "en" %}placeholder="Your name" maxlength="60" required autocomplete="name" aria-label="Your name"{% else %}placeholder="Nama anda" maxlength="60" required autocomplete="name" aria-label="Nama anda"{% endif %}>
+    <textarea name="teks" rows="4" {% if page.lang == "en" %}placeholder="Your comment, question or experience about this article…"{% else %}placeholder="Komen, soalan atau pengalaman anda tentang artikel ini…"{% endif %} maxlength="2000" required {% if page.lang == "en" %}aria-label="Your comment"{% else %}aria-label="Komen anda"{% endif %}></textarea>
+    <div class="komen-hp" aria-hidden="true"><label>{% if page.lang == "en" %}Website{% else %}Laman web{% endif %} <input name="laman_web" type="text" tabindex="-1" autocomplete="off"></label></div>
+    {% if page.lang == "en" %}<p class="muted small">Your name and comment will be shown publicly after review. Do not write your IC number, phone number, account details or other personal information. See the <a href="/en/pdpa-notice/">PDPA Notice</a>.</p>{% else %}<p class="muted small">Nama dan komen anda akan dipaparkan secara awam selepas disemak. Jangan tulis No. KP, nombor telefon, butiran akaun atau maklumat peribadi lain. Lihat <a href="{{ '/notis-pdpa/' | relative_url }}">Notis PDPA</a>.</p>{% endif %}
     <div class="komen-aksi">
-      <button type="submit" class="komen-btn">Hantar komen</button>
-      <a class="komen-wa" {% capture _m %}saya ada soalan peribadi tentang artikel "{{ page.title }}".{% endcapture %}href="{% include wa.html tag="Soalan Peribadi · Artikel" msg=_m %}" target="_blank" rel="noopener">Soalan peribadi? WhatsApp saya</a>
+      <button type="submit" {% if page.lang == "en" %}class="komen-btn">Post comment<{% else %}class="komen-btn">Hantar komen<{% endif %}/button>
+      <a class="komen-wa" {% if page.lang == "en" %}{% capture _m %}I have a personal question about the article "{{ page.title }}".{% endcapture %}href="{% include wa.html tag="Soalan Peribadi · Artikel EN" msg=_m %}" target="_blank" rel="noopener">Personal question? WhatsApp me</a>{% else %}{% capture _m %}saya ada soalan peribadi tentang artikel "{{ page.title }}".{% endcapture %}href="{% include wa.html tag="Soalan Peribadi · Artikel" msg=_m %}" target="_blank" rel="noopener">Soalan peribadi? WhatsApp saya</a>{% endif %}
     </div>
     <p class="komen-status" role="status" hidden></p>
   </form>
