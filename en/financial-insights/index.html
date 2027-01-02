@@ -15,6 +15,7 @@ bm: /ilmu-kewangan/
   <div class="wrap">
     {% assign en_posts = site.posts | where: "lang", "en" %}
     {% if en_posts.size > 0 %}
+    <h2 class="sr">Articles</h2>
     <div class="articles grid-all" id="postList">
       {% for p in en_posts %}{% include post-card.html post=p %}{% endfor %}
     </div>

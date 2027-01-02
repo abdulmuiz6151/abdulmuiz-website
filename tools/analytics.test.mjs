@@ -60,7 +60,7 @@ test('actual Worker + SQLite: database insert, duplicate, concurrent duplicate, 
  const env={DB,SITE:'https://abdulmuiz.my',ADMIN_KEY:'fixture-only'};
  const ctx={waitUntil(){}};
  const submit=async changes=>{const req=new Request('https://fixture.invalid/api/lead',{method:'POST',headers:{origin:env.SITE,'content-type':'application/json','cf-connecting-ip':'192.0.2.1'},body:JSON.stringify({nama:'QA Fixture',telefon:'60129483726',emel:'',setuju:true,sumber:'PDF Kalkulator Pelaburan',halaman:'/kalkulator/#pelaburan',masa:1500,...changes})});const res=await worker.fetch(req,env,ctx);return [res.status,await res.json()]};
- assert.deepEqual(await submit({}),[200,{ok:true,created:true}]);
+ const [kod,{padam,...baru}]=await submit({});assert.deepEqual([kod,baru],[200,{ok:true,created:true}]);assert.equal(padam.j,'lead');assert.match(padam.k,/^[a-f0-9]{40}$/);
  assert.deepEqual(await submit({}),[200,{ok:true}]);
  const pair=await Promise.all([submit({sumber:'PDF Kalkulator KWSP'}),submit({sumber:'PDF Kalkulator KWSP'})]);assert.equal(pair.filter(([,body])=>body.created===true).length,1);
  assert.deepEqual(await submit({laman_web:'bot'}),[200,{ok:true}]);assert.deepEqual(await submit({masa:100}),[200,{ok:true}]);assert.equal((await submit({setuju:false}))[0],400);

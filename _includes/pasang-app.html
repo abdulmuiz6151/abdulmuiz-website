@@ -49,6 +49,7 @@
   function sambutanAktif() {
     var s = document.getElementById('sambutan');
     if (s && !s.hidden) return true;
+    var k = document.getElementById('kuki'); if (k && !k.hidden) return true;
     // Pop-up sambutan baru dibuka pada lawatan ini: tunggu halaman seterusnya.
     try { var b = +localStorage.getItem('am-sambutan'); if (b && b >= mula - 5000) return true; } catch (e) {}
     return false;

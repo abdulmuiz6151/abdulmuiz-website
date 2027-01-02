@@ -2,12 +2,13 @@
 <section class="sec social-sec" id="media-sosial">
   <div class="wrap">
     <div class="head"><h2{% if page.lang == "en" %}>Latest on social media<{% else %}>Kandungan terkini di media sosial<{% endif %}/h2><span class="more"{% if page.lang == "en" %}>Click to follow me<{% else %}>Klik untuk ikuti saya<{% endif %}/span></div>
+    <p class="feed-izin" hidden><button type="button">{% if page.lang == "en" %}Show posts here{% else %}Paparkan hantaran di sini{% endif %}</button></p>
     <div class="feeds">
       <article class="feed fb">
         <a class="fhd" href="{{ site.social_links.facebook }}" target="_blank" rel="noopener"><span class="fi">f</span><b>Facebook</b><em{% if page.lang == "en" %}>Follow →<{% else %}>Ikuti →<{% endif %}/em></a>
         <div class="fbody">
           {% if f.facebook_page != "" %}
-          <iframe data-src="https://www.facebook.com/plugins/page.php?href={{ f.facebook_page | uri_escape }}&tabs=timeline&width=340&height=480&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false" width="340" height="480" {% if page.lang == "en" %}title="Latest Facebook posts"{% else %}title="Hantaran terkini Facebook"{% endif %} loading="lazy" allow="encrypted-media"></iframe>
+          <iframe data-src="https://www.facebook.com/plugins/page.php?href={{ f.facebook_page | uri_escape }}&tabs=timeline&width=340&height=480&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false" width="340" height="480" {% if page.lang == "en" %}title="Latest Facebook posts"{% else %}title="Hantaran terkini Facebook"{% endif %} loading="lazy" allow="encrypted-media"></iframe>{% include feed-fallback.html net="Facebook" url=site.social_links.facebook handle="Abdul Mu'iz" %}
           {% else %}{% include feed-fallback.html net="Facebook" url=site.social_links.facebook handle="Abdul Mu'iz" %}{% endif %}
         </div>
       </article>

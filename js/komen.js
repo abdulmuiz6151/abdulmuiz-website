@@ -47,14 +47,15 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var nama = form.nama.value.trim(), teks = form.teks.value.trim();
-    if (nama.length < 2) return say(EN ? 'Please write your name.' : 'Sila tulis nama anda.');
-    if (teks.length < 3) return say(EN ? 'Please write your comment.' : 'Sila tulis komen anda.');
+    if (nama.length < 2) { form.nama.focus(); return say(EN ? 'Please write your name.' : 'Sila tulis nama anda.'); }
+    if (teks.length < 3) { form.teks.focus(); return say(EN ? 'Please write your comment.' : 'Sila tulis komen anda.'); }
     var btn = form.querySelector('button'); btn.disabled = true; btn.textContent = EN ? 'Sending…' : 'Menghantar…';
     fetch(api, {
       method: 'POST', headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ halaman: halaman, tajuk: box.dataset.tajuk, nama: nama, teks: teks, laman_web: form.laman_web.value, masa: Date.now() - mula })
     }).then(function (r) { return r.json(); }).then(function (d) {
       if (!d.ok) throw new Error(d.ralat || 'Gagal');
+      if (window.amData) amData.simpan(d.padam);
       form.teks.value = '';
       say(EN ? 'Thank you, ' + nama + '! Your comment has been received and will appear after review.' : 'Terima kasih, ' + nama + '! Komen anda telah diterima dan akan dipaparkan selepas disemak.', true);
       if (window.gtag) gtag('event', 'komen_hantar', { item_id: halaman });

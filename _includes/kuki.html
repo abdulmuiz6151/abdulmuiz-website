@@ -1,0 +1,11 @@
+{% comment %}Pilihan kuki. Google Analytics dan hantaran Facebook/TikTok/Instagram hanya dimuat selepas "Terima". Logik dalam _includes/kuki.js.{% endcomment %}
+{% if page.lang == "en" %}{% assign kn = "/en/pdpa-notice/" %}{% else %}{% assign kn = "/notis-pdpa/" %}{% endif %}
+<section id="kuki" class="kuki" aria-label="{% if page.lang == "en" %}Cookie choices{% else %}Pilihan kuki{% endif %}" hidden>
+  <p>{% if page.lang == "en" %}May I use Google Analytics to count visits, and show my posts from Facebook, TikTok and Instagram? They may set cookies. The site works either way. <a href="{{ kn }}">Privacy Notice</a>{% else %}Boleh saya guna Google Analytics untuk mengira lawatan, dan paparkan hantaran saya dari Facebook, TikTok dan Instagram? Mereka mungkin menyimpan kuki. Laman tetap berfungsi jika anda menolak. <a href="{{ kn }}">Notis Privasi</a>{% endif %}</p>
+  <div><button type="button" data-v="tidak">{% if page.lang == "en" %}Decline{% else %}Tolak{% endif %}</button><button type="button" data-v="ya">{% if page.lang == "en" %}Accept{% else %}Terima{% endif %}</button></div>
+</section>
+<script>(function(){var el=document.getElementById('kuki'),balik=null;if(!window.amKuki)return;
+function buka(b){balik=b||null;el.hidden=false;if(b)el.querySelector('button').focus()}
+if(!amKuki.izin())buka();
+el.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;amKuki.pilih(b.dataset.v);el.hidden=true;if(balik)balik.focus()});
+document.addEventListener('click',function(e){var b=e.target.closest('[data-kuki]');if(b)buka(b)});})();</script>

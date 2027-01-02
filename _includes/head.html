@@ -63,9 +63,9 @@
 </script>
 {% endif %}
 {% if site.google_analytics != "" and site.google_analytics %}
-<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','{{ site.google_analytics }}');</script>
+<!-- Google Analytics hanya dimuat selepas pelawat bersetuju (_includes/kuki.html). Sebelum itu window.gtag tidak wujud dan tiada apa-apa dihantar. -->
 {% endif %}
+<script>{% include kuki.js %}</script>
 
 {% if site.cf_web_analytics_token %}
 <!-- Cloudflare Web Analytics: cookieless visitor count and referrer, used for the daily visitor report -->

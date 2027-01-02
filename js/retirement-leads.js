@@ -106,6 +106,7 @@ form.addEventListener('submit',async e=>{
       if(r.status===400){submitting=false;const d=await r.json().catch(()=>({}));err.textContent=d.ralat||(EN?'Invalid details. Please check again.':'Maklumat tidak sah. Sila semak semula.');$('am-submit').disabled=false;$('am-submit').textContent=TINDAKAN[action][1];return}
       // The Worker returns created:true only after a new D1 row exists.
       const response=await r.json().catch(()=>null);
+      if(r.ok)window.amData?.simpan(response?.padam);
       if(r.ok&&response?.created===true)window.AMTracking?.calc('lead_borang',reportId,reportAction);
     }catch{/* Rangkaian gagal: jangan halang pelanggan daripada laporan. */}
   }
