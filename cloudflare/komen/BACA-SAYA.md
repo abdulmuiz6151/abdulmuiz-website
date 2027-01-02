@@ -36,3 +36,10 @@ npm install
 printf 'ADMIN_KEY="kunci-ujian-panjang-123"\nADMIN_EMAIL="ujian@example.com"\nEXTRA_ORIGIN="http://localhost:4000"\n' > .dev.vars
 npx wrangler dev --local
 ```
+
+## Pemadaman data dan tempoh simpan (2 Jan 2027)
+- **Pelawat padam sendiri**: selepas menghantar borang, laporan PDF atau komen, pelayar mereka menyimpan kunci padam. Butang "Padam data saya" di `/notis-pdpa/` memanggil `POST /api/padam` dan memadam rekod itu terus dari D1.
+- **Anda padam untuk mereka**: `https://komen.abdulmuiz.my/urus` > Senarai Leads > **Padam semua rekod nombor ini**. Padam juga emel makluman, WhatsApp dan rekod dalam panel VIP (kotak 7).
+- **Automatik setiap malam (3:20 pagi)**, fungsi `kemas()`: lead selepas 24 bulan (kecuali ditanda klien), komen tidak diluluskan selepas 6 bulan, IP yang disamarkan selepas 30 hari.
+- Borang atau jadual baharu: tambah ia dalam `/api/padam`, `kemas()` dan notis PDPA (BM dan EN).
+- Jangan tukar `ADMIN_KEY` tanpa sebab: kunci padam pelawat yang lama tidak lagi sah selepas itu, dan mereka perlu meminta melalui anda.

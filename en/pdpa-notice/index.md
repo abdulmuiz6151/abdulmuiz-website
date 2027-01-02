@@ -3,19 +3,21 @@ layout: page
 title: "Privacy Notice (PDPA)"
 description: "abdulmuiz.my privacy notice under Malaysia's Personal Data Protection Act 2010: data collected, purposes, your rights and how to contact me."
 bm: /notis-pdpa/
-updated: "20 December 2026"
+updated: "2 January 2027"
 ---
 
 This notice explains how Abdul Mu'iz Abu Bakar ("I" or "me") collects and uses your personal data through the abdulmuiz.my website, in line with Malaysia's **Personal Data Protection Act 2010 (Act 709)**.
 
 ## 1. Data collected
 
-I only collect data that you provide yourself, namely:
+Through this site, I only collect data that you provide yourself. Fields not marked "optional" are required, because I cannot reply or send the report without them. The data is:
 
 - **Name, phone number, email (optional), purpose, topic, state (optional), the page you came from and a short UTM campaign code (if any)** that you provide or that is available when you send the "Contact Me" form, stored on Cloudflare for follow-up. Any extra message is only sent if you choose to send it through WhatsApp. Your IP address is stored in masked form for 30 days to block spam;
 - **Name and comment** that you write in an article's comment section. The name and comment are shown publicly after review. Your IP address is stored in masked form (it cannot be read back) for 30 days to block spam, then deleted. Comment data is stored on Cloudflare servers;
-- **Name, WhatsApp number, email (if given), report type, the page you came from and a short UTM campaign code (if any)** that you provide when generating a calculator PDF report. This data is stored on Cloudflare servers until you ask for it to be deleted, and is only used to contact you about that report. Your IP address is stored in masked form for 30 days to block spam, then deleted;
-- Information you share when contacting me through WhatsApp, email or social media.
+- **Name, WhatsApp number, email (if given), report type, the page you came from and a short UTM campaign code (if any)** that you provide when generating a calculator PDF report. This data is stored on Cloudflare servers and is only used to contact you about that report. Your IP address is stored in masked form for 30 days to block spam, then deleted;
+- **VIP Access login email** (clients given access only), checked by Cloudflare Access. Statements and portfolio figures loaded into that tool are **processed on your device only** and are not sent to me. Ask me to end your access to have that email removed;
+- Information you share when contacting me through WhatsApp, email or social media;
+- **Prospect and client records**: if we deal with each other, I keep your name, phone, email, job or company, products, investment or contribution amounts, appointments, discussion notes and related documents. They are kept in my private panel on Cloudflare and, for some documents, in Google Drive. This information comes from you, from the person who referred you to me, or from business listings. If you do not want to be contacted, tell me and I will stop and delete your data.
 
 The calculators on this site run in your own browser. **The figures you enter are not sent to or stored by me**, unless you choose to send them through the WhatsApp button. PDF reports are also generated on your device; only the report request details described above are sent.
 
@@ -32,22 +34,43 @@ Your data is used to:
 
 I **do not sell or rent** your personal data. Your data is only shared with the relevant product provider (such as Astute Fund Management Berhad, AIA PUBLIC Takaful Bhd. or KWSP / i-Lindung) when needed to process an application you have agreed to, or when required by law.
 
-## 4. Cookies and third-party services
+## 4. Third-party services and cookies
 
-This site keeps a short UTM campaign code in your browser session to record the source of an enquiry when you send a form or request a report. Contact details are not sent as Google Analytics event parameters. This site does not use advertising cookies. It uses Google Analytics to understand site usage in aggregate (for example, number of visitors, pages read and approximate location at country or state level). This data is not used to identify individuals. The site also uses Cloudflare Web Analytics to count visits and see which sites or apps referred them; it sets no cookies and does not identify you. However, content shown from third parties (such as Google Fonts, TikTok, Facebook, Instagram and YouTube) may collect data under their own privacy policies.
+- **Cloudflare**: storing forms, comments and prospect or client records, sending alert emails, counting visits without cookies, checking VIP Access logins. Receives: that form, comment and record data; VIP login email; IP address in technical logs.
+- **GitHub Pages**: hosting this site. Receives: IP address and pages opened, in technical logs.
+- **Gmail (Google)**: receiving form and comment alerts, and your emails. Receives: name, number, email and comment text.
+- **Google Drive**: storing some client documents. Receives: those documents.
+- **Google Fonts**: site fonts. Receives: IP address.
+- **Google Analytics**: counting visitors and pages read, in aggregate. **Only if you press "Accept"**. Receives: `_ga` cookies, pages opened, device type, approximate location.
+- **Facebook, TikTok, Instagram (through Behold)**: showing my posts on the home page. **Only if you press "Accept" or "Show posts"**. Receives: IP address and their own cookies.
+- **YouTube**: video thumbnail on the i-Lindung page; the video loads only when pressed. Receives: IP address.
+- **WhatsApp (Meta)**: contacting me. Receives: your message and number, when you press a WhatsApp button.
+
+Some of their servers are outside Malaysia. This site uses no advertising cookies, and your name, number or email is never sent to Google Analytics. Campaign counts (UTM codes) are kept as daily totals only.
+
+**Storage in your browser:** your cookie choice, campaign code, the dates you closed the welcome window and the install suggestion, the name and number you entered for a report so you need not retype them, calculator figures moved between calculators in the same session, and a key for deleting your data. You can change your cookie choice at any time through "Cookie choices" at the bottom of every page.
 
 ## 5. Retention and security
 
-Your data is kept only as long as needed for the purposes above and is protected with reasonable security measures.
+- Contact forms and report requests: **24 months**, then deleted automatically. If you become a client, the record is kept for the duration of that business and as long as the law requires;
+- Prospect and client records: for as long as we do business and as long as the law or the product provider requires. If no business takes place, they are deleted when you ask or when no longer needed;
+- Published comments: until you or I delete them. Comments not approved: 6 months;
+- Masked IP addresses: 30 days;
+- Cloudflare database recovery copies: expire on their own within 30 days at most.
 
-## 6. Your rights
+Data is protected by an encrypted connection (HTTPS) and a locked management page.
 
-You have the right to:
+## 6. Your rights and how to delete your data
 
-- Request access to your personal data;
-- Request correction of inaccurate data;
-- Request that your comments be removed from this site;
-- Withdraw consent or ask me to stop contacting you at any time.
+You may ask to see, correct or delete your data, limit how it is used, withdraw consent, or ask me to stop contacting you at any time.
+
+**Delete it yourself, immediately:**
+
+{% include data-saya.html %}
+
+**Through me:** use the contact details below. I will verify your identity first and reply within **21 days**. I will tell you about any record the law requires me to keep. Data already passed to a product provider must be requested from them too.
+
+If you are not satisfied, you can complain to the Personal Data Protection Department at [pdp.gov.my](https://www.pdp.gov.my).
 
 ## 7. Contact me
 

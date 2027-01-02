@@ -227,10 +227,19 @@ document.addEventListener('click', function (e) {
         }
       });
     };
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: '300px' });
-      io.observe(sec);
-    } else load();
+    let sudah = false;
+    const sekali = () => { if (sudah) return; sudah = true; izin.hidden = true; load(); };
+    const izin = sec.querySelector('.feed-izin');
+    const pantau = () => {
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); sekali(); } }, { rootMargin: '300px' });
+        io.observe(sec);
+      } else sekali();
+    };
+    // Facebook, TikTok dan Behold hanya dimuat dengan izin pelawat (pilihan kuki atau butang di sini).
+    if (window.amKuki?.izin() === 'ya') pantau(); else izin.hidden = false;
+    izin.querySelector('button').addEventListener('click', () => { sekali(); sec.querySelector('.fhd').focus(); });
+    document.addEventListener('am-kuki', e => { if (e.detail === 'ya') pantau(); });
   }
 }
 
@@ -338,3 +347,15 @@ document.querySelectorAll('.share').forEach(function (box) {
   });
 });
 
+
+/* dialog buatan sendiri (aria-modal): kekalkan fokus papan kekunci di dalamnya */
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Tab') return;
+  const m = [...document.querySelectorAll('[aria-modal="true"]')].find(x => x.getClientRects().length && !x.matches('dialog'));
+  if (!m) return;
+  const f = [...m.querySelectorAll('a[href],button:not([disabled]),input,select,textarea')].filter(x => x.getClientRects().length);
+  if (!f.length) return;
+  const i = f.indexOf(document.activeElement);
+  if (e.shiftKey && i <= 0) { e.preventDefault(); f.at(-1).focus(); }
+  else if (!e.shiftKey && (i === -1 || i === f.length - 1)) { e.preventDefault(); f[0].focus(); }
+});

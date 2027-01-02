@@ -15,5 +15,6 @@
     "SITE": "https://abdulmuiz.my",
     "FROM_EMAIL": "komen@abdulmuiz.my"
   },
+  "triggers": { "crons": ["20 19 * * *"] },
   "observability": { "enabled": true }
 }

@@ -65,8 +65,7 @@
     b.type = 'button'; b.dataset.k = k; b.title = nama;
     var pendek = k === 'KLCI' ? TX('Pasaran saham Malaysia', 'Malaysian stock market') : nama.replace(/^Astute\s+/, '').replace(/\s*\((?:Kelas|Class) ([AB])\)/, ' $1');
     if (SYARIAH[k]) b.classList.add('syariah');
-    b.innerHTML = '<span class="cb" aria-hidden="true"></span><span class="k" style="background:' + COL[k] + '"></span><span class="nm"><b>' + k + '</b><small>' + pendek + '</small></span>';
-    b.setAttribute('aria-label', k + ', ' + nama + (SYARIAH[k] ? TX(', patuh Syariah', ', Shariah-compliant') : ''));
+    b.innerHTML = '<span class="cb" aria-hidden="true"></span><span class="k" style="background:' + COL[k] + '"></span><span class="nm"><b>' + k + '</b><small>' + pendek + (SYARIAH[k] ? '<span class="sr">' + TX(', patuh Syariah', ', Shariah-compliant') + '</span>' : '') + '</small></span>';
     b.addEventListener('click', function () {
       if (k === 'KLCI') klci = !klci;
       else {

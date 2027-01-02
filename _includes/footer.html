@@ -1,4 +1,4 @@
-<section class="wa-wrap" id="hubungi">
+<section class="wa-wrap" id="hubungi" aria-label="Hubungi melalui WhatsApp">
   <div class="wrap">
     <div class="wa">
       <svg class="wa-ico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#fff"/><path fill="#25d366" d="M32 10a21 21 0 0 0-18 32l-3 11 11-3a21 21 0 1 0 10-40z"/><path fill="#fff" d="M25 21c-1 0-2 1-2 3 0 3 2 7 6 11s8 6 11 6c2 0 3-1 3-2v-3l-5-2-2 2c-2-1-6-4-7-7l2-2-2-5z"/></svg>
@@ -10,7 +10,7 @@
 </section>
 
 <details class="contact-panel"><summary>Mahukan panggilan semula atau sesi 45 minit? Buka borang hubungan</summary>
-<section class="sec tint form-sec" id="borang">
+<section class="sec tint form-sec" id="borang" aria-label="Borang hubungan">
   <div class="wrap form-grid">
     <div>
       <h2>Lebih suka saya yang hubungi anda?</h2>
@@ -79,7 +79,7 @@
   </div>
   <div class="wrap fine">
     <nav class="legal" aria-label="Pautan undang-undang">
-      <a href="{{ '/notis-pdpa/' | relative_url }}">Notis PDPA</a><a href="{{ '/penafian/' | relative_url }}">Penafian</a><a href="{{ '/pendedahan-affiliate/' | relative_url }}">Pendedahan Affiliate</a>
+      <a href="{{ '/notis-pdpa/' | relative_url }}">Notis PDPA</a><a href="{{ '/penafian/' | relative_url }}">Penafian</a><a href="{{ '/pendedahan-affiliate/' | relative_url }}">Pendedahan Affiliate</a><button type="button" data-kuki>Pilihan kuki</button>
     </nav>
     <p><strong>Laman web peribadi oleh wakil pemasaran.</strong> abdulmuiz.my ialah laman web peribadi Abdul Mu'iz Abu Bakar dan bukan laman web rasmi mana-mana syarikat. Segala pendapat, pandangan, artikel dan hasil kalkulator di laman ini ialah pandangan peribadi penulis, dan tidak mewakili pendirian rasmi syarikat yang diwakili. Untuk maklumat yang tepat dan terkini, sila rujuk laman web rasmi syarikat:</p>
     <ul class="official">{% for l in site.official_links %}<li><a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.name }} ↗</a></li>{% endfor %}</ul>

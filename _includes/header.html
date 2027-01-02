@@ -1,16 +1,16 @@
 <a class="skip" href="#isi">{% if lang_en %}Skip to content{% else %}Langkau ke kandungan{% endif %}</a>
-<div class="strip">
+<aside class="strip" aria-label="{% if lang_en %}Language and social media{% else %}Bahasa dan media sosial{% endif %}">
   <div class="wrap strip-in">
     <p class="gsp">Grow <i>♦</i> Secure <i>♦</i> Protect <span>│　{{ site.tagline }}</span></p>
     <div class="lang-sw" role="group" aria-label="Bahasa / Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>{% if lang_en %}<a href="{{ lang_alt }}" lang="ms" hreflang="ms" data-lang="ms">BM</a><a class="on" aria-current="true" lang="en">EN</a>{% else %}<a class="on" aria-current="true" lang="ms">BM</a><a href="{{ lang_alt }}" lang="en" hreflang="en" data-lang="en">EN</a>{% endif %}</div>
     <div class="follow"><span>{% if lang_en %}Follow me:{% else %}Ikuti saya:{% endif %}</span>{% include socials.html %}</div>
   </div>
-</div>
+</aside>
 <header class="top">
   <div class="wrap bar">
-    <a class="brand" href="{% if lang_en %}/en/{% else %}/{% endif %}" aria-label="abdulmuiz.my, {% if lang_en %}home{% else %}laman utama{% endif %}">
+    <a class="brand" href="{% if lang_en %}/en/{% else %}/{% endif %}">
       <span class="badge"><img src="{{ '/assets/v2/am.webp' | relative_url }}" alt="" width="360" height="283"></span>
-      <span class="word"><b>abdulmuiz.my</b><small>YOUR FINANCIAL KNOWLEDGE HUB</small></span>
+      <span class="word"><b>abdulmuiz.my</b><small>YOUR FINANCIAL KNOWLEDGE HUB</small><span class="sr">, {% if lang_en %}home{% else %}laman utama{% endif %}</span></span>
     </a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
     {% assign u = page.url %}

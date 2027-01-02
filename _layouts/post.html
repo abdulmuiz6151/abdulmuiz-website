@@ -16,7 +16,7 @@ layout: default
   </header>
   <div class="wrap narrow post-body">
     {% if page.poster %}<figure class="post-poster"><img src="{{ page.poster | relative_url }}" alt="Poster: {{ page.title | escape }}" loading="eager"><figcaption>{% if en %}Original poster by{% else %}Poster asal oleh{% endif %} {{ site.author.name }}</figcaption></figure>{% elsif page.thumb %}<figure class="post-fig"><img src="{{ page.thumb | relative_url }}" alt="{% if en %}Illustration{% else %}Ilustrasi{% endif %}: {{ page.title | escape }}" width="900" height="510"></figure>{% endif %}
-    {{ content }}
+    {{ content | replace: '<th>&nbsp;</th>', '<td></td>' | replace: '<th> </th>', '<td></td>' }}
     {% include share.html %}
     {% assign k = page.cta | default: "persaraan" %}{% if en %}{% assign cta = site.data.cta_en[k] %}{% else %}{% assign cta = site.data.cta[k] %}{% endif %}
     <aside class="post-cta {{ c }}">

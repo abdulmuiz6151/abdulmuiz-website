@@ -65,6 +65,7 @@ export async function submitLead(api,payload,fetcher=fetch){
     const res=await fetcher(api,{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json'},body:JSON.stringify(payload)});
     const data=await res.json().catch(()=>null);
     if(res.status===400)return {status:'invalid',error:data?.ralat||'Sila semak maklumat anda.'};
+    if(res.ok)globalThis.amData?.simpan(data?.padam);
     if(res.ok&&data?.created===true)return {status:'created'};
     if(res.ok&&data?.ok===true)return {status:'unconfirmed'};
     return {status:'unavailable'};
